@@ -23,7 +23,8 @@
     "!dist/**/*.fixture.*",
     "!dist/**/*.contracts.*",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/svelte-lifecycle"
   ],
   "types": "./dist/index.d.ts",
   "svelte": "./dist/index.js",
@@ -55,6 +56,7 @@
     "page-visibility",
     "foreground",
     "background",
-    "pulse"
+    "pulse",
+    "tanstack-intent"
   ]
 }

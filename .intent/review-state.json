@@ -328,6 +328,18 @@
       "evidence": [
         "Changed: scripts/verify-packages.mjs at 82890ece043f2b32f82836212036a6e81a2872e3"
       ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "d464eb78aaee9ac667f93dd2aaef9bcbe18e981c9a93d635dfe3622e29c88cc1",
+      "snapshot": {
+        "CONTRIBUTING.md": "24197f209c69ae88db01019df576ff91cdcec31b4eeaf4183ec1a374ccb7eba1"
+      },
+      "head": "43e493850fa16183b62ce86b27e7ec59cf939929",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
+      "evidence": [
+        "Changed: CONTRIBUTING.md at 43e493850fa16183b62ce86b27e7ec59cf939929"
+      ]
     }
   }
 }

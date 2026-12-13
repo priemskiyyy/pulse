@@ -20,7 +20,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/react-lifecycle"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -52,6 +53,7 @@
     "page-visibility",
     "foreground",
     "background",
-    "pulse"
+    "pulse",
+    "tanstack-intent"
   ]
 }

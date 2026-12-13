@@ -8,7 +8,7 @@ Svelte bindings for [Pulse](../pulse): a provider that publishes one Pulse, and 
 pnpm add @priemskiyyy/pulse @priemskiyyy/pulse-svelte
 ```
 
-Requires Svelte 5.7 or later. The package ships its sources for your Svelte compiler.
+Requires Svelte 5.7 or a later 5.x release. The package ships its sources for your Svelte compiler.
 
 ## Read the lifecycle
 

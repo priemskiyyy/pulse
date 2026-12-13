@@ -13,7 +13,7 @@ import { PULSE_CONTEXT } from "src/context/PulseContext";
  * ```ts
  * const pulse = usePulse();
  *
- * onScopeDispose(pulse.value.on("foreground", refresh));
+ * onMounted(() => onScopeDispose(pulse.value.on("foreground", refresh)));
  * ```
  */
 export const usePulse = (): ComputedRef<Pulse> => {

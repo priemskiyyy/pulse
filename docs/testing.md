@@ -39,4 +39,4 @@ pulse.dispose();
 
 ## Adapter conformance
 
-`testLifecycleAdapter(createHarness)` runs its checks against a fresh harness each and cleans up even after a failure. It answers `{ passed }`, or throws one error naming every failed check. See [custom adapters](custom-adapters.md).
+`testLifecycleAdapter(createHarness)` runs its checks against a fresh harness each and calls each harness's `disposeHost()` even after a failure. It answers `{ passed }`, or throws one error naming every failed check. See [custom adapters](custom-adapters.md).

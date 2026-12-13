@@ -32,7 +32,7 @@ The Svelte binding is its own package, `@priemskiyyy/pulse-svelte`, beside `@pri
 <span>{lifecycle.current.phase} / {lifecycle.current.interaction}</span>
 ```
 
-`@priemskiyyy/pulse-svelte` has the same three names as `@priemskiyyy/pulse-react`, read through `current` the way Svelte's own reactive classes are: `useLifecycle(source?)` returns the frozen snapshot, and `usePulse()` the provider's Pulse. It supports Svelte 5.7 and later.
+`@priemskiyyy/pulse-svelte` has the same three names as `@priemskiyyy/pulse-react`, read through `current` the way Svelte's own reactive classes are: `useLifecycle(source?)` returns the frozen snapshot, and `usePulse()` the provider's Pulse. It supports Svelte 5.7 and later 5.x releases.
 
 ## It only observes
 

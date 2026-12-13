@@ -8,18 +8,22 @@ Vue bindings for [Pulse](../pulse): a provider that publishes one Pulse, and com
 pnpm add @priemskiyyy/pulse @priemskiyyy/pulse-vue
 ```
 
-Requires Vue 3.5 or later.
+Requires Vue 3.5 or a later 3.x release.
 
 ## Read the lifecycle
 
 ```ts
 import { useLifecycle, usePulse } from "@priemskiyyy/pulse-vue";
-import { computed, onScopeDispose } from "vue";
+import { computed, onMounted, onScopeDispose } from "vue";
 
 export const useRefreshOnForeground = (refresh: () => void) => {
   const state = useLifecycle();
+  const pulse = usePulse();
 
-  onScopeDispose(usePulse().value.on("foreground", refresh));
+  // After mount: the server runs setup but never disposes its scope.
+  onMounted(() => {
+    onScopeDispose(pulse.value.on("foreground", refresh));
+  });
 
   return computed(() => state.value.phase);
 };

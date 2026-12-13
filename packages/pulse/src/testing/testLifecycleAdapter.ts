@@ -275,7 +275,7 @@ const CHECKS: Check[] = [
 
 /**
  * Runs the lifecycle adapter conformance checks against fresh harnesses, one
- * per check, and disposes every observation and host even when a check fails.
+ * per check, and disposes every host even when a check fails.
  * It needs no test runner: a failure throws one error naming every failed check.
  *
  * @example

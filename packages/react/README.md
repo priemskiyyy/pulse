@@ -8,7 +8,7 @@ React bindings for [Pulse](../pulse): a provider that publishes one Pulse, and h
 pnpm add @priemskiyyy/pulse @priemskiyyy/pulse-react
 ```
 
-Requires React 18.3 or later.
+Requires React 18.3 or 19.
 
 ## Read the lifecycle
 

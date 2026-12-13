@@ -8,7 +8,7 @@ Solid bindings for [Pulse](../pulse): a provider that publishes one Pulse, and p
 pnpm add @priemskiyyy/pulse @priemskiyyy/pulse-solid
 ```
 
-Requires `solid-js` 1.9 or later.
+Requires `solid-js` 1.9 or a later 1.x release.
 
 ## Read the lifecycle
 

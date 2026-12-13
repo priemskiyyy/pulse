@@ -6,12 +6,16 @@ description: "PulseProvider publishes a Pulse to a Vue tree and useLifecycle rea
 
 ```ts
 import { useLifecycle, usePulse } from "@priemskiyyy/pulse-vue";
-import { computed, onScopeDispose } from "vue";
+import { computed, onMounted, onScopeDispose } from "vue";
 
 export const useRefreshOnForeground = (refresh: () => void) => {
   const state = useLifecycle();
+  const pulse = usePulse();
 
-  onScopeDispose(usePulse().value.on("foreground", refresh));
+  // After mount: the server runs setup but never disposes its scope.
+  onMounted(() => {
+    onScopeDispose(pulse.value.on("foreground", refresh));
+  });
 
   return computed(() => state.value.phase);
 };
@@ -34,3 +38,5 @@ export const useRefreshOnForeground = (refresh: () => void) => {
 ## Server rendering and hydration
 
 `useLifecycle` reads `UNKNOWN_LIFECYCLE_STATE` on the server and until the component is mounted, so the server and the hydrating client render the same markup, then the ref follows the live state. Unmounting removes only its subscription.
+
+Subscribe to transitions in `onMounted`, as in the example above: Vue runs `setup` on the server for every request and never disposes its scope there, so a subscription made during `setup` would stay on the server's Pulse.

@@ -20,7 +20,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/solid-lifecycle"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -53,6 +54,7 @@
     "page-visibility",
     "foreground",
     "background",
-    "pulse"
+    "pulse",
+    "tanstack-intent"
   ]
 }

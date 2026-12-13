@@ -1,0 +1,564 @@
+library:
+  name: pulse-workspace
+  version: 0.1.0
+  repository: https://github.com/priemskiyyy/pulse
+  description: "Typed application lifecycle observation for the web and React Native: one Pulse per host reports a phase and an interaction as frozen snapshots and deduplicated foreground and background transitions, with browser and React Native adapters, test helpers and React, Vue, Solid and Svelte bindings."
+  primary_framework: framework-agnostic
+domains:
+  - name: Observing the lifecycle
+    slug: runtime
+    description: "The Pulse runtime: one instance per host, its ownership, the frozen snapshot, the two transitions, errors and diagnostics."
+  - name: Following the lifecycle in services
+    slug: integrations
+    description: "Application policies over the snapshot and transitions: pausing and resuming work, refreshing on return, Query focus and what unknown means."
+  - name: Platform adapters
+    slug: adapters
+    description: "The browser and React Native adapters, and custom adapters over other hosts with the conformance suite."
+  - name: Testing lifecycle code
+    slug: testing
+    description: "Tests for code that follows the lifecycle, over the mock adapter and the manual clock."
+  - name: Adopting Pulse
+    slug: adoption
+    description: "Replacing direct AppState, visibility and focus listeners with one Pulse."
+  - name: Lifecycle in components
+    slug: framework-bindings
+    description: "The React, Vue, Solid and Svelte bindings over one Pulse."
+skills:
+  - name: pulse-runtime
+    slug: pulse-runtime
+    domain: runtime
+    description: "Use when creating or driving the Pulse application lifecycle runtime (@priemskiyyy/pulse): new Pulse({ adapter, now, onError, onDiagnostic }), where the one instance lives, start() at bootstrap, dispose() only at an explicit host teardown, reading the phase and interaction snapshot with state.get(), following it with state.subscribe() instead of copying it, foreground and background transitions with on(), observedAway, what unknown means, PulseError codes such as START_FAILED, FAILED_INSTANCE and DISPOSED, and onError and onDiagnostic. Not for choosing an adapter (browser-adapter, react-native-adapter), making services follow the lifecycle (lifecycle-integrations), or components (the framework binding skills)."
+    packages:
+      - "@priemskiyyy/pulse"
+    tasks:
+      - "Create one Pulse per observed host and own its start and disposal"
+      - "Read and follow the lifecycle snapshot through subscriptions"
+      - "Listen to foreground and background transitions"
+      - "Route errors and diagnostics"
+    covers: []
+    failure_modes:
+      - mistake: "Copying the snapshot instead of subscribing"
+        mechanism: "A copied value is frozen at the moment it was read, usually the unknown baseline before `start()`. Read `state.get()` at the moment of the decision, or follow changes with `state.subscribe()`."
+        source: "src/types/ObservableValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Waiting for an event to learn the current state"
+        mechanism: "The baseline is never an event and events never replay, so code that only listens to `on` is wrong from startup, or from the moment it attaches late, until the next transition. Transitions are for reacting to an edge; the state is for knowing where the app is."
+        source: "docs/states-and-transitions.md#what-counts-as-a-transition"
+        priority: HIGH
+        status: active
+      - mistake: "Disposing on background, pagehide, blur or unmount"
+        mechanism: "`dispose()` is terminal. A page restored from the back/forward cache, an app returning from background or a remounted component would find a Pulse that can never start again, and subscribing to it throws `DISPOSED`."
+        source: "docs/getting-started.md#ownership"
+        priority: HIGH
+        status: active
+      - mistake: "Treating unknown as background or as false"
+        mechanism: '`unknown` means no usable evidence: before `start()`, on a server, with an unavailable adapter, after an unmapped platform status, and for Android interaction until focus evidence arrives. Writing `phase !== "foreground"` as "the user left" or `interaction !== "available"` as "unfocused" turns missing evidence into a claim.'
+        source: "docs/states-and-transitions.md#two-fields"
+        priority: HIGH
+        status: active
+      - mistake: "Retrying `start()` on a failed instance"
+        mechanism: "After `START_FAILED`, the same instance throws `FAILED_INSTANCE` from `start()`, `state.subscribe()` and `on()`, and the listeners registered before the failure are gone. Create a new Pulse and register again."
+        source: "src/utils/Pulse.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting `on` to report interaction changes"
+        mechanism: "A visible window losing focus, an iOS `inactive` interruption or the Android notification drawer change `interaction` only. They are commits, not transitions: follow them with `state.subscribe()`."
+        source: "docs/states-and-transitions.md#what-counts-as-a-transition"
+        priority: MEDIUM
+        status: active
+      - mistake: "Unhandled promises from async listeners"
+        mechanism: "Pulse calls listeners synchronously and ignores what they return, so a rejected promise never reaches `onError`; it becomes an unhandled rejection."
+        source: "docs/getting-started.md#async-work-is-yours"
+        priority: MEDIUM
+        status: active
+      - mistake: "A Pulse per component, service or call"
+        mechanism: "Each `new Pulse` that starts installs its own host listeners and is never disposed by anyone. One Pulse per observed host; every reader subscribes to it."
+        source: "docs/getting-started.md"
+        priority: MEDIUM
+        status: active
+  - name: lifecycle-integrations
+    slug: lifecycle-integrations
+    domain: integrations
+    description: "Use when making application work follow the app lifecycle with Pulse (@priemskiyyy/pulse): pausing and resuming polling, sockets or timers in background, refreshing data when the app comes back to foreground, wiring TanStack Query's focusManager to Pulse, deciding what unknown and interaction-only changes mean for a service, reconciling a service that attaches late with the current state instead of waiting for an event, async work in transition listeners, and why observedAway is no session timeout, authorization or billing signal. Not for creating or starting the Pulse (pulse-runtime) or components (the framework binding skills)."
+    packages:
+      - "@priemskiyyy/pulse"
+    tasks:
+      - "Pause and resume work with the phase"
+      - "Refresh data after a return to foreground"
+      - "Drive TanStack Query focus from Pulse"
+      - "Choose a policy for unknown"
+    covers: []
+    failure_modes:
+      - mistake: "`observedAway` as a session timeout, authorization or billing signal"
+        mechanism: "`observedAway` is an estimate from a clock the device controls. This lock silently never fires when the departure was not observed or the clock was set back, which make `observedAway` `null`, or when the app reloaded or relaunched, which starts a new Pulse with no departure to pair."
+        source: "docs/states-and-transitions.md#observed-away-time"
+        priority: CRITICAL
+        status: active
+      - mistake: "Starting work only from a transition"
+        mechanism: "The first known state is a baseline, not an event, and events never replay, so the transition-only version never resumes at launch and never pauses a service that attached while the app was already in background."
+        source: "docs/recipes.md#foreground-eligibility"
+        priority: HIGH
+        status: active
+      - mistake: "Treating unknown as background or offline"
+        mechanism: 'Unknown is the state before `start()`, on a server, with an unavailable adapter and after unmapped platform statuses. Logging out, clearing caches or showing "offline" on `phase !== "foreground"` acts on missing evidence.'
+        source: "docs/recipes.md#other-services"
+        priority: HIGH
+        status: active
+      - mistake: "Refetching on every foreground event on top of Query focus"
+        mechanism: "With the focus manager driven by Pulse, Query refetches stale queries when focus returns. A foreground listener that also calls `invalidateQueries` refetches every active query on each return, fresh ones included, so `staleTime` no longer limits refetching; where both ask for the same query at once, Query sends one request."
+        source: "docs/recipes.md#tanstack-query-focus"
+        priority: HIGH
+        status: active
+      - mistake: "Saving or flushing state only on background"
+        mechanism: "A background event can be the last JavaScript that runs, and work it starts may never finish. Persist as the application changes; a background flush is a best effort, not a guarantee."
+        source: "src/types/BackgroundEvent.ts, docs/getting-started.md#async-work-is-yours"
+        priority: HIGH
+        status: active
+      - mistake: "Importing the recipes from the package"
+        mechanism: "`observeForegroundEligibility` and `installPulseQueryFocus` are not exported by `@priemskiyyy/pulse`; an import of them fails to resolve. Copy them into the application, as above."
+        source: "docs/recipes.md"
+        priority: MEDIUM
+        status: active
+      - mistake: "Installing the Query focus bridge more than once"
+        mechanism: "`focusManager.setEventListener` replaces the previous setup, and nothing restores the one before. Installing from a component or per screen leaves the last installer in charge."
+        source: "examples/shared/recipes/installPulseQueryFocus.ts"
+        priority: MEDIUM
+        status: active
+  - name: browser-adapter
+    slug: browser-adapter
+    domain: adapters
+    description: "Use when observing a web page's lifecycle with the Pulse browser adapter (@priemskiyyy/pulse/browser): browser() or browser({ target }) for another window's document, server rendering where the adapter is unavailable and the state stays unknown, how document visibility and window focus map to phase and interaction, pagehide, pageshow and the back/forward cache, freeze, resume and prerendering, and web views such as Electron renderers or Expo and React Native Web builds. Not for iOS and Android native builds (react-native-adapter) or replacing existing visibilitychange code (migrate-to-pulse)."
+    packages:
+      - "@priemskiyyy/pulse"
+    tasks:
+      - "Observe a page or another window's document"
+      - "Render on a server without observing"
+      - "Keep one Pulse across pagehide and back/forward cache restores"
+    covers: []
+    failure_modes:
+      - mistake: "Disposing or recreating the Pulse on pagehide"
+        mechanism: "no handler. The same document can come back from the back/forward cache with its listeners intact, and a disposed Pulse cannot start again."
+        source: "docs/browser.md#pagehide-and-pageshow"
+        priority: HIGH
+        status: active
+      - mistake: "Saving state on background or pagehide"
+        mechanism: "The browser can terminate a page without any final event, and Pulse neither awaits nor guarantees work started from a listener. A `background` event is no time to save state the user cannot lose: persist as the application changes."
+        source: "docs/getting-started.md#async-work-is-yours, docs/browser.md#limits"
+        priority: HIGH
+        status: active
+      - mistake: "Treating blur as leaving"
+        mechanism: "A blurred window can still be fully visible beside another window. Leaving is a phase change; focus is interaction evidence and says nothing about attention."
+        source: "docs/browser.md#mapping"
+        priority: HIGH
+        status: active
+      - mistake: "Treating every foreground event as a return"
+        mechanism: 'A prerendered page''s activation and a tab opened in the background both produce a `foreground` event from a background baseline, with `observedAway: null`. Code that shows "welcome back" or refreshes "after being away" checks `observedAway !== null`.'
+        source: "src/types/ForegroundEvent.ts, docs/browser.md#freeze-discard-and-prerendering"
+        priority: HIGH
+        status: active
+      - mistake: "Guarding the Pulse behind `typeof window`"
+        mechanism: "The adapter reads nothing until `start()` and is unavailable on a server, where the state stays unknown. A nullable Pulse forces null checks into every reader and gives the bindings nothing to read during server rendering."
+        source: "src/adapters/browser/browser.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Using `reactNative()` for the web build"
+        mechanism: "React Native's adapter is unavailable on `web`, so the state stays unknown there. Pick `browser()` for the web build with a platform file (react-native-adapter)."
+        source: "docs/decisions.md#adapters-left-out"
+        priority: MEDIUM
+        status: active
+  - name: react-native-adapter
+    slug: react-native-adapter
+    domain: adapters
+    description: "Use when observing a React Native or Expo app's lifecycle with Pulse (@priemskiyyy/pulse/react-native): reactNative({ appState: AppState, platform: Platform.OS }), how iOS active, inactive, background and extension and Android active, focus and blur map to phase and interaction, why Android interaction stays unknown until focus evidence arrives, choosing browser() for the web build with .native.ts and .web.ts files, and headless tasks. Not for the runtime itself (pulse-runtime) or replacing existing AppState listeners (migrate-to-pulse)."
+    packages:
+      - "@priemskiyyy/pulse"
+    tasks:
+      - "Observe AppState on iOS and Android without importing React Native into Pulse"
+      - "Pick the adapter per platform in an Expo app with a web build"
+      - "Decide what Android's unknown interaction means"
+    covers: []
+    failure_modes:
+      - mistake: "Hiding sensitive content from the app switcher on background"
+        mechanism: "The JavaScript event arrives too late: the system snapshot for the app switcher can already show the content. A privacy screen that must cover content before the snapshot needs native code."
+        source: "docs/react-native.md#limits"
+        priority: HIGH
+        status: active
+      - mistake: "Treating iOS inactive as background"
+        mechanism: 'The multitasking view, Notification Center or an incoming call makes iOS `inactive`. With Pulse that is still `foreground` with `interaction: "unavailable"`, and no transition.'
+        source: "src/adapters/react-native/utils/constants/classifications.ts"
+        priority: HIGH
+        status: active
+      - mistake: 'Requiring `interaction === "available"` on Android'
+        mechanism: 'Android `active` reports `interaction: "unknown"` until a `focus` or `blur` arrives, so a gate on `available` can keep work off after launch or a return. Gate on `phase === "foreground"` unless the stricter policy is intended.'
+        source: "docs/react-native.md#why-interaction-is-unknown-on-android"
+        priority: HIGH
+        status: active
+      - mistake: "Using `reactNative()` in the web build"
+        mechanism: "`reactNative()` answers unavailable for `web`, so the state stays unknown forever there. Use `browser()` in a `.web.ts` platform file."
+        source: "src/adapters/react-native/reactNative.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Starting the Pulse in a component or headless task"
+        mechanism: "Strict Mode runs the cleanup once in development, and a disposed Pulse cannot start again. Start it once from the boot module; components read it through react-lifecycle."
+        source: "docs/react.md#it-only-observes"
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: adapters
+    description: "Use when writing a custom Pulse lifecycle adapter (@priemskiyyy/pulse) for a host the browser and React Native adapters do not cover: the LifecycleAdapter { name, available, observe } contract, reporting complete snapshots through observer.next and failures through observer.error, the baseline race between subscribing and reading, a synchronous idempotent cleanup that removes only its own subscriptions, borrowing the platform module instead of importing it, and proving the adapter with testLifecycleAdapter and an AdapterConformanceHarness from @priemskiyyy/pulse/testing."
+    packages:
+      - "@priemskiyyy/pulse"
+    tasks:
+      - "Write an adapter over a host the bundled adapters do not cover"
+      - "Prove an adapter with the conformance suite"
+    covers: []
+    failure_modes:
+      - mistake: "Reading the baseline before subscribing"
+        mechanism: "A change between the read and the subscription is lost, and Pulse stays on the stale baseline until the next change. Subscribe first, read second, and skip the baseline when an event already arrived, as in Setup."
+        source: "docs/custom-adapters.md#the-contract"
+        priority: HIGH
+        status: active
+      - mistake: "Background with interaction available or unknown"
+        mechanism: '`{ phase: "background", interaction: "available" }` type-checks, but the core publishes `UNKNOWN_LIFECYCLE_STATE` instead and reports `INVALID_OBSERVATION` to `onError`; the conformance suite fails it as an invalid snapshot. Background is always `interaction: "unavailable"`.'
+        source: "src/utils/internal/intake/readObservation.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Removing listeners the adapter did not add"
+        mechanism: "A cleanup that calls the host's `removeAllListeners()` or clears a shared list also removes the application's own listeners and the other Pulse's. Keep each subscription's remover and call only those."
+        source: "docs/custom-adapters.md#the-contract"
+        priority: HIGH
+        status: active
+      - mistake: "Importing the platform at module scope"
+        mechanism: "An adapter module that imports an SDK or native module runs it on import, everywhere the adapter's package is imported, servers included. Take the host as an option and let the application import it."
+        source: "docs/custom-adapters.md#the-contract"
+        priority: HIGH
+        status: active
+      - mistake: "Throwing when the host is missing"
+        mechanism: "A missing host answered by a throw in `observe` becomes `START_FAILED`, and that Pulse can never start. Answer `available()` false instead: the state stays unknown and the diagnostic says why."
+        source: "src/utils/Pulse.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Asynchronous registration or cleanup"
+        mechanism: "`observe` must answer its cleanup synchronously; an `async observe` does not compile against `LifecycleAdapter`. A host whose listener registration resolves later cannot honor a synchronous cleanup; this is one reason Capacitor's `App` plugin has no adapter."
+        source: "src/types/LifecycleAdapter.ts, docs/decisions.md#adapters-left-out"
+        priority: MEDIUM
+        status: active
+      - mistake: "Sending the error before the unknown snapshot"
+        mechanism: "When a reading fails, send the snapshot with that field `unknown` first and the error second, so a report never outlives the evidence it explains. An error alone leaves the last known value in place."
+        source: "src/types/LifecycleObserver.ts"
+        priority: MEDIUM
+        status: active
+  - name: test-lifecycle
+    slug: test-lifecycle
+    domain: testing
+    description: "Use when testing application code that reacts to Pulse lifecycle state or transitions (@priemskiyyy/pulse/testing): createMockAdapter with initial, deferInitial, emit, error, resolveInitial and stats, createTestClock with advance and set for observedAway, asserting snapshots and events without timers, fake timers or real visibility changes, checking that code unsubscribes and never starts or disposes the Pulse, and the unsafe late-callback helpers. Not for proving a custom adapter (write-adapter)."
+    packages:
+      - "@priemskiyyy/pulse"
+    tasks:
+      - "Script lifecycle changes in a test"
+      - "Assert observedAway with a manual clock"
+      - "Check that a service cleans up its subscriptions"
+    covers: []
+    failure_modes:
+      - mistake: "Faking document visibility to test application code"
+        mechanism: "This tests the browser adapter through jsdom, shares the module-level Pulse across tests, and leaves it started. Drive a per-test Pulse with `createMockAdapter` instead, as above; the adapters have their own tests."
+        source: "docs/testing.md"
+        priority: HIGH
+        status: active
+      - mistake: "Sleeping or using fake timers for the away time"
+        mechanism: "Pulse schedules nothing: `observedAway` is the difference between two clock samples taken when each observation arrived. `vi.useFakeTimers()` or a real wait does not move it unless the clock reads that time; pass `now: clock.now` and move the clock with `advance`."
+        source: "src/testing/createTestClock.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting the baseline to be an event"
+        mechanism: "The first known state is a baseline, so this test fails: `events` is empty. Start in foreground, then `emit` background."
+        source: "docs/states-and-transitions.md#what-counts-as-a-transition"
+        priority: HIGH
+        status: active
+      - mistake: "One Pulse shared across tests"
+        mechanism: "A Pulse cannot restart after `dispose()`, and a started one carries its snapshot and listeners into the next test. Create the mock and the Pulse in each test, or in a factory the test calls, and dispose at the end."
+        source: "docs/getting-started.md#ownership"
+        priority: MEDIUM
+        status: active
+      - mistake: "Using the `unsafe` helpers in ordinary tests"
+        mechanism: "`unsafe.emitAfterCleanup` and `unsafe.errorAfterCleanup` call an observation after its cleanup on purpose, to prove that Pulse ignores late callbacks. They model a broken adapter; script the source with `emit` and `error`."
+        source: "src/testing/types/MockLifecycleAdapter.ts"
+        priority: MEDIUM
+        status: active
+  - name: migrate-to-pulse
+    slug: migrate-to-pulse
+    domain: adoption
+    description: "Use when replacing hand-written lifecycle code with Pulse (@priemskiyyy/pulse): React Native AppState.addEventListener('change') handlers and useAppState hooks, the appState.current.match(/inactive|background/) return check, document visibilitychange listeners and document.hidden or visibilityState checks, window focus and blur refetch listeners, and pagehide handlers; mapping each to state.subscribe or on(), moving listeners out of components into one Pulse the application starts, and keeping or deliberately changing behavior for iOS inactive, focus-only changes and unknown."
+    packages:
+      - "@priemskiyyy/pulse"
+    tasks:
+      - "Replace AppState listeners with Pulse"
+      - "Replace visibilitychange and focus listeners with Pulse"
+      - "Move per-component listeners to one bootstrap-owned Pulse"
+    covers: []
+    failure_modes:
+      - mistake: "Keeping the old listener beside Pulse"
+        mechanism: 'A `visibilitychange` or `AppState` listener left in place next to `pulse.on("foreground", refetch)` runs the work twice and keeps the old policy alive in one corner of the app. Delete each old listener in the same change that adds its replacement.'
+        source: "README.md#why-not-use-appstate-or-visibilitychange-directly"
+        priority: HIGH
+        status: active
+      - mistake: 'Translating "not active" into `phase !== "foreground"` everywhere'
+        mechanism: '`AppState` code that treated anything but `active` as gone becomes code that treats `unknown` as gone: before `start()`, on the web build with the native adapter, or on an unmapped status. Map `background` to `phase === "background"`, and decide separately what `unknown` means.'
+        source: "docs/states-and-transitions.md#two-fields"
+        priority: HIGH
+        status: active
+      - mistake: "Changing iOS inactive behavior silently"
+        mechanism: 'Old code that paused on `inactive` paused for Notification Center and incoming calls; with Pulse that is `foreground` with `interaction: "unavailable"` and no transition. Keep the old behavior by following interaction, or drop it on purpose, and record which.'
+        source: "src/adapters/react-native/utils/constants/classifications.ts"
+        priority: HIGH
+        status: active
+      - mistake: "A new Pulse in every migrated component"
+        mechanism: "Replacing each component's `AppState.addEventListener` with its own `new Pulse(...)` and `start()` multiplies host listeners and leaves instances nobody disposes. Create one Pulse, start it at bootstrap, and read it through the binding or `usePulse()`."
+        source: "docs/getting-started.md"
+        priority: HIGH
+        status: active
+      - mistake: 'Migrating save-on-exit handlers into `on("background")`'
+        mechanism: "A `beforeunload` or `pagehide` save moved into a `background` listener is still not guaranteed to finish, and Pulse holds background across `pagehide` without announcing an exit. Persist as the application changes instead."
+        source: "docs/getting-started.md#async-work-is-yours, docs/browser.md#limits"
+        priority: MEDIUM
+        status: active
+      - mistake: "Keeping `typeof document` guards"
+        mechanism: "The browser adapter reads nothing until `start()` and is unavailable on a server, so a guard around the Pulse or its readers only adds null checks."
+        source: "src/adapters/browser/browser.ts"
+        priority: MEDIUM
+        status: active
+  - name: react-lifecycle
+    slug: react-lifecycle
+    domain: framework-bindings
+    description: "Use when reading app lifecycle state in React or React Native components with @priemskiyyy/pulse-react: PulseProvider, useLifecycle() or useLifecycle(source) for phase and interaction, usePulse() with useEffect for on('foreground') and on('background') subscriptions, server rendering and hydration that read unknown first, Strict Mode, and keeping start() and dispose() out of components and effects. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter, react-native-adapter) or services outside components (lifecycle-integrations)."
+    packages:
+      - "@priemskiyyy/pulse-react"
+    tasks:
+      - "Render the lifecycle state in a component"
+      - "Subscribe to transitions from a component"
+      - "Render on a server and hydrate"
+    covers: []
+    failure_modes:
+      - mistake: "Starting or disposing the Pulse in an effect"
+        mechanism: "Strict Mode runs the cleanup once in development, and a disposed Pulse cannot start again: the next subscription throws `DISPOSED`. Start the Pulse in the client entry, outside React, and dispose it only at an explicit teardown after the tree unmounted."
+        source: "docs/react.md#it-only-observes"
+        priority: HIGH
+        status: active
+      - mistake: "Mirroring the snapshot into `useState`"
+        mechanism: "The copy misses a change between render and the effect's subscription, renders a known state during hydration where the server rendered unknown, and can tear across components. `useLifecycle` handles all three."
+        source: "src/hooks/useLifecycle.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Deriving transitions from a re-render"
+        mechanism: 'This refreshes on mount and after hydration, when nothing returned, and misses a `background`, `foreground` pair that React batched into one render. Subscribe with `usePulse().on("foreground", …)` in an effect, as in Core Patterns.'
+        source: "docs/states-and-transitions.md#what-counts-as-a-transition"
+        priority: HIGH
+        status: active
+      - mistake: "Creating the Pulse in a component"
+        mechanism: "`useMemo(() => new Pulse(...), [])` or `useState(() => new Pulse(...))` creates an instance per mount that nobody starts or disposes correctly, and Strict Mode creates two. Create it in a module, publish it with `PulseProvider`."
+        source: "docs/getting-started.md"
+        priority: HIGH
+        status: active
+      - mistake: "Hooks outside a provider"
+        mechanism: "`usePulse()` and a sourceless `useLifecycle()` throw `PulseError` with `INVALID_CONFIGURATION` when no `PulseProvider` is above them. Wrap the tree once, or pass the source: `useLifecycle(pulse)`."
+        source: "src/hooks/usePulse.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Disposing while components can still mount"
+        mechanism: "Subscribing to a disposed Pulse throws `DISPOSED`, so a component that mounts after `dispose()` fails instead of reading a stale snapshot. Unmount the React tree and remove every integration before disposing."
+        source: "docs/react.md#teardown"
+        priority: MEDIUM
+        status: active
+  - name: vue-lifecycle
+    slug: vue-lifecycle
+    domain: framework-bindings
+    description: "Use when reading app lifecycle state in Vue 3 components and composables with @priemskiyyy/pulse-vue: PulseProvider, useLifecycle() or useLifecycle(source) as a read-only computed ref of phase and interaction, usePulse() as a computed ref for on() subscriptions cleaned up with onScopeDispose, Nuxt and server rendering where the ref reads unknown until mounted, and keeping start() and dispose() out of components. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or services outside components (lifecycle-integrations)."
+    packages:
+      - "@priemskiyyy/pulse-vue"
+    tasks:
+      - "Render the lifecycle state in a component"
+      - "Subscribe to transitions from a composable"
+      - "Render on a server and hydrate"
+    covers: []
+    failure_modes:
+      - mistake: "Copying `.value` during setup"
+        mechanism: 'The ref reads unknown until the component is mounted, so a value copied in `setup` is always `"unknown"` and never changes. Keep the ref and derive with `computed`.'
+        source: "src/composables/useLifecycle.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Subscribing to transitions during setup in a server-rendered app"
+        mechanism: "On the server, `setup` runs for every request and `onScopeDispose` never does, so each render adds a listener to the server's module-level Pulse that is never removed, holding the request's closures. Subscribe inside `onMounted`, as in Core Patterns; in a client-only app both forms behave the same."
+        source: "src/composables/useLifecycle.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Starting or disposing the Pulse in a component"
+        mechanism: "`pulse.start()` in `onMounted` and `pulse.dispose()` in `onUnmounted` ties the application's observation to one component: after the first unmount the Pulse cannot start again, and later subscriptions throw `DISPOSED`. Start it in the client entry; dispose only at an explicit teardown."
+        source: "docs/vue.md#it-only-observes"
+        priority: HIGH
+        status: active
+      - mistake: "Deriving transitions with `watch`"
+        mechanism: "A `watch` on `lifecycle.value.phase` fires when the mounted hook replaces unknown with the live state, where nothing returned, and a `background`, `foreground` pair inside one tick can coalesce into no change. Subscribe with `usePulse().value.on(...)` for edges."
+        source: "docs/states-and-transitions.md#what-counts-as-a-transition"
+        priority: HIGH
+        status: active
+      - mistake: "Composables outside a provider"
+        mechanism: "`usePulse()` and a sourceless `useLifecycle()` throw `PulseError` with `INVALID_CONFIGURATION` when no `PulseProvider` is above the component. Wrap the root once, or pass the source: `useLifecycle(pulse)`."
+        source: "src/composables/usePulse.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting a passed source to change"
+        mechanism: "`useLifecycle(source)` reads the source it was called with for the component's lifetime. To switch Pulses at runtime, change the provider's `pulse` prop, which `useLifecycle()` and `usePulse()` follow."
+        source: "src/composables/useLifecycle.ts"
+        priority: MEDIUM
+        status: active
+  - name: solid-lifecycle
+    slug: solid-lifecycle
+    domain: framework-bindings
+    description: "Use when reading app lifecycle state in Solid or SolidStart with @priemskiyyy/pulse-solid: PulseProvider, useLifecycle() or useLifecycle(source) as an accessor of phase and interaction, usePulse() as an accessor for on() subscriptions cleaned up with onCleanup, server rendering and hydration that read unknown until mounted, and keeping start() and dispose() out of components. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or services outside components (lifecycle-integrations)."
+    packages:
+      - "@priemskiyyy/pulse-solid"
+    tasks:
+      - "Render the lifecycle state in a component"
+      - "Subscribe to transitions from a component"
+      - "Render on a server and hydrate"
+    covers: []
+    failure_modes:
+      - mistake: "Reading the accessor once in the component body"
+        mechanism: 'A Solid component body runs once, before mount, when the accessor still reads unknown; the destructured `phase` is `"unknown"` forever. Read the accessor in JSX or a memo.'
+        source: "src/primitives/useLifecycle.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Starting or disposing the Pulse in a component"
+        mechanism: "`pulse.start()` in `onMount` and `pulse.dispose()` in `onCleanup` ties the application's observation to one component: after the first cleanup the Pulse cannot start again, and later subscriptions throw `DISPOSED`. Start it in the client entry; dispose only at an explicit teardown."
+        source: "docs/solid.md#it-only-observes"
+        priority: HIGH
+        status: active
+      - mistake: "Subscribing in the component body"
+        mechanism: "A component body runs once, so this subscription stays on the Pulse the provider held then and never moves to a new `pulse` prop. It also subscribes during every server render, until Solid disposes that render's root."
+        source: "src/primitives/usePulse.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Deriving transitions from an effect on the phase"
+        mechanism: 'A `createEffect` that calls `refresh()` when `lifecycle().phase` is `"foreground"` fires after mount, when unknown becomes the live state and nothing returned. Subscribe with `pulse().on("foreground", …)` for edges.'
+        source: "docs/states-and-transitions.md#what-counts-as-a-transition"
+        priority: MEDIUM
+        status: active
+      - mistake: "Primitives outside a provider"
+        mechanism: "`usePulse()` and a sourceless `useLifecycle()` throw `PulseError` with `INVALID_CONFIGURATION` when no `PulseProvider` is above them. Wrap the root once, or pass the source: `useLifecycle(pulse)`."
+        source: "src/primitives/usePulse.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting a passed source to change"
+        mechanism: "`useLifecycle(source)` reads the source it was called with for the owner's lifetime; it takes a source, not an accessor. To switch Pulses at runtime, change the provider's `pulse` prop, which `useLifecycle()` and `usePulse()` follow."
+        source: "src/primitives/useLifecycle.ts"
+        priority: MEDIUM
+        status: active
+  - name: svelte-lifecycle
+    slug: svelte-lifecycle
+    domain: framework-bindings
+    description: "Use when reading app lifecycle state in Svelte 5 or SvelteKit with @priemskiyyy/pulse-svelte: PulseProvider, useLifecycle() or useLifecycle(source) read through current for phase and interaction, usePulse().current.on() returned from $effect, keeping reactivity by reading current instead of destructuring it, server rendering and hydration that read unknown until mounted, and keeping start() and dispose() out of components. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or services outside components (lifecycle-integrations)."
+    packages:
+      - "@priemskiyyy/pulse-svelte"
+    tasks:
+      - "Render the lifecycle state in a component"
+      - "Subscribe to transitions from a component"
+      - "Render on a server and hydrate"
+    covers: []
+    failure_modes:
+      - mistake: "Destructuring `current`"
+        mechanism: 'Destructuring calls the getter once, during initialization, when it still reads unknown; the variable is `"unknown"` forever. Keep the object and read `current` where the value is used.'
+        source: "src/utilities/useLifecycle.svelte.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Starting or disposing the Pulse in a component"
+        mechanism: "`pulse.start()` in `onMount` or `$effect` and `pulse.dispose()` in its teardown ties the application's observation to one component: after the first teardown the Pulse cannot start again, and later subscriptions throw `DISPOSED`. Start it in the client entry; dispose only at an explicit teardown."
+        source: "docs/svelte.md#it-only-observes"
+        priority: HIGH
+        status: active
+      - mistake: "Deriving transitions from an effect on the phase"
+        mechanism: 'A `$effect` that calls `refresh()` when `lifecycle.current.phase` is `"foreground"` runs after mount, when unknown becomes the live state and nothing returned. Return `pulse.current.on("foreground", …)` from the effect for edges.'
+        source: "docs/states-and-transitions.md#what-counts-as-a-transition"
+        priority: MEDIUM
+        status: active
+      - mistake: "Calling the utilities outside component initialization"
+        mechanism: "Both utilities read Svelte context, so they must run while a component initializes: at the top of its script or in a function it calls synchronously. Called from an event handler, a timer or an async function after its first `await`, Svelte refuses the context read."
+        source: "src/utilities/usePulse.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting a passed source to change"
+        mechanism: "`useLifecycle(source)` reads the source it was called with for the component's lifetime. To switch Pulses at runtime, change the provider's `pulse` prop, which `useLifecycle()` and `usePulse()` follow."
+        source: "src/utilities/useLifecycle.svelte.ts"
+        priority: MEDIUM
+        status: active
+gaps:
+  - skill: react-native-adapter
+    question: "Confirm the iOS and Android mappings on physical devices."
+    context: "The skill states the adapter's mapping from source and fake-host tests; docs/verification.md lists physical iOS and Android AppState and focus order as not yet verified."
+    status: open
+  - skill: browser-adapter
+    question: "Confirm tab switches, back/forward cache restores, freeze and discard in real browsers."
+    context: "docs/verification.md lists real visibility and focus changes, persisted restoration, freeze and discard as not yet verified; the skill describes the adapter's rules, not engine evidence."
+    status: open
+  - skill: solid-lifecycle
+    question: "Add a component test example."
+    context: "Solid tests need the browser export conditions and vite-plugin-solid; the skill teaches the primitives without a test, and test-lifecycle covers the framework-free part."
+    status: open
+  - skill: svelte-lifecycle
+    question: "Add a component test example."
+    context: "Svelte component tests need the Svelte Vite plugin in the test runner; the skill teaches the utilities without a test, and test-lifecycle covers the framework-free part."
+    status: open
+tensions:
+  - name: "One application-owned Pulse, and embedded roots that own their own"
+    skills:
+      - pulse-runtime
+      - react-lifecycle
+      - vue-lifecycle
+      - solid-lifecycle
+      - svelte-lifecycle
+    description: "An application starts one Pulse at bootstrap and never disposes it from a component, yet an embedded root or micro-frontend creates, starts and disposes its own instance in its mount function."
+    implication: "An agent that carries the mount-function pattern into a component starts and disposes the shared Pulse in an effect, and Strict Mode or a remount leaves a Pulse that throws DISPOSED."
+  - name: "Phase for leaving, interaction for interruptions"
+    skills:
+      - lifecycle-integrations
+      - react-native-adapter
+      - browser-adapter
+      - migrate-to-pulse
+    description: "iOS inactive, a blurred window and the Android notification drawer change interaction only, and Android interaction stays unknown until focus evidence arrives."
+    implication: "An agent that gates work on interaction pauses it during Notification Center or keeps it off after an Android launch; one that migrates AppState code onto the phase silently drops the inactive behavior."
+  - name: "Services reconcile at once, bindings read unknown until mounted"
+    skills:
+      - lifecycle-integrations
+      - react-lifecycle
+      - vue-lifecycle
+      - solid-lifecycle
+      - svelte-lifecycle
+    description: "A service reads state.get() when it attaches, while every binding answers UNKNOWN_LIFECYCLE_STATE on the server and before mount so hydration matches."
+    implication: "An agent that copies a binding's value during setup keeps unknown forever, and one that derives transitions from the first re-render treats hydration as a return."
+  - name: "Edges versus position"
+    skills:
+      - pulse-runtime
+      - lifecycle-integrations
+      - test-lifecycle
+    description: "on() reports adjacent known phase changes only and never replays, while state.subscribe() reports every commit and get() answers the current snapshot."
+    implication: "An agent that builds state from transitions misses the baseline and late attachment; one that reacts to every commit treats interaction changes as leaving."
+cross_references:
+  - from: pulse-runtime
+    to: lifecycle-integrations
+    reason: "Services follow the snapshot with an explicit policy for unknown instead of copying it or waiting for an event."
+  - from: browser-adapter
+    to: react-native-adapter
+    reason: "Expo and React Native Web builds pick browser() for the web through platform files."
+  - from: write-adapter
+    to: test-lifecycle
+    reason: "The conformance suite and the mock adapter share the testing entry; application tests never need a real adapter."
+  - from: lifecycle-integrations
+    to: test-lifecycle
+    reason: "Services that accept a LifecycleSource are tested with a per-test Pulse over the mock adapter."
+  - from: migrate-to-pulse
+    to: react-lifecycle
+    reason: "Per-component AppState and visibility hooks become useLifecycle and usePulse."
+  - from: react-native-adapter
+    to: react-lifecycle
+    reason: "A React Native app reads its Pulse through the React binding."

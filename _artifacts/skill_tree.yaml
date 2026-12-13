@@ -1,0 +1,319 @@
+library:
+  name: pulse-workspace
+generated_from:
+  domain_map: _artifacts/domain_map.yaml
+  skill_spec: _artifacts/skill_spec.md
+skills:
+  - name: pulse-runtime
+    slug: pulse-runtime
+    domain: runtime
+    package: packages/pulse
+    path: skills/pulse-runtime/SKILL.md
+    description: "Use when creating or driving the Pulse application lifecycle
+      runtime (@priemskiyyy/pulse): new Pulse({ adapter, now, onError,
+      onDiagnostic }), where the one instance lives, start() at bootstrap,
+      dispose() only at an explicit host teardown, reading the phase and
+      interaction snapshot with state.get(), following it with state.subscribe()
+      instead of copying it, foreground and background transitions with on(),
+      observedAway, what unknown means, PulseError codes such as START_FAILED,
+      FAILED_INSTANCE and DISPOSED, and onError and onDiagnostic. Not for
+      choosing an adapter (browser-adapter, react-native-adapter), making
+      services follow the lifecycle (lifecycle-integrations), or components (the
+      framework binding skills)."
+    sources:
+      - src/utils/Pulse.ts
+      - src/utils/PulseError.ts
+      - src/types/PulseOptions.ts
+      - src/types/ObservableValue.ts
+      - src/types/ForegroundEvent.ts
+      - src/types/PulseDiagnostic.ts
+      - priemskiyyy/pulse:docs/getting-started.md
+      - priemskiyyy/pulse:docs/states-and-transitions.md
+    requires: []
+    purpose:
+      "Teach the lifecycle of the one Pulse an application owns: constructing
+      observes nothing, the application starts it once and disposes it only at a
+      real teardown, and every reader follows the frozen snapshot and the two
+      transitions through subscriptions instead of copying a value or waiting
+      for a replay."
+  - name: browser-adapter
+    slug: browser-adapter
+    domain: adapters
+    package: packages/pulse
+    path: skills/browser-adapter/SKILL.md
+    description:
+      "Use when observing a web page's lifecycle with the Pulse browser
+      adapter (@priemskiyyy/pulse/browser): browser() or browser({ target }) for
+      another window's document, server rendering where the adapter is
+      unavailable and the state stays unknown, how document visibility and
+      window focus map to phase and interaction, pagehide, pageshow and the
+      back/forward cache, freeze, resume and prerendering, and web views such as
+      Electron renderers or Expo and React Native Web builds. Not for iOS and
+      Android native builds (react-native-adapter) or replacing existing
+      visibilitychange code (migrate-to-pulse)."
+    sources:
+      - src/adapters/browser/browser.ts
+      - src/adapters/browser/utils/sampleDocument.ts
+      - src/adapters/browser/types/BrowserOptions.ts
+      - priemskiyyy/pulse:docs/browser.md
+      - priemskiyyy/pulse:docs/decisions.md
+    requires:
+      - pulse-runtime
+    purpose:
+      "Teach what the browser adapter observes and what it does not: visibility
+      is the phase and window focus the interaction, pagehide holds background
+      until pageshow so one Pulse survives the back/forward cache, a server
+      render stays unknown, and no browser event is a guaranteed exit hook."
+  - name: react-native-adapter
+    slug: react-native-adapter
+    domain: adapters
+    package: packages/pulse
+    path: skills/react-native-adapter/SKILL.md
+    description: "Use when observing a React Native or Expo app's lifecycle with
+      Pulse (@priemskiyyy/pulse/react-native): reactNative({ appState: AppState,
+      platform: Platform.OS }), how iOS active, inactive, background and
+      extension and Android active, focus and blur map to phase and interaction,
+      why Android interaction stays unknown until focus evidence arrives,
+      choosing browser() for the web build with .native.ts and .web.ts files,
+      and headless tasks. Not for the runtime itself (pulse-runtime) or
+      replacing existing AppState listeners (migrate-to-pulse)."
+    sources:
+      - src/adapters/react-native/reactNative.ts
+      - src/adapters/react-native/types/AppStateLike.ts
+      - src/adapters/react-native/utils/constants/classifications.ts
+      - src/adapters/react-native/utils/constants/states.ts
+      - priemskiyyy/pulse:docs/react-native.md
+      - priemskiyyy/pulse:docs/decisions.md
+    requires:
+      - pulse-runtime
+    purpose:
+      "Teach the React Native adapter: the application passes AppState and
+      Platform.OS in, iOS inactive is foreground without interaction, Android
+      interaction is unknown until a focus or blur arrives, the web build uses
+      the browser adapter, and nothing in JavaScript runs early enough to hide
+      content from the app switcher."
+  - name: lifecycle-integrations
+    slug: lifecycle-integrations
+    domain: integrations
+    package: packages/pulse
+    path: skills/lifecycle-integrations/SKILL.md
+    description: "Use when making application work follow the app lifecycle with
+      Pulse (@priemskiyyy/pulse): pausing and resuming polling, sockets or
+      timers in background, refreshing data when the app comes back to
+      foreground, wiring TanStack Query's focusManager to Pulse, deciding what
+      unknown and interaction-only changes mean for a service, reconciling a
+      service that attaches late with the current state instead of waiting for
+      an event, async work in transition listeners, and why observedAway is no
+      session timeout, authorization or billing signal. Not for creating or
+      starting the Pulse (pulse-runtime) or components (the framework binding
+      skills)."
+    sources:
+      - src/types/LifecycleSource.ts
+      - src/types/ObservableValue.ts
+      - src/types/ForegroundEvent.ts
+      - priemskiyyy/pulse:docs/recipes.md
+      - priemskiyyy/pulse:examples/shared/recipes/observeForegroundEligibility.ts
+      - priemskiyyy/pulse:examples/shared/recipes/installPulseQueryFocus.ts
+      - priemskiyyy/pulse:docs/states-and-transitions.md
+    requires:
+      - pulse-runtime
+    purpose:
+      "Teach services to follow the lifecycle with their own explicit policy:
+      reconcile with the current state at once and on every change, react to
+      transitions only for edges, keep unknown distinct from background, own
+      every subscription they create, and never treat the away estimate as a
+      security or billing signal."
+  - name: write-adapter
+    slug: write-adapter
+    domain: adapters
+    package: packages/pulse
+    path: skills/write-adapter/SKILL.md
+    description: "Use when writing a custom Pulse lifecycle adapter
+      (@priemskiyyy/pulse) for a host the browser and React Native adapters do
+      not cover: the LifecycleAdapter { name, available, observe } contract,
+      reporting complete snapshots through observer.next and failures through
+      observer.error, the baseline race between subscribing and reading, a
+      synchronous idempotent cleanup that removes only its own subscriptions,
+      borrowing the platform module instead of importing it, and proving the
+      adapter with testLifecycleAdapter and an AdapterConformanceHarness from
+      @priemskiyyy/pulse/testing."
+    sources:
+      - src/types/LifecycleAdapter.ts
+      - src/types/LifecycleObserver.ts
+      - src/utils/internal/intake/readObservation.ts
+      - src/testing/testLifecycleAdapter.ts
+      - src/testing/types/AdapterConformanceHarness.ts
+      - priemskiyyy/pulse:docs/custom-adapters.md
+    requires:
+      - pulse-runtime
+    purpose:
+      "Teach the adapter contract as a plain object over a host the application
+      owns: a cheap synchronous probe, a synchronous observe that reports
+      complete snapshots in order and subscribes before it reads, a cleanup that
+      removes only its own subscriptions, and the runner-independent conformance
+      suite that proves it."
+  - name: test-lifecycle
+    slug: test-lifecycle
+    domain: testing
+    package: packages/pulse
+    path: skills/test-lifecycle/SKILL.md
+    description:
+      "Use when testing application code that reacts to Pulse lifecycle
+      state or transitions (@priemskiyyy/pulse/testing): createMockAdapter with
+      initial, deferInitial, emit, error, resolveInitial and stats,
+      createTestClock with advance and set for observedAway, asserting snapshots
+      and events without timers, fake timers or real visibility changes,
+      checking that code unsubscribes and never starts or disposes the Pulse,
+      and the unsafe late-callback helpers. Not for proving a custom adapter
+      (write-adapter)."
+    sources:
+      - src/testing/createMockAdapter.ts
+      - src/testing/createTestClock.ts
+      - src/testing/types/MockLifecycleAdapter.ts
+      - src/testing/types/TestClock.ts
+      - priemskiyyy/pulse:docs/testing.md
+    requires:
+      - pulse-runtime
+    purpose:
+      "Teach tests that drive a real Pulse over the scriptable mock adapter and
+      a manual clock: no faked document visibility, no sleeping, no fake timers,
+      one Pulse per test, and assertions on what the code under test subscribed
+      to and cleaned up."
+  - name: migrate-to-pulse
+    slug: migrate-to-pulse
+    domain: adoption
+    package: packages/pulse
+    path: skills/migrate-to-pulse/SKILL.md
+    description: "Use when replacing hand-written lifecycle code with Pulse
+      (@priemskiyyy/pulse): React Native AppState.addEventListener('change')
+      handlers and useAppState hooks, the
+      appState.current.match(/inactive|background/) return check, document
+      visibilitychange listeners and document.hidden or visibilityState checks,
+      window focus and blur refetch listeners, and pagehide handlers; mapping
+      each to state.subscribe or on(), moving listeners out of components into
+      one Pulse the application starts, and keeping or deliberately changing
+      behavior for iOS inactive, focus-only changes and unknown."
+    sources:
+      - src/utils/Pulse.ts
+      - src/adapters/react-native/utils/constants/classifications.ts
+      - src/adapters/browser/utils/sampleDocument.ts
+      - priemskiyyy/pulse:README.md
+      - priemskiyyy/pulse:docs/states-and-transitions.md
+      - priemskiyyy/pulse:docs/react-native.md
+      - priemskiyyy/pulse:docs/browser.md
+    requires:
+      - pulse-runtime
+      - lifecycle-integrations
+    purpose:
+      Teach a migration that replaces every direct lifecycle listener with one
+      bootstrap-owned Pulse, maps each old check to the snapshot or a
+      transition, and makes each behavior difference (iOS inactive, focus-only
+      changes, the first state, unknown) an explicit decision instead of an
+      accident.
+  - name: react-lifecycle
+    slug: react-lifecycle
+    domain: framework-bindings
+    package: packages/react
+    path: skills/react-lifecycle/SKILL.md
+    description: "Use when reading app lifecycle state in React or React Native
+      components with @priemskiyyy/pulse-react: PulseProvider, useLifecycle() or
+      useLifecycle(source) for phase and interaction, usePulse() with useEffect
+      for on('foreground') and on('background') subscriptions, server rendering
+      and hydration that read unknown first, Strict Mode, and keeping start()
+      and dispose() out of components and effects. Not for creating the Pulse or
+      choosing an adapter (pulse-runtime, browser-adapter, react-native-adapter)
+      or services outside components (lifecycle-integrations)."
+    sources:
+      - src/hooks/useLifecycle.ts
+      - src/hooks/usePulse.ts
+      - src/context/PulseProvider.tsx
+      - priemskiyyy/pulse:docs/react.md
+    requires:
+      - "@priemskiyyy/pulse#pulse-runtime"
+    purpose:
+      "Teach the React binding: the Pulse is created, started and disposed
+      outside React, the provider only publishes it, useLifecycle is the
+      subscription to the snapshot, and transitions are subscribed with usePulse
+      in an effect instead of being derived from re-renders."
+  - name: vue-lifecycle
+    slug: vue-lifecycle
+    domain: framework-bindings
+    package: packages/vue
+    path: skills/vue-lifecycle/SKILL.md
+    description: "Use when reading app lifecycle state in Vue 3 components and
+      composables with @priemskiyyy/pulse-vue: PulseProvider, useLifecycle() or
+      useLifecycle(source) as a read-only computed ref of phase and interaction,
+      usePulse() as a computed ref for on() subscriptions cleaned up with
+      onScopeDispose, Nuxt and server rendering where the ref reads unknown
+      until mounted, and keeping start() and dispose() out of components. Not
+      for creating the Pulse or choosing an adapter (pulse-runtime,
+      browser-adapter) or services outside components (lifecycle-integrations)."
+    sources:
+      - src/composables/useLifecycle.ts
+      - src/composables/usePulse.ts
+      - src/context/PulseProvider.ts
+      - priemskiyyy/pulse:docs/vue.md
+    requires:
+      - "@priemskiyyy/pulse#pulse-runtime"
+    purpose:
+      "Teach the Vue binding: the Pulse is created, started and disposed outside
+      Vue, PulseProvider only publishes it, useLifecycle is a read-only computed
+      ref that reads unknown until mounted, and transition subscriptions are
+      made after mount and released with the component's scope."
+  - name: solid-lifecycle
+    slug: solid-lifecycle
+    domain: framework-bindings
+    package: packages/solid
+    path: skills/solid-lifecycle/SKILL.md
+    description:
+      "Use when reading app lifecycle state in Solid or SolidStart with
+      @priemskiyyy/pulse-solid: PulseProvider, useLifecycle() or
+      useLifecycle(source) as an accessor of phase and interaction, usePulse()
+      as an accessor for on() subscriptions cleaned up with onCleanup, server
+      rendering and hydration that read unknown until mounted, and keeping
+      start() and dispose() out of components. Not for creating the Pulse or
+      choosing an adapter (pulse-runtime, browser-adapter) or services outside
+      components (lifecycle-integrations)."
+    sources:
+      - src/primitives/useLifecycle.ts
+      - src/primitives/usePulse.ts
+      - src/context/PulseProvider.ts
+      - priemskiyyy/pulse:docs/solid.md
+    requires:
+      - "@priemskiyyy/pulse#pulse-runtime"
+    purpose:
+      "Teach the Solid binding: the Pulse is created, started and disposed
+      outside Solid, PulseProvider only publishes it, both primitives answer
+      accessors that are read where they are used, the snapshot reads unknown
+      until mounted, and transition subscriptions live in effects that never run
+      on the server."
+  - name: svelte-lifecycle
+    slug: svelte-lifecycle
+    domain: framework-bindings
+    package: packages/svelte
+    path: skills/svelte-lifecycle/SKILL.md
+    description:
+      "Use when reading app lifecycle state in Svelte 5 or SvelteKit with
+      @priemskiyyy/pulse-svelte: PulseProvider, useLifecycle() or
+      useLifecycle(source) read through current for phase and interaction,
+      usePulse().current.on() returned from $effect, keeping reactivity by
+      reading current instead of destructuring it, server rendering and
+      hydration that read unknown until mounted, and keeping start() and
+      dispose() out of components. Not for creating the Pulse or choosing an
+      adapter (pulse-runtime, browser-adapter) or services outside components
+      (lifecycle-integrations)."
+    sources:
+      - src/utilities/useLifecycle.svelte.ts
+      - src/utilities/usePulse.ts
+      - src/context/PulseProvider.svelte
+      - priemskiyyy/pulse:docs/svelte.md
+    requires:
+      - "@priemskiyyy/pulse#pulse-runtime"
+    purpose:
+      "Teach the Svelte binding: the Pulse is created, started and disposed
+      outside Svelte, PulseProvider only publishes it, both utilities are read
+      through a current getter that must not be destructured, the snapshot reads
+      unknown until mounted, and transition subscriptions are returned from
+      effects."
+distribution:
+  mode: none

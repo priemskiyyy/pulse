@@ -17,6 +17,8 @@ const workspace = fileURLToPath(new URL("..", import.meta.url));
 const directory = path.join(workspace, "packages/pulse");
 const artifacts = path.join(workspace, ".artifacts");
 const release = path.join(artifacts, "release");
+// The TanStack Intent skills a package lists in `files`, markdown only.
+const SKILL_FILE = /^skills\/[\w-]+\/(?:SKILL|references\/[\w-]+)\.md$/;
 const consumer = mkdtempSync(path.join(tmpdir(), "pulse-consumer-"));
 
 const rootManifest = JSON.parse(
@@ -175,6 +177,7 @@ try {
     files.every(
       (file) =>
         file.startsWith("dist/") ||
+        SKILL_FILE.test(file) ||
         ["README.md", "LICENSE", "package.json"].includes(file),
     ),
     `Unexpected packed files: ${files.join(", ")}`,

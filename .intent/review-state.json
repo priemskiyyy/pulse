@@ -438,6 +438,18 @@
       "evidence": [
         "Changed: docs/.vitepress/config.ts at 606f41ee68c5910c2ed31e6c60812e9cca644011"
       ]
+    },
+    "source:scripts/verify-release.mjs": {
+      "fingerprint": "59693280c3cff2444ad6b3a1e814fdc91c6ae9fd061d7cf91dd588d19cfad699",
+      "snapshot": {
+        "scripts/verify-release.mjs": "b774028e8dd8aedd250fdeed814bfa8a2947773f7dfb498785165796a6871822"
+      },
+      "head": "f1fc4b69bbf49a463c2ff58a0f42e6550a4e127f",
+      "outcome": "no-change",
+      "reason": "Release tooling: the tag parser strips only a whole version. No skill covers releasing.",
+      "evidence": [
+        "Changed: scripts/verify-release.mjs at f1fc4b69bbf49a463c2ff58a0f42e6550a4e127f"
+      ]
     }
   }
 }

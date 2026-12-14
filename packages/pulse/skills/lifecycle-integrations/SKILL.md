@@ -194,11 +194,19 @@ pulse.start();
 Use this when a service follows interaction, or when unknown should mean something other than paused.
 
 ```ts
+import type { InteractionState } from "@priemskiyyy/pulse";
+
 import { pulse } from "src/lifecycle";
+
+const PAUSES_MEDIA = {
+  available: false,
+  unavailable: true,
+  unknown: false,
+} satisfies Record<InteractionState, boolean>;
 
 export const pauseOnInterruption = (media: HTMLMediaElement) => {
   const apply = () => {
-    if (pulse.state.get().interaction !== "unavailable") {
+    if (!PAUSES_MEDIA[pulse.state.get().interaction]) {
       return;
     }
 

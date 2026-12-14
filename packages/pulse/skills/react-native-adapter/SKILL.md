@@ -98,7 +98,13 @@ export const followInterruptions = (setDimmed: (dimmed: boolean) => void) => {
 Use this when a service gates work or playback on the lifecycle and also runs on Android.
 
 ```ts
-import type { LifecycleState } from "@priemskiyyy/pulse";
+import type { InteractionState, LifecycleState } from "@priemskiyyy/pulse";
+
+const PLAYS = {
+  available: true,
+  unavailable: false,
+  unknown: true,
+} satisfies Record<InteractionState, boolean>;
 
 export const isEligibleForWork = ({ phase }: LifecycleState) =>
   phase === "foreground";
@@ -111,7 +117,7 @@ export const isEligibleForPlayback = ({
     return false;
   }
 
-  return interaction !== "unavailable";
+  return PLAYS[interaction];
 };
 ```
 

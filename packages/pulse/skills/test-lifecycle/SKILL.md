@@ -74,9 +74,13 @@ import type { LifecycleSource } from "@priemskiyyy/pulse";
 
 export const pauseOnBackground = (source: LifecycleSource, pause: () => void) =>
   source.state.subscribe(() => {
-    if (source.state.get().phase === "background") {
-      pause();
+    const isInBackground = source.state.get().phase === "background";
+
+    if (!isInBackground) {
+      return;
     }
+
+    pause();
   });
 ```
 
@@ -219,8 +223,7 @@ test("an adapter error is reported and changes no state", () => {
 Use this when a test checks `observedAway` or a clock failure.
 
 ```ts
-import { Pulse, PulseError } from "@priemskiyyy/pulse";
-import type { PulseErrorCode } from "@priemskiyyy/pulse";
+import { Pulse } from "@priemskiyyy/pulse";
 import { createMockAdapter, createTestClock } from "@priemskiyyy/pulse/testing";
 import { expect, test } from "vitest";
 
@@ -229,15 +232,11 @@ test("a clock that moves back pairs no away time", () => {
     initial: { phase: "foreground", interaction: "available" },
   });
   const clock = createTestClock(10_000);
-  const codes: PulseErrorCode[] = [];
+  const errors: unknown[] = [];
   const pulse = new Pulse({
     adapter: mock.adapter,
     now: clock.now,
-    onError: (error) => {
-      if (error instanceof PulseError) {
-        codes.push(error.code);
-      }
-    },
+    onError: (error) => errors.push(error),
   });
   const away: Array<number | null> = [];
 
@@ -248,7 +247,7 @@ test("a clock that moves back pairs no away time", () => {
   mock.emit({ phase: "foreground", interaction: "available" });
 
   expect(away).toEqual([null]);
-  expect(codes).toEqual(["INVALID_CLOCK"]);
+  expect(errors).toEqual([expect.objectContaining({ code: "INVALID_CLOCK" })]);
 
   pulse.dispose();
 });

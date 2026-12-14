@@ -93,13 +93,19 @@ window.addEventListener("pageshow", (event) => {
 Use this when code cares whether the window has focus, not whether the page is visible.
 
 ```ts
+import type { InteractionState } from "@priemskiyyy/pulse";
+
 import { pulse } from "src/lifecycle";
+
+const FOCUSED = {
+  available: true,
+  unavailable: false,
+  unknown: null,
+} satisfies Record<InteractionState, boolean | null>;
 
 export const followFocus = (apply: (focused: boolean | null) => void) => {
   const read = () => {
-    const { interaction } = pulse.state.get();
-
-    apply(interaction === "unknown" ? null : interaction === "available");
+    apply(FOCUSED[pulse.state.get().interaction]);
   };
 
   read();

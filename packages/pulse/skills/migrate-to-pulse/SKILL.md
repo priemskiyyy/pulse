@@ -184,9 +184,9 @@ Use this when a component reads a hand-written `useAppState` or `usePageVisibili
 import { useLifecycle } from "@priemskiyyy/pulse-react";
 
 export const AwayBanner = () => {
-  const { phase } = useLifecycle();
+  const isInBackground = useLifecycle().phase === "background";
 
-  return phase === "background" ? <p>Paused while in background</p> : null;
+  return isInBackground ? <p>Paused while in background</p> : null;
 };
 ```
 
@@ -262,9 +262,13 @@ import { pulse } from "src/lifecycle";
 
 export const pauseWhenInterrupted = (pausePlayback: () => void) => {
   const apply = () => {
-    if (pulse.state.get().interaction === "unavailable") {
-      pausePlayback();
+    const isInterrupted = pulse.state.get().interaction === "unavailable";
+
+    if (!isInterrupted) {
+      return;
     }
+
+    pausePlayback();
   };
 
   apply();

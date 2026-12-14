@@ -180,7 +180,7 @@ export const pulse = new Pulse({
 
 - `onError` receives every error a running Pulse reports, with a frozen context. Without it, Pulse writes to `console.error`.
 - Reporting an error never changes the state on its own. The exception is an invalid observation (background with an interaction other than `unavailable`): Pulse publishes unknown and reports `INVALID_OBSERVATION`.
-- `onDiagnostic` receives records synchronously. None is built without it, and Pulse keeps no history.
+- `onDiagnostic` receives records synchronously. None is built without it, and Pulse keeps no history. This one logs only `unavailable` and lets the other records pass.
 
 | Error `origin`        | What failed                                                      |
 | --------------------- | ---------------------------------------------------------------- |
@@ -224,9 +224,11 @@ export const startLifecycle = () => {
   } catch (error) {
     if (error instanceof PulseError && error.code === "START_FAILED") {
       console.warn("Lifecycle observation failed to start", error.cause);
+
+      return null;
     }
 
-    return null;
+    throw error;
   }
 
   return pulse;
@@ -236,6 +238,7 @@ export const startLifecycle = () => {
 - A failed start is final for that instance, and it clears its listeners.
 - After it, every call that starts or subscribes throws `FAILED_INSTANCE`.
 - To retry, create a new Pulse and register again.
+- A new instance's `start()` throws only `START_FAILED`, so anything else is a bug and is rethrown.
 
 ### Dispose only at an explicit teardown
 
@@ -356,13 +359,13 @@ import type { LifecyclePhase } from "@priemskiyyy/pulse";
 
 import { pulse } from "src/lifecycle";
 
-const pausesPolling = {
+const PAUSES_POLLING = {
   foreground: false,
   background: true,
   unknown: true,
 } satisfies Record<LifecyclePhase, boolean>;
 
-export const shouldPausePolling = () => pausesPolling[pulse.state.get().phase];
+export const shouldPausePolling = () => PAUSES_POLLING[pulse.state.get().phase];
 ```
 
 `unknown` means no usable evidence: before `start()`, on a server, with an unavailable adapter, after an unmapped platform status, and for Android interaction until focus evidence arrives. Reading `phase !== "foreground"` as "the user left", or `interaction !== "available"` as "unfocused", turns missing evidence into a claim; decide per service what unknown means and name it in code. Source: docs/states-and-transitions.md#two-fields.

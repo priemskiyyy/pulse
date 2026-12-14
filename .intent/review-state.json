@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "82890ece043f2b32f82836212036a6e81a2872e3",
+  "baseline": "4855b4fe83dc76779292270d37324363d55cd9eb",
   "items": {
     "skill:packages/pulse/skills/browser-adapter/SKILL.md": {
       "fingerprint": "f5938a74257a99143f4ecf4b6a10573dd30b0b74d3dd214404d8a9e26fa3eb76",
@@ -12,7 +12,7 @@
         "packages/pulse/src/adapters/browser/types/BrowserOptions.ts": "9ea2a308ade7357a1da5391c49ad0a6384519d7b72af606119f4e528b647b421",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c"
       },
-      "head": "25eb35a06b37035e657c2fb46680723cbba7c7f1",
+      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -31,7 +31,7 @@
         "packages/pulse/src/types/LifecycleSource.ts": "0e177233e9cc8ea050423a018842434ac17b7b5566d151145291f57aa445cf5b",
         "packages/pulse/src/types/ObservableValue.ts": "b01d6ca55e91d1ba9ca6b318ea899cec803285dbb99d459cc4a601f62e01442b"
       },
-      "head": "25eb35a06b37035e657c2fb46680723cbba7c7f1",
+      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -50,7 +50,7 @@
         "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "6a0dd2262f77bb5aa31f4d429928f729d2c5cbc8d6530fce71b67ad9e6eed0eb",
         "packages/pulse/src/utils/Pulse.ts": "4d116b22303c7fb8e594cf958557eb73f07caff1a05c281bc5f8a7e32c2f549a"
       },
-      "head": "25eb35a06b37035e657c2fb46680723cbba7c7f1",
+      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -71,7 +71,7 @@
         "packages/pulse/src/utils/Pulse.ts": "4d116b22303c7fb8e594cf958557eb73f07caff1a05c281bc5f8a7e32c2f549a",
         "packages/pulse/src/utils/PulseError.ts": "5170499a1f6f28f243f059c04547cf7fa630e4684b338bccfedaed06ae0a0139"
       },
-      "head": "25eb35a06b37035e657c2fb46680723cbba7c7f1",
+      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -89,7 +89,7 @@
         "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "6a0dd2262f77bb5aa31f4d429928f729d2c5cbc8d6530fce71b67ad9e6eed0eb",
         "packages/pulse/src/adapters/react-native/utils/constants/states.ts": "e318d67cc4257049ec23736764b76d6c358bf2d6500ae9c1bd8b92edf20f3dcc"
       },
-      "head": "25eb35a06b37035e657c2fb46680723cbba7c7f1",
+      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -106,7 +106,7 @@
         "packages/pulse/src/testing/types/MockLifecycleAdapter.ts": "d893072c6900f873178ace61d893db525afe9774e39d96c0f1e6cb7c355593f2",
         "packages/pulse/src/testing/types/TestClock.ts": "1537c371a86bfbeddae247982628aeb149f67a902c633e53f0f840af4692e51b"
       },
-      "head": "25eb35a06b37035e657c2fb46680723cbba7c7f1",
+      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -124,7 +124,7 @@
         "packages/pulse/src/types/LifecycleObserver.ts": "3569d3abc6bc9c99fafc1a4a936a831a5971cb14a8cdbcefc9dac66161656f38",
         "packages/pulse/src/utils/internal/intake/readObservation.ts": "f1e4042144f72d9a3e64077afac7904265b56c214df4444915dc02062293eb09"
       },
-      "head": "25eb35a06b37035e657c2fb46680723cbba7c7f1",
+      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -140,7 +140,7 @@
         "packages/react/src/hooks/useLifecycle.ts": "f8c77ad543b0de157a189a2946b1dc512d425ba1ffb28992684d02756e7b06b9",
         "packages/react/src/hooks/usePulse.ts": "b91c3d9b77c495348591c41d050558c28242d32195288852f0cf8428ca736d18"
       },
-      "head": "25eb35a06b37035e657c2fb46680723cbba7c7f1",
+      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -156,7 +156,7 @@
         "packages/solid/src/primitives/useLifecycle.ts": "8229b643db16052fdd76ada344c80fa86f86ce740b5765ac720dbb57edd1d10c",
         "packages/solid/src/primitives/usePulse.ts": "0e4f767a5211d30db32ea4cb4bb1acf9d533c4e890304f1e01725f05a573e1bd"
       },
-      "head": "25eb35a06b37035e657c2fb46680723cbba7c7f1",
+      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -172,7 +172,7 @@
         "packages/svelte/src/utilities/useLifecycle.svelte.ts": "0c1b3809cbd0096579477506d29a24169fcec21a6fb077805874b7d9a1d4abd9",
         "packages/svelte/src/utilities/usePulse.ts": "cfa2b75ea2a5b2a996dfd71ad1850b386a905363a52c9b42e3b7f33927b9343e"
       },
-      "head": "25eb35a06b37035e657c2fb46680723cbba7c7f1",
+      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -188,7 +188,7 @@
         "packages/vue/src/composables/usePulse.ts": "428b0a278f3af8cce4198af816c884fbbb8d0dcb96b5d10ddffa04537b342647",
         "packages/vue/src/context/PulseProvider.ts": "10a7805fb6b9cc4a552d8fb96aa797a4375b4128496c28281a4f51864aed0559"
       },
-      "head": "25eb35a06b37035e657c2fb46680723cbba7c7f1",
+      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -264,7 +264,7 @@
         "packages/vue/src/composables/usePulse.ts": "428b0a278f3af8cce4198af816c884fbbb8d0dcb96b5d10ddffa04537b342647",
         "packages/vue/src/context/PulseProvider.ts": "10a7805fb6b9cc4a552d8fb96aa797a4375b4128496c28281a4f51864aed0559"
       },
-      "head": "25eb35a06b37035e657c2fb46680723cbba7c7f1",
+      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -276,7 +276,7 @@
       "snapshot": {
         "packages/react/README.md": "cd8035ece31847a8eab2219e18d746c4c5aedd9f7df5e95671c2f21b0e70d732"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "4855b4fe83dc76779292270d37324363d55cd9eb",
       "outcome": "updated",
       "reason": "First batch: 11 skills authored and checked against the package sources",
       "evidence": [
@@ -300,7 +300,7 @@
       "snapshot": {
         "packages/svelte/README.md": "8a23535159347eca84f166bbdc7f690729ec07aea6b0a0e304ce087219a8591d"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "4855b4fe83dc76779292270d37324363d55cd9eb",
       "outcome": "updated",
       "reason": "First batch: 11 skills authored and checked against the package sources",
       "evidence": [
@@ -312,7 +312,7 @@
       "snapshot": {
         "packages/vue/README.md": "d37f35b54cad39809e7cbe023e045bc15ad10d0a9f5a20013c465ede4b48b609"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "4855b4fe83dc76779292270d37324363d55cd9eb",
       "outcome": "updated",
       "reason": "First batch: 11 skills authored and checked against the package sources",
       "evidence": [
@@ -324,7 +324,7 @@
       "snapshot": {
         "scripts/verify-packages.mjs": "89ff3e64d48b203f921300e7a3c0c2f9bab62c76cfd33909868ecb1b53879084"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "4855b4fe83dc76779292270d37324363d55cd9eb",
       "outcome": "updated",
       "reason": "First batch: 11 skills authored and checked against the package sources",
       "evidence": [
@@ -420,7 +420,7 @@
       "snapshot": {
         "CHANGELOG.md": "4703565aebed82cadc0f8829b2bf622f9174c23f35a64839e89f33169d9f99f3"
       },
-      "head": "606f41ee68c5910c2ed31e6c60812e9cca644011",
+      "head": "a77bb9b8287aa98cdf5c8542334ade5d995c82be",
       "outcome": "no-change",
       "reason": "Release preparation: versions and changelog only",
       "evidence": [
@@ -432,7 +432,7 @@
       "snapshot": {
         "docs/.vitepress/config.ts": "9b9b0fb8a5054d2f51ac3739f61c19d7688a18c18e7228a88c09df8af6f4b199"
       },
-      "head": "606f41ee68c5910c2ed31e6c60812e9cca644011",
+      "head": "a77bb9b8287aa98cdf5c8542334ade5d995c82be",
       "outcome": "no-change",
       "reason": "Release preparation: versions and changelog only",
       "evidence": [

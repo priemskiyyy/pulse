@@ -16,7 +16,8 @@ on:
       - "scripts/verify-docs.mjs"
       - "scripts/build-demo.mjs"
       - "scripts/verify-snippets.mjs"
-      - "scripts/snippets.ambient.d.ts"
+      - "scripts/snippets.*.d.ts"
+      - "scripts/snippets/**"
   push:
     branches:
       - "main"
@@ -32,7 +33,8 @@ on:
       - "scripts/verify-docs.mjs"
       - "scripts/build-demo.mjs"
       - "scripts/verify-snippets.mjs"
-      - "scripts/snippets.ambient.d.ts"
+      - "scripts/snippets.*.d.ts"
+      - "scripts/snippets/**"
 
 permissions:
   contents: read

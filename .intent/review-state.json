@@ -3,66 +3,66 @@
   "baseline": "82890ece043f2b32f82836212036a6e81a2872e3",
   "items": {
     "skill:packages/pulse/skills/browser-adapter/SKILL.md": {
-      "fingerprint": "bc608ffdcfbaedd2d1f44a40e01ac177ebe87c5187fed3f7ac1fc692da9ea14d",
+      "fingerprint": "b169c4812e5d6b9a4fb780bc1ee5dea144a41d861b1c9c97f0880d570b6a30ba",
       "snapshot": {
         "docs/browser.md": "af69fb693f9938de101226b767453c2def132f4dab652553ff68d71306270abb",
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
-        "packages/pulse/skills/browser-adapter/SKILL.md": "e4f498c1edaa8c6546b79cb1f2baa4fa56ba0518a36a42be083e9d64ffadaf86",
+        "packages/pulse/skills/browser-adapter/SKILL.md": "d94bf276ba78bdca09eef50073f52487d8cb1d319fd6d3ced5fe81287abe0537",
         "packages/pulse/src/adapters/browser/browser.ts": "05f1379481f49f7896e1636b923da65c3067f1e778b4b18c80649cdf2352bf75",
         "packages/pulse/src/adapters/browser/types/BrowserOptions.ts": "9ea2a308ade7357a1da5391c49ad0a6384519d7b72af606119f4e528b647b421",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c"
       },
-      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
       "outcome": "updated",
-      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
+      "reason": "Every dispatch on phase or interaction covers each variant or names its yes or no check, and unhandled start errors are rethrown",
       "evidence": [
-        "Changed: packages/pulse/skills/browser-adapter/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
+        "Changed: packages/pulse/skills/browser-adapter/SKILL.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
       ]
     },
     "skill:packages/pulse/skills/lifecycle-integrations/SKILL.md": {
-      "fingerprint": "0ea7e8757155a52df36f47f5a4b2fd84279dd6a4c532063bb75f6b01c8c3c031",
+      "fingerprint": "68626d84799c553c47d618a661994100c403c29cca556f3d0a505357f9bc8d59",
       "snapshot": {
         "docs/recipes.md": "0d61951364ca6534d8c2f0603986e5035f9749964bdaedd6e2c58bb56ab0f27b",
         "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
         "examples/shared/recipes/installPulseQueryFocus.ts": "302147288dfb3489acba8be0be869ea9940aa12ff9fc5e753774acff1e5b44b7",
         "examples/shared/recipes/observeForegroundEligibility.ts": "71d907a5cfd22d782ab71e216bf151c5dbf02d644a164c05e5f435b631e5324b",
-        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "46f7ec50a317da1d8bbf742f79e1de3bc21fc93f476ab5648af4ac7d6afe2a5f",
+        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "0866045c3f79b9735cb31d8bac71d7065d361b20fc527736c3e70aa05104989f",
         "packages/pulse/src/types/ForegroundEvent.ts": "a84445a39499cbbbbe6b3f3a0f532a732fced4c3d05edfef7321f64872be7e8a",
         "packages/pulse/src/types/LifecycleSource.ts": "0e177233e9cc8ea050423a018842434ac17b7b5566d151145291f57aa445cf5b",
         "packages/pulse/src/types/ObservableValue.ts": "b01d6ca55e91d1ba9ca6b318ea899cec803285dbb99d459cc4a601f62e01442b"
       },
-      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
       "outcome": "updated",
-      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
+      "reason": "Every dispatch on phase or interaction covers each variant or names its yes or no check, and unhandled start errors are rethrown",
       "evidence": [
-        "Changed: packages/pulse/skills/lifecycle-integrations/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
+        "Changed: packages/pulse/skills/lifecycle-integrations/SKILL.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
       ]
     },
     "skill:packages/pulse/skills/migrate-to-pulse/SKILL.md": {
-      "fingerprint": "21119305264328692cf844c34dc56b3f11c2a4d05de0e2dc6c9147358dfb85fd",
+      "fingerprint": "0d80ebfe954644aa0cc2ce8d37289ca3057714aa1bdf799d20f97813b0a08f73",
       "snapshot": {
         "README.md": "93db4cb0d738c427d45af38519feed49e9c8de477587d48370321666b1af45af",
         "docs/browser.md": "af69fb693f9938de101226b767453c2def132f4dab652553ff68d71306270abb",
         "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
         "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
-        "packages/pulse/skills/migrate-to-pulse/SKILL.md": "b7d35ebff3ef888de671e7bcac2704141b54c9397b3f41f546c03a2e94befcb0",
+        "packages/pulse/skills/migrate-to-pulse/SKILL.md": "359cc0473fdcafed840e6092080f84552c015cc9d4d21edc0a82a673c56ba63e",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c",
         "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "6a0dd2262f77bb5aa31f4d429928f729d2c5cbc8d6530fce71b67ad9e6eed0eb",
         "packages/pulse/src/utils/Pulse.ts": "4d116b22303c7fb8e594cf958557eb73f07caff1a05c281bc5f8a7e32c2f549a"
       },
-      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
       "outcome": "updated",
-      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
+      "reason": "Every dispatch on phase or interaction covers each variant or names its yes or no check, and unhandled start errors are rethrown",
       "evidence": [
-        "Changed: packages/pulse/skills/migrate-to-pulse/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
+        "Changed: packages/pulse/skills/migrate-to-pulse/SKILL.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
       ]
     },
     "skill:packages/pulse/skills/pulse-runtime/SKILL.md": {
-      "fingerprint": "7a61aebda7a13b4816501cbcbcda058c4de1459a1f2940aec34b996ba4566b3a",
+      "fingerprint": "d7a758049b245f02de44caf4e09f8188d64f91cf6530f8f5de776132486afed9",
       "snapshot": {
         "docs/getting-started.md": "2f306cb75faa75ecb0440b83c176f890027d5385d5555abe681b1a65075c40a9",
         "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
-        "packages/pulse/skills/pulse-runtime/SKILL.md": "4638e4428e956998c0d936a5f185b1a3d176a13a8fd6125fe48b82af2b7629d1",
+        "packages/pulse/skills/pulse-runtime/SKILL.md": "2489463fd58c51255b83ea572398738b1c038256b08e484903650e84dfd7ffd8",
         "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "9603e0205efe1fadb4c6feb39a02d690157122ba0e438820f89cf8ec2627fc13",
         "packages/pulse/src/types/ForegroundEvent.ts": "a84445a39499cbbbbe6b3f3a0f532a732fced4c3d05edfef7321f64872be7e8a",
         "packages/pulse/src/types/ObservableValue.ts": "b01d6ca55e91d1ba9ca6b318ea899cec803285dbb99d459cc4a601f62e01442b",
@@ -71,46 +71,46 @@
         "packages/pulse/src/utils/Pulse.ts": "4d116b22303c7fb8e594cf958557eb73f07caff1a05c281bc5f8a7e32c2f549a",
         "packages/pulse/src/utils/PulseError.ts": "5170499a1f6f28f243f059c04547cf7fa630e4684b338bccfedaed06ae0a0139"
       },
-      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
       "outcome": "updated",
-      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
+      "reason": "Every dispatch on phase or interaction covers each variant or names its yes or no check, and unhandled start errors are rethrown",
       "evidence": [
-        "Changed: packages/pulse/skills/pulse-runtime/SKILL.md, packages/pulse/skills/pulse-runtime/references/delivery-order.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
+        "Changed: packages/pulse/skills/pulse-runtime/SKILL.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
       ]
     },
     "skill:packages/pulse/skills/react-native-adapter/SKILL.md": {
-      "fingerprint": "3ef7fa58c8e53632ed9d43ca096c26d05b09fb5aa793a1a1eeee7c6677e44c4a",
+      "fingerprint": "6843f863650c4ca8fd8b8eec6ac5aea41a0c3f1a43548c3deee7636ecb01d02a",
       "snapshot": {
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
         "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
-        "packages/pulse/skills/react-native-adapter/SKILL.md": "1d572702c117484f787e08740d8ae5d356f7881b77e4f4120672be4b7cc3d2a2",
+        "packages/pulse/skills/react-native-adapter/SKILL.md": "53282badf95026288130d5ac2fe59411b6a7f6ac31c0c6565b810813e370122e",
         "packages/pulse/src/adapters/react-native/reactNative.ts": "a6feeee0e55d300283113ef5ed725abee749ea1071c1106167dcfe6dd0dd17ff",
         "packages/pulse/src/adapters/react-native/types/AppStateLike.ts": "f4b6441ea09e5f1f5c19698a629e3f163dbfd4f69a141e8da2bdb3d161e9fa64",
         "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "6a0dd2262f77bb5aa31f4d429928f729d2c5cbc8d6530fce71b67ad9e6eed0eb",
         "packages/pulse/src/adapters/react-native/utils/constants/states.ts": "e318d67cc4257049ec23736764b76d6c358bf2d6500ae9c1bd8b92edf20f3dcc"
       },
-      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
       "outcome": "updated",
-      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
+      "reason": "Every dispatch on phase or interaction covers each variant or names its yes or no check, and unhandled start errors are rethrown",
       "evidence": [
-        "Changed: packages/pulse/skills/react-native-adapter/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
+        "Changed: packages/pulse/skills/react-native-adapter/SKILL.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
       ]
     },
     "skill:packages/pulse/skills/test-lifecycle/SKILL.md": {
-      "fingerprint": "2405e775dca20e9d2337a73125441896296ca4c75c795c2806a44d83d25ea94a",
+      "fingerprint": "b5c254f11bbd36643101131e4f7f691041de82b73e9e1e5a0d1ae9e23a5e34ec",
       "snapshot": {
         "docs/testing.md": "c4ffbbc050a47dfe6c4e1495ffabb171e9c3b058b63609b6578ee5cf090ee470",
-        "packages/pulse/skills/test-lifecycle/SKILL.md": "5317580c0fd2555f9fcda1c0fc85c10b8eacabbaa40401c6ce12bcd97c9d043c",
+        "packages/pulse/skills/test-lifecycle/SKILL.md": "bc3e19531dd55eb7d9667666ead96f926824cf3fff75849194cb8f55b9530311",
         "packages/pulse/src/testing/createMockAdapter.ts": "86c82021bdcba9e76699933468f04ad5d00201158f11ec7d8f97d558c9e73cf0",
         "packages/pulse/src/testing/createTestClock.ts": "5979453b177f442537805ebdeb5eff80597be6d05d8c7343071288c2714d42aa",
         "packages/pulse/src/testing/types/MockLifecycleAdapter.ts": "d893072c6900f873178ace61d893db525afe9774e39d96c0f1e6cb7c355593f2",
         "packages/pulse/src/testing/types/TestClock.ts": "1537c371a86bfbeddae247982628aeb149f67a902c633e53f0f840af4692e51b"
       },
-      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
       "outcome": "updated",
-      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
+      "reason": "Every dispatch on phase or interaction covers each variant or names its yes or no check, and unhandled start errors are rethrown",
       "evidence": [
-        "Changed: packages/pulse/skills/test-lifecycle/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
+        "Changed: packages/pulse/skills/test-lifecycle/SKILL.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
       ]
     },
     "skill:packages/pulse/skills/write-adapter/SKILL.md": {
@@ -164,39 +164,39 @@
       ]
     },
     "skill:packages/svelte/skills/svelte-lifecycle/SKILL.md": {
-      "fingerprint": "858632ff298372b0666ebdfc8172da10331a2f09ffb3192cc31cde53f4414f8d",
+      "fingerprint": "baa564a94113ef3794be74dc06b6f525ab8ab2941fe5c8dc04ea74e536b6d34c",
       "snapshot": {
         "docs/svelte.md": "adf225553ba6cd58ddade0dcfb694e2270d281cf466f4e5724cb93f610756153",
-        "packages/svelte/skills/svelte-lifecycle/SKILL.md": "b18565adcddd60647de71c9e75d8f03cb5e8b107993ead19bbd0e4ec30b24ddf",
+        "packages/svelte/skills/svelte-lifecycle/SKILL.md": "1c501282c7ec939c41a91748e386413bb671e6411e65da456d570470f1dea364",
         "packages/svelte/src/context/PulseProvider.svelte": "b9c95e79540cd102c61117671a9ef6110fd83fa2ac281f5cdb575bd5600cd664",
         "packages/svelte/src/utilities/useLifecycle.svelte.ts": "0c1b3809cbd0096579477506d29a24169fcec21a6fb077805874b7d9a1d4abd9",
         "packages/svelte/src/utilities/usePulse.ts": "cfa2b75ea2a5b2a996dfd71ad1850b386a905363a52c9b42e3b7f33927b9343e"
       },
-      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
       "outcome": "updated",
-      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
+      "reason": "Every dispatch on phase or interaction covers each variant or names its yes or no check, and unhandled start errors are rethrown",
       "evidence": [
-        "Changed: packages/svelte/skills/svelte-lifecycle/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
+        "Changed: packages/svelte/skills/svelte-lifecycle/SKILL.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
       ]
     },
     "skill:packages/vue/skills/vue-lifecycle/SKILL.md": {
-      "fingerprint": "6e37ad67636ccdf9fea85bb0d1d40dc5fc59daa77912f498bca980554879e274",
+      "fingerprint": "75efd32c84411f1f90644e1b3f8a15649bb60ebe59d1a4decf8b3af7584bf88a",
       "snapshot": {
         "docs/vue.md": "3d1cc2480268c779da22b2b07f22fd9fee5e912c913c4e9b3f49d5f0701c5a98",
-        "packages/vue/skills/vue-lifecycle/SKILL.md": "3737d170be52fe5a1181fef655d94d578584ff1a21b655aa56b1e0f437d57dd0",
+        "packages/vue/skills/vue-lifecycle/SKILL.md": "d088f0b650e18aeb0c9b7ca218de548219279a84387d5ad36cedc61eda7b8768",
         "packages/vue/src/composables/useLifecycle.ts": "61b5dc10607f21b3f86b8ce0d49c75407bc28d280ff5376148f28811339ea6dc",
         "packages/vue/src/composables/usePulse.ts": "428b0a278f3af8cce4198af816c884fbbb8d0dcb96b5d10ddffa04537b342647",
         "packages/vue/src/context/PulseProvider.ts": "10a7805fb6b9cc4a552d8fb96aa797a4375b4128496c28281a4f51864aed0559"
       },
-      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
       "outcome": "updated",
-      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
+      "reason": "Every dispatch on phase or interaction covers each variant or names its yes or no check, and unhandled start errors are rethrown",
       "evidence": [
-        "Changed: packages/vue/skills/vue-lifecycle/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
+        "Changed: packages/vue/skills/vue-lifecycle/SKILL.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9db44560be7552458e3baa796f73290b9990439dd28ccf3ef920f669684f9226",
+      "fingerprint": "05e9bfa452de72a5b7b61a85d955fc2b2fb3a934f346decaebfc94e9c79c3acc",
       "snapshot": {
         "README.md": "93db4cb0d738c427d45af38519feed49e9c8de477587d48370321666b1af45af",
         "_artifacts/domain_map.yaml": "5bd02dc3b6fe06a3bafcdb76029ae22309e45378faa959d971cb253b6be7124b",
@@ -216,13 +216,13 @@
         "docs/vue.md": "3d1cc2480268c779da22b2b07f22fd9fee5e912c913c4e9b3f49d5f0701c5a98",
         "examples/shared/recipes/installPulseQueryFocus.ts": "302147288dfb3489acba8be0be869ea9940aa12ff9fc5e753774acff1e5b44b7",
         "examples/shared/recipes/observeForegroundEligibility.ts": "71d907a5cfd22d782ab71e216bf151c5dbf02d644a164c05e5f435b631e5324b",
-        "packages/pulse/skills/browser-adapter/SKILL.md": "e4f498c1edaa8c6546b79cb1f2baa4fa56ba0518a36a42be083e9d64ffadaf86",
-        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "46f7ec50a317da1d8bbf742f79e1de3bc21fc93f476ab5648af4ac7d6afe2a5f",
-        "packages/pulse/skills/migrate-to-pulse/SKILL.md": "b7d35ebff3ef888de671e7bcac2704141b54c9397b3f41f546c03a2e94befcb0",
-        "packages/pulse/skills/pulse-runtime/SKILL.md": "4638e4428e956998c0d936a5f185b1a3d176a13a8fd6125fe48b82af2b7629d1",
+        "packages/pulse/skills/browser-adapter/SKILL.md": "d94bf276ba78bdca09eef50073f52487d8cb1d319fd6d3ced5fe81287abe0537",
+        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "0866045c3f79b9735cb31d8bac71d7065d361b20fc527736c3e70aa05104989f",
+        "packages/pulse/skills/migrate-to-pulse/SKILL.md": "359cc0473fdcafed840e6092080f84552c015cc9d4d21edc0a82a673c56ba63e",
+        "packages/pulse/skills/pulse-runtime/SKILL.md": "2489463fd58c51255b83ea572398738b1c038256b08e484903650e84dfd7ffd8",
         "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "9603e0205efe1fadb4c6feb39a02d690157122ba0e438820f89cf8ec2627fc13",
-        "packages/pulse/skills/react-native-adapter/SKILL.md": "1d572702c117484f787e08740d8ae5d356f7881b77e4f4120672be4b7cc3d2a2",
-        "packages/pulse/skills/test-lifecycle/SKILL.md": "5317580c0fd2555f9fcda1c0fc85c10b8eacabbaa40401c6ce12bcd97c9d043c",
+        "packages/pulse/skills/react-native-adapter/SKILL.md": "53282badf95026288130d5ac2fe59411b6a7f6ac31c0c6565b810813e370122e",
+        "packages/pulse/skills/test-lifecycle/SKILL.md": "bc3e19531dd55eb7d9667666ead96f926824cf3fff75849194cb8f55b9530311",
         "packages/pulse/skills/write-adapter/SKILL.md": "a247ae55e089421e596543178f75fd66d52a6171c095796e281b1d37af0694ca",
         "packages/pulse/src/adapters/browser/browser.ts": "05f1379481f49f7896e1636b923da65c3067f1e778b4b18c80649cdf2352bf75",
         "packages/pulse/src/adapters/browser/types/BrowserOptions.ts": "9ea2a308ade7357a1da5391c49ad0a6384519d7b72af606119f4e528b647b421",
@@ -255,20 +255,20 @@
         "packages/solid/src/context/PulseProvider.ts": "8182348d4682ed77dcf1db27c1b117178a607ce122a931f6936e6926631c4961",
         "packages/solid/src/primitives/useLifecycle.ts": "8229b643db16052fdd76ada344c80fa86f86ce740b5765ac720dbb57edd1d10c",
         "packages/solid/src/primitives/usePulse.ts": "0e4f767a5211d30db32ea4cb4bb1acf9d533c4e890304f1e01725f05a573e1bd",
-        "packages/svelte/skills/svelte-lifecycle/SKILL.md": "b18565adcddd60647de71c9e75d8f03cb5e8b107993ead19bbd0e4ec30b24ddf",
+        "packages/svelte/skills/svelte-lifecycle/SKILL.md": "1c501282c7ec939c41a91748e386413bb671e6411e65da456d570470f1dea364",
         "packages/svelte/src/context/PulseProvider.svelte": "b9c95e79540cd102c61117671a9ef6110fd83fa2ac281f5cdb575bd5600cd664",
         "packages/svelte/src/utilities/useLifecycle.svelte.ts": "0c1b3809cbd0096579477506d29a24169fcec21a6fb077805874b7d9a1d4abd9",
         "packages/svelte/src/utilities/usePulse.ts": "cfa2b75ea2a5b2a996dfd71ad1850b386a905363a52c9b42e3b7f33927b9343e",
-        "packages/vue/skills/vue-lifecycle/SKILL.md": "3737d170be52fe5a1181fef655d94d578584ff1a21b655aa56b1e0f437d57dd0",
+        "packages/vue/skills/vue-lifecycle/SKILL.md": "d088f0b650e18aeb0c9b7ca218de548219279a84387d5ad36cedc61eda7b8768",
         "packages/vue/src/composables/useLifecycle.ts": "61b5dc10607f21b3f86b8ce0d49c75407bc28d280ff5376148f28811339ea6dc",
         "packages/vue/src/composables/usePulse.ts": "428b0a278f3af8cce4198af816c884fbbb8d0dcb96b5d10ddffa04537b342647",
         "packages/vue/src/context/PulseProvider.ts": "10a7805fb6b9cc4a552d8fb96aa797a4375b4128496c28281a4f51864aed0559"
       },
-      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
       "outcome": "updated",
-      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
+      "reason": "Every dispatch on phase or interaction covers each variant or names its yes or no check, and unhandled start errors are rethrown",
       "evidence": [
-        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/solid.md, packages/pulse/skills/browser-adapter/SKILL.md, packages/pulse/skills/lifecycle-integrations/SKILL.md, packages/pulse/skills/migrate-to-pulse/SKILL.md, packages/pulse/skills/pulse-runtime/SKILL.md, packages/pulse/skills/pulse-runtime/references/delivery-order.md, packages/pulse/skills/react-native-adapter/SKILL.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/pulse/skills/write-adapter/SKILL.md, packages/react/skills/react-lifecycle/SKILL.md, packages/solid/skills/solid-lifecycle/SKILL.md, packages/svelte/skills/svelte-lifecycle/SKILL.md, packages/vue/skills/vue-lifecycle/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
+        "Changed: packages/pulse/skills/browser-adapter/SKILL.md, packages/pulse/skills/lifecycle-integrations/SKILL.md, packages/pulse/skills/migrate-to-pulse/SKILL.md, packages/pulse/skills/pulse-runtime/SKILL.md, packages/pulse/skills/react-native-adapter/SKILL.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/svelte/skills/svelte-lifecycle/SKILL.md, packages/vue/skills/vue-lifecycle/SKILL.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
       ]
     },
     "source:packages/react/README.md": {
@@ -332,15 +332,87 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "d464eb78aaee9ac667f93dd2aaef9bcbe18e981c9a93d635dfe3622e29c88cc1",
+      "fingerprint": "7d61a6985624a6264a0e61d9ff44af416b617b89b70c408418d2c013be232f8d",
       "snapshot": {
-        "CONTRIBUTING.md": "24197f209c69ae88db01019df576ff91cdcec31b4eeaf4183ec1a374ccb7eba1"
+        "CONTRIBUTING.md": "1cea6ad5fb32552aaa30c5783d6309002f88e3d78aab351a9e97a646652ca180"
       },
-      "head": "43e493850fa16183b62ce86b27e7ec59cf939929",
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
       "outcome": "no-change",
-      "reason": "Contributor guide and check script only; no skill teaches them",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 43e493850fa16183b62ce86b27e7ec59cf939929"
+        "Changed: CONTRIBUTING.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+      ]
+    },
+    "source:.github/workflows/docs.test.yml": {
+      "fingerprint": "9add05226ac7f2df2f26cd645286f18068eff76b379f10ee3ca95fda2afc02d7",
+      "snapshot": {
+        ".github/workflows/docs.test.yml": "57faefc50b6306e74c0149bbf2ebe48a09322dfa8514f931061c323334923b60"
+      },
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: .github/workflows/docs.test.yml at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+      ]
+    },
+    "source:scripts/snippets.components.d.ts": {
+      "fingerprint": "c42db767d8cb1f5028dfa5e7c7ec2f9160bd1b18483436fc550cab0dab839563",
+      "snapshot": {
+        "scripts/snippets.components.d.ts": "389137d10108fe72e0efd2beb955231dcf86e9f879609425468342ff67338e6f"
+      },
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/snippets.components.d.ts at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+      ]
+    },
+    "source:scripts/snippets/src/conversations.d.ts": {
+      "fingerprint": "dca310b3b83dcebeb46f47562e71b20c62ce719adaee9552ee90113c8f08a238",
+      "snapshot": {
+        "scripts/snippets/src/conversations.d.ts": "9befc079eeb2bb7c925c3d57798b59272c655500bde2a8519008fb990369f3a2"
+      },
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/snippets/src/conversations.d.ts at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+      ]
+    },
+    "source:scripts/snippets/src/lifecycle.d.ts": {
+      "fingerprint": "274cf61ec7a53394f4d4da0191965dadd94001b0ee2dd1e932fbe5a4d62fe4cd",
+      "snapshot": {
+        "scripts/snippets/src/lifecycle.d.ts": "8db7ae7a191b16a1dfbfca8068abf59f04ef6cf04defeebd5f3bbab55810e0db"
+      },
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/snippets/src/lifecycle.d.ts at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+      ]
+    },
+    "source:scripts/snippets/src/observeForegroundEligibility.d.ts": {
+      "fingerprint": "e4d9c36213a4666bc01e32306990032116879c5618f9c62002c69cd1f85e86ce",
+      "snapshot": {
+        "scripts/snippets/src/observeForegroundEligibility.d.ts": "82ea100897a85065657fd417e9e7c1ce2937203fadbdf9583121a55b2417d1d4"
+      },
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/snippets/src/observeForegroundEligibility.d.ts at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+      ]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "e69f68170b1bc98e73f97ef877273fe4e7d9855d3cfd3bca8d073967f70a8cf9",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "93507015e0b196f6c712238659da7c007a092d93629dec5f195d871ba20fe6d0"
+      },
+      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/verify-snippets.mjs at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
       ]
     }
   }

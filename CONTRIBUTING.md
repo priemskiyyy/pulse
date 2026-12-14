@@ -7,7 +7,7 @@ pnpm install --frozen-lockfile
 pnpm check
 ```
 
-`pnpm check` builds the package, type checks it (the core also without DOM or Node types), lints it, proves the lint rules with probes, checks formatting and runs the unit tests. `pnpm check:release` adds the docs site build, the docs and snippet checks, the packed-package check, the size budgets, the release metadata and the mutation run. `pnpm test:browser` runs both labs in Chromium with Playwright.
+`pnpm check` builds the package, type checks it (the core also without DOM or Node types), lints it, proves the lint rules with probes, checks formatting, validates the skills, compiles every documentation and skill snippet and runs the unit tests. `pnpm check:release` adds the docs site build, the docs checks, the packed-package check, the size budgets, the release metadata and the mutation run. `pnpm test:browser` runs both labs in Chromium with Playwright.
 
 ## Layout
 
@@ -37,4 +37,4 @@ Pages under `docs/` start with a small working example, qualify every guarantee 
 
 ## Skills
 
-Each package's `skills/` folder ships in its npm package and teaches coding agents to use it, through [TanStack Intent](https://tanstack.com/intent). `pnpm check` validates the skills and type-checks their examples against the sources. A change to an API or behavior a skill describes updates that skill in the same commit. Record the outcome with `pnpm exec intent maintainer review --updated "<what changed>"`, or `--unchanged "<why>"` when no skill needed a change, so `pnpm exec intent maintainer check` passes.
+Each package's `skills/` folder ships in its npm package and teaches coding agents to use it, through [TanStack Intent](https://tanstack.com/intent). `pnpm check` validates the skills, and `verify-snippets.mjs` compiles their examples against the built packages, as it does the documentation's. A change to an API or behavior a skill describes updates that skill in the same commit. Record the outcome with `pnpm exec intent maintainer review --updated "<what changed>"`, or `--unchanged "<why>"` when no skill needed a change, so `pnpm exec intent maintainer check` passes.

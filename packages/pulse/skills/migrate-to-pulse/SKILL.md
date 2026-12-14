@@ -69,20 +69,17 @@ export const useRefreshOnReturn = (refresh: () => void) => {
 };
 ```
 
-Correct:
+Correct, in the module that boots the app:
 
-```tsx
-import { usePulse } from "@priemskiyyy/pulse-react";
-import { useEffect } from "react";
+```ts
+import { refreshConversations } from "src/conversations";
+import { pulse } from "src/lifecycle";
 
-export const useRefreshOnReturn = (refresh: () => void) => {
-  const pulse = usePulse();
-
-  useEffect(() => pulse.on("foreground", refresh), [pulse, refresh]);
-};
+pulse.on("foreground", refreshConversations);
+pulse.start();
 ```
 
-The old check also fires when an iOS interruption ends (`inactive` to `active`: Notification Center, an incoming call); Pulse's `foreground` event does not, because the app never left the foreground. When the refresh must also run after an interruption, follow `interaction` becoming `available` with `state.subscribe` instead. The hook adds one passive subscription; the Pulse is started once at bootstrap, not here.
+The old check also fires when an iOS interruption ends (`inactive` to `active`: Notification Center, an incoming call); Pulse's `foreground` event does not, because the app never left the foreground. When the refresh must also run after an interruption, follow `interaction` becoming `available` with `state.subscribe` instead. The hook goes away: a refresh is app-wide, so it subscribes once at bootstrap instead of once per mounted component, and keeps working when that component unmounts. A reaction that belongs to one screen subscribes in one effect in that screen (react-lifecycle).
 
 ### Replace visibility listeners in services
 

@@ -239,14 +239,10 @@ Correct:
 ```ts
 import { pulse } from "src/lifecycle";
 
-let active = pulse.state.get().phase === "foreground";
-
-const stop = pulse.state.subscribe(() => {
-  active = pulse.state.get().phase === "foreground";
-});
+export const isActive = () => pulse.state.get().phase === "foreground";
 ```
 
-The baseline is never an event and events never replay, so code that only listens to `on` is wrong from startup, or from the moment it attaches late, until the next transition. Transitions are for reacting to an edge; the state is for knowing where the app is. Source: docs/states-and-transitions.md#what-counts-as-a-transition.
+The baseline is never an event and events never replay, so code that only listens to `on` is wrong from startup, or from the moment it attaches late, until the next transition. Transitions are for reacting to an edge; the state is for knowing where the app is. Code that must act on the current state and on every change calls its reaction once with `get()` and again from `state.subscribe()`, as in Core Patterns. Source: docs/states-and-transitions.md#what-counts-as-a-transition.
 
 ### HIGH: Disposing on background, pagehide, blur or unmount
 

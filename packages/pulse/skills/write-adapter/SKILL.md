@@ -105,15 +105,15 @@ import type { LifecycleState } from "@priemskiyyy/pulse";
 
 type HostStatus = "visible" | "obscured" | "suspended" | "starting";
 
-export const HOST_STATES: Record<HostStatus, LifecycleState> = {
+export const HOST_STATES = {
   visible: { phase: "foreground", interaction: "available" },
   obscured: { phase: "foreground", interaction: "unavailable" },
   suspended: { phase: "background", interaction: "unavailable" },
   starting: { phase: "unknown", interaction: "unknown" },
-};
+} satisfies Record<HostStatus, LifecycleState>;
 ```
 
-A `Record` over the host's status union fails to compile when the host adds a status. A status that carries no evidence maps to `unknown`, never to a guess.
+`satisfies Record` over the host's status union fails to compile when the host adds a status. A status that carries no evidence maps to `unknown`, never to a guess.
 
 ### Prove the adapter with the conformance suite
 
@@ -123,17 +123,17 @@ import type { LifecycleState } from "@priemskiyyy/pulse";
 
 import type { Host } from "src/fromHost";
 
-const FOREGROUND: LifecycleState = {
+const FOREGROUND = {
   phase: "foreground",
   interaction: "available",
-};
-const BACKGROUND: LifecycleState = {
+} satisfies LifecycleState;
+const BACKGROUND = {
   phase: "background",
   interaction: "unavailable",
-};
+} satisfies LifecycleState;
 
 export const createFakeHost = () => {
-  let state = FOREGROUND;
+  let state: LifecycleState = FOREGROUND;
   const listeners = new Set<(state: LifecycleState) => void>();
 
   const set = (next: LifecycleState) => {

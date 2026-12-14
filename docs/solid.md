@@ -6,12 +6,15 @@ description: "PulseProvider publishes a Pulse to a Solid tree and useLifecycle r
 
 ```ts
 import { useLifecycle, usePulse } from "@priemskiyyy/pulse-solid";
-import { onCleanup } from "solid-js";
+import { createEffect, onCleanup } from "solid-js";
 
 export const useRefreshOnForeground = (refresh: () => void) => {
   const state = useLifecycle();
+  const pulse = usePulse();
 
-  onCleanup(usePulse()().on("foreground", refresh));
+  createEffect(() => {
+    onCleanup(pulse().on("foreground", refresh));
+  });
 
   return () => state().phase;
 };
@@ -34,3 +37,5 @@ export const useRefreshOnForeground = (refresh: () => void) => {
 ## Server rendering and hydration
 
 `useLifecycle` reads `UNKNOWN_LIFECYCLE_STATE` on the server and until the component is mounted, so hydration claims the server markup as it is, then the accessor follows the live state. Disposing the owner removes only its subscription.
+
+Subscribe to transitions inside `createEffect`, as in the example above. An effect never runs on the server, and it moves the subscription to the provider's new Pulse. A subscription made in the component body stays on the Pulse the provider held when the body ran.

@@ -14,12 +14,15 @@ Requires `solid-js` 1.9 or a later 1.x release.
 
 ```ts
 import { useLifecycle, usePulse } from "@priemskiyyy/pulse-solid";
-import { onCleanup } from "solid-js";
+import { createEffect, onCleanup } from "solid-js";
 
 export const useRefreshOnForeground = (refresh: () => void) => {
   const state = useLifecycle();
+  const pulse = usePulse();
 
-  onCleanup(usePulse()().on("foreground", refresh));
+  createEffect(() => {
+    onCleanup(pulse().on("foreground", refresh));
+  });
 
   return () => state().phase;
 };

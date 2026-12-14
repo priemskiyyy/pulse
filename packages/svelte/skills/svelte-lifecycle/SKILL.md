@@ -90,7 +90,7 @@ Use this when a component shows the phase or the interaction.
   <span>Checking</span>
 {:else if isAway}
   <span>Away</span>
-{:else}
+{:else if lifecycle.current.phase === "foreground"}
   <span>{lifecycle.current.phase} / {lifecycle.current.interaction}</span>
 {/if}
 ```
@@ -98,7 +98,7 @@ Use this when a component shows the phase or the interaction.
 - `useLifecycle()` reads the nearest provider's Pulse; `useLifecycle(source)` reads the given one, and a passed source always wins.
 - `current` is a getter over the frozen snapshot.
 - It reads `UNKNOWN_LIFECYCLE_STATE` on the server and while hydrating, because effects never run on the server and run after mount on the client; then it follows the live state.
-- Read `lifecycle.current` in markup or `$derived`.
+- Read `lifecycle.current` in markup or `$derived`. The last branch names `foreground` too, with no `{:else}`, so a phase added later renders nothing instead of the foreground badge.
 
 ### React to a transition inside one component
 

@@ -74,23 +74,36 @@ const isAway = computed(() => lifecycle.value.phase === "background");
 
 `useLifecycle()` reads the nearest provider's Pulse; `useLifecycle(source)` reads the given one, and a passed source always wins. The ref is read-only and holds the frozen snapshot itself, not a reactive proxy. It reads `UNKNOWN_LIFECYCLE_STATE` during `setup` and on the server, and follows the live state from `onMounted`, so the server and the hydrating client render the same markup. Derive values with `computed`; never copy `.value` into a variable during `setup`.
 
-### Subscribe to transitions after mount
+### React to a transition inside one component
 
-```ts
-// src/useRefreshOnForeground.ts
+```vue
+<!-- src/ConversationScreen.vue -->
+<script setup lang="ts">
 import { usePulse } from "@priemskiyyy/pulse-vue";
 import { onMounted, onScopeDispose } from "vue";
 
-export const useRefreshOnForeground = (refresh: () => void) => {
-  const pulse = usePulse();
+import { markConversationRead } from "src/conversations";
 
-  onMounted(() => {
-    onScopeDispose(pulse.value.on("foreground", refresh));
-  });
-};
+type ConversationScreenProps = { conversationId: string };
+
+const props = defineProps<ConversationScreenProps>();
+const pulse = usePulse();
+
+onMounted(() => {
+  onScopeDispose(
+    pulse.value.on("foreground", () =>
+      markConversationRead(props.conversationId),
+    ),
+  );
+});
+</script>
+
+<template>
+  <h1>{{ props.conversationId }}</h1>
+</template>
 ```
 
-`on()` answers its unsubscribe, which the component's scope runs on unmount. Subscribing inside `onMounted` keeps the server from registering a listener: Vue runs `setup` on the server but never disposes a component's scope there, and never runs `onMounted`. Transition listeners hear every edge in order; `useLifecycle` reports only the snapshot.
+`on()` answers its unsubscribe, which the component's scope runs on unmount. Subscribing inside `onMounted` keeps the server from registering a listener: Vue runs `setup` on the server but never disposes a component's scope there, and never runs `onMounted`. The listener reads `props.conversationId` when it runs, so it always sees the current prop. Transition listeners hear every edge in order; `useLifecycle` reports only the snapshot. App-wide reactions, such as refetching on foreground or pausing work in background, subscribe once in the client entry instead, next to `pulse.start()` (lifecycle-integrations).
 
 ### Test a component with the mock adapter
 
@@ -98,13 +111,14 @@ export const useRefreshOnForeground = (refresh: () => void) => {
 import { Pulse } from "@priemskiyyy/pulse";
 import { PulseProvider, useLifecycle } from "@priemskiyyy/pulse-vue";
 import { createMockAdapter } from "@priemskiyyy/pulse/testing";
+import { getByRole } from "@testing-library/dom";
 import { expect, test } from "vitest";
 import { createApp, defineComponent, h, nextTick } from "vue";
 
 const Phase = defineComponent(() => {
   const lifecycle = useLifecycle();
 
-  return () => h("span", lifecycle.value.phase);
+  return () => h("output", lifecycle.value.phase);
 });
 
 test("follows the phase", async () => {
@@ -120,11 +134,11 @@ test("follows the phase", async () => {
 
   app.mount(host);
   await nextTick();
-  expect(host.textContent).toBe("foreground");
+  expect(getByRole(host, "status").textContent).toBe("foreground");
 
   mock.emit({ phase: "background", interaction: "unavailable" });
   await nextTick();
-  expect(host.textContent).toBe("background");
+  expect(getByRole(host, "status").textContent).toBe("background");
 
   app.unmount();
   pulse.dispose();
@@ -168,13 +182,23 @@ The ref reads unknown until the component is mounted, so a value copied in `setu
 
 Wrong:
 
-```ts
+```vue
+<script setup lang="ts">
 import { usePulse } from "@priemskiyyy/pulse-vue";
 import { onScopeDispose } from "vue";
 
-export const useRefreshOnForeground = (refresh: () => void) => {
-  onScopeDispose(usePulse().value.on("foreground", refresh));
-};
+import { markConversationRead } from "src/conversations";
+
+type ConversationScreenProps = { conversationId: string };
+
+const props = defineProps<ConversationScreenProps>();
+
+onScopeDispose(
+  usePulse().value.on("foreground", () =>
+    markConversationRead(props.conversationId),
+  ),
+);
+</script>
 ```
 
 On the server, `setup` runs for every request and `onScopeDispose` never does, so each render adds a listener to the server's module-level Pulse that is never removed, holding the request's closures. Subscribe inside `onMounted`, as in Core Patterns; in a client-only app both forms behave the same. Source: src/composables/useLifecycle.ts.
@@ -185,7 +209,7 @@ On the server, `setup` runs for every request and `onScopeDispose` never does, s
 
 ### HIGH: Deriving transitions with `watch`
 
-A `watch` on `lifecycle.value.phase` fires when the mounted hook replaces unknown with the live state, where nothing returned, and a `background`, `foreground` pair inside one tick can coalesce into no change. Subscribe with `usePulse().value.on(...)` for edges. Source: docs/states-and-transitions.md#what-counts-as-a-transition.
+A `watch` on `lifecycle.value.phase` fires when the mounted hook replaces unknown with the live state, where nothing returned, and a `background`, `foreground` pair inside one tick can coalesce into no change. It also runs once per mounted component and stops when that component unmounts. Subscribe app-wide reactions with `pulse.on(...)` in the client entry, and a component reaction with `usePulse().value.on(...)` inside `onMounted`, as in Core Patterns. Source: docs/states-and-transitions.md#what-counts-as-a-transition.
 
 ### MEDIUM: Composables outside a provider
 
@@ -199,5 +223,5 @@ A `watch` on `lifecycle.value.phase` fires when the mounted hook replaces unknow
 
 - `pulse.start()` runs once from client code, never from a component.
 - Components keep the `useLifecycle()` ref and derive with `computed`; no `setup` copies `.value`.
-- Transition subscriptions are made in `onMounted` and released with the scope.
+- App-wide reactions subscribe with `pulse.on(...)` in the client entry. Component transition subscriptions are made in `onMounted` and released with the scope.
 - Server-rendered markup shows the unknown state, and hydration reports no mismatch.

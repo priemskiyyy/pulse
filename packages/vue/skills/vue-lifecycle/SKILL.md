@@ -89,14 +89,16 @@ const isAway = computed(() => lifecycle.value.phase === "background");
 <template>
   <span v-if="lifecycle.phase === 'unknown'">Checking</span>
   <span v-else-if="isAway">Away</span>
-  <span v-else>{{ lifecycle.phase }} / {{ lifecycle.interaction }}</span>
+  <span v-else-if="lifecycle.phase === 'foreground'">
+    {{ lifecycle.phase }} / {{ lifecycle.interaction }}
+  </span>
 </template>
 ```
 
 - `useLifecycle()` reads the nearest provider's Pulse; `useLifecycle(source)` reads the given one, and a passed source always wins.
 - The ref is read-only and holds the frozen snapshot itself, not a reactive proxy.
 - It reads `UNKNOWN_LIFECYCLE_STATE` during `setup` and on the server, and follows the live state from `onMounted`, so the server and the hydrating client render the same markup.
-- Derive values with `computed`; never copy `.value` into a variable during `setup`.
+- Derive values with `computed`; never copy `.value` into a variable during `setup`. The last branch names `foreground` too, with no `v-else`, so a phase added later renders nothing instead of the foreground badge.
 
 ### React to a transition inside one component
 

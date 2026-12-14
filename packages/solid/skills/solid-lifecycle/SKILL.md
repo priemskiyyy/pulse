@@ -90,23 +90,33 @@ export const LifecycleBadge = () => {
 
 `useLifecycle()` reads the nearest provider's Pulse; `useLifecycle(source)` reads the given one, and a passed source always wins. The accessor answers the frozen snapshot. It reads `UNKNOWN_LIFECYCLE_STATE` on the server and until the component is mounted, so hydration claims the server markup as it is; then it follows the live state. Call it inside JSX, `createMemo` or an effect, never once in the component body.
 
-### Subscribe to transitions in an effect
+### React to a transition inside one component
 
-```ts
-// src/useRefreshOnForeground.ts
+```tsx
+/** @jsxImportSource solid-js */
 import { usePulse } from "@priemskiyyy/pulse-solid";
 import { createEffect, onCleanup } from "solid-js";
 
-export const useRefreshOnForeground = (refresh: () => void) => {
+import { markConversationRead } from "src/conversations";
+
+type ConversationScreenProps = { conversationId: string };
+
+export const ConversationScreen = (props: ConversationScreenProps) => {
   const pulse = usePulse();
 
   createEffect(() => {
-    onCleanup(pulse().on("foreground", refresh));
+    onCleanup(
+      pulse().on("foreground", () =>
+        markConversationRead(props.conversationId),
+      ),
+    );
   });
+
+  return <h1>{props.conversationId}</h1>;
 };
 ```
 
-`usePulse()` answers an accessor: call `pulse()` to get the Pulse. The effect subscribes again when the provider publishes a new Pulse, releases the old subscription first, and releases the last one when the owner is disposed. Effects never run on the server, so the server registers nothing.
+`usePulse()` answers an accessor: call `pulse()` to get the Pulse. The effect subscribes again when the provider publishes a new Pulse, releases the old subscription first, and releases the last one when the owner is disposed. Effects never run on the server, so the server registers nothing. The listener reads `props.conversationId` when it runs, so it sees the current prop without resubscribing. App-wide reactions, such as refetching on foreground or pausing work in background, subscribe once in the client entry instead, next to `pulse.start()` (lifecycle-integrations).
 
 ## Common Mistakes
 
@@ -148,12 +158,23 @@ A Solid component body runs once, before mount, when the accessor still reads un
 
 Wrong:
 
-```ts
+```tsx
+/** @jsxImportSource solid-js */
 import { usePulse } from "@priemskiyyy/pulse-solid";
 import { onCleanup } from "solid-js";
 
-export const useRefreshOnForeground = (refresh: () => void) => {
-  onCleanup(usePulse()().on("foreground", refresh));
+import { markConversationRead } from "src/conversations";
+
+type ConversationScreenProps = { conversationId: string };
+
+export const ConversationScreen = (props: ConversationScreenProps) => {
+  onCleanup(
+    usePulse()().on("foreground", () =>
+      markConversationRead(props.conversationId),
+    ),
+  );
+
+  return <h1>{props.conversationId}</h1>;
 };
 ```
 
@@ -161,7 +182,7 @@ A component body runs once, so this subscription stays on the Pulse the provider
 
 ### MEDIUM: Deriving transitions from an effect on the phase
 
-A `createEffect` that calls `refresh()` when `lifecycle().phase` is `"foreground"` fires after mount, when unknown becomes the live state and nothing returned. Subscribe with `pulse().on("foreground", …)` for edges. Source: docs/states-and-transitions.md#what-counts-as-a-transition.
+A `createEffect` that calls `refresh()` when `lifecycle().phase` is `"foreground"` fires after mount, when unknown becomes the live state and nothing returned. It also runs once per mounted component and stops when that component's owner is disposed. Subscribe app-wide reactions with `pulse.on(...)` in the client entry, and a component reaction with `pulse().on("foreground", …)` inside `createEffect`, as in Core Patterns. Source: docs/states-and-transitions.md#what-counts-as-a-transition.
 
 ### MEDIUM: Primitives outside a provider
 
@@ -175,5 +196,5 @@ A `createEffect` that calls `refresh()` when `lifecycle().phase` is `"foreground
 
 - `pulse.start()` runs once from client code, never from a component.
 - Every `useLifecycle()` accessor is called in JSX, a memo or an effect; no component body destructures it.
-- Transition subscriptions live in `createEffect` with `onCleanup`.
+- App-wide reactions subscribe with `pulse.on(...)` in the client entry. Component transition subscriptions live in `createEffect` with `onCleanup`.
 - Server-rendered markup shows the unknown state, and hydration reuses it without a mismatch.

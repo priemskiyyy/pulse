@@ -76,34 +76,31 @@ if (target !== null) {
 
 `useLifecycle()` reads the nearest provider's Pulse; `useLifecycle(source)` reads the given one, and a passed source always wins. `current` is a getter over the frozen snapshot. It reads `UNKNOWN_LIFECYCLE_STATE` on the server and while hydrating, because effects never run on the server and run after mount on the client; then it follows the live state. Read `lifecycle.current` in markup or `$derived`.
 
-### Subscribe to transitions from an effect
+### React to a transition inside one component
 
 ```svelte
-<!-- src/RefreshOnForeground.svelte -->
+<!-- src/ConversationScreen.svelte -->
 <script lang="ts">
   import { usePulse } from "@priemskiyyy/pulse-svelte";
 
-  type Props = { refresh: () => void };
+  import { markConversationRead } from "src/conversations";
 
-  const props: Props = $props();
+  type ConversationScreenProps = { conversationId: string };
+
+  const props: ConversationScreenProps = $props();
   const pulse = usePulse();
 
-  $effect(() => pulse.current.on("foreground", props.refresh));
+  $effect(() =>
+    pulse.current.on("foreground", () =>
+      markConversationRead(props.conversationId),
+    ),
+  );
 </script>
+
+<h1>{props.conversationId}</h1>
 ```
 
-`on()` answers its unsubscribe, and returning it from `$effect` makes it the effect's teardown. Reading `pulse.current` inside the effect subscribes again when the provider publishes a new Pulse. The same line works in a `.svelte.ts` module function called during component initialization:
-
-```ts
-// src/refreshOnForeground.svelte.ts
-import { usePulse } from "@priemskiyyy/pulse-svelte";
-
-export const refreshOnForeground = (refresh: () => void) => {
-  const pulse = usePulse();
-
-  $effect(() => pulse.current.on("foreground", refresh));
-};
-```
+`on()` answers its unsubscribe, and returning it from `$effect` makes it the effect's teardown. Reading `pulse.current` inside the effect subscribes again when the provider publishes a new Pulse. The listener reads `props.conversationId` when it runs, so it sees the current prop without resubscribing. The same `$effect` works in a `.svelte.ts` module function that a component calls during initialization. App-wide reactions, such as refetching on foreground or pausing work in background, subscribe once in the client entry instead, next to `pulse.start()` (lifecycle-integrations).
 
 ## Common Mistakes
 
@@ -141,7 +138,7 @@ Destructuring calls the getter once, during initialization, when it still reads 
 
 ### MEDIUM: Deriving transitions from an effect on the phase
 
-A `$effect` that calls `refresh()` when `lifecycle.current.phase` is `"foreground"` runs after mount, when unknown becomes the live state and nothing returned. Return `pulse.current.on("foreground", …)` from the effect for edges. Source: docs/states-and-transitions.md#what-counts-as-a-transition.
+A `$effect` that calls `refresh()` when `lifecycle.current.phase` is `"foreground"` runs after mount, when unknown becomes the live state and nothing returned. It also runs once per mounted component and stops when that component unmounts. Subscribe app-wide reactions with `pulse.on(...)` in the client entry, and return `pulse.current.on("foreground", …)` from an effect for a component reaction. Source: docs/states-and-transitions.md#what-counts-as-a-transition.
 
 ### MEDIUM: Calling the utilities outside component initialization
 
@@ -155,5 +152,5 @@ Both utilities read Svelte context, so they must run while a component initializ
 
 - `pulse.start()` runs once from client code, never from a component.
 - Components keep the `useLifecycle()` object and read `current` in markup or `$derived`; nothing destructures it.
-- Transition subscriptions are returned from `$effect`.
+- App-wide reactions subscribe with `pulse.on(...)` in the client entry. Component transition subscriptions are returned from `$effect`.
 - Server-rendered markup shows the unknown state, and hydration reuses it without a mismatch.

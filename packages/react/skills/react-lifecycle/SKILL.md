@@ -79,20 +79,31 @@ export const LifecycleBadge = () => {
 
 `useLifecycle()` reads the nearest provider's Pulse; `useLifecycle(source)` reads the given one, and a passed source always wins. It subscribes with `useSyncExternalStore`, answers the frozen snapshot and re-renders only when it changes. Any `LifecycleSource` works, not only a `Pulse`. Many hooks add many passive subscriptions and no platform listener; unmounting all of them stops nothing, and a remount reads the current state.
 
-### Subscribe to transitions with `usePulse` in an effect
+### React to a transition inside one component
 
 ```tsx
 import { usePulse } from "@priemskiyyy/pulse-react";
 import { useEffect } from "react";
 
-export const useRefreshOnForeground = (refresh: () => void) => {
+import { markConversationRead } from "src/conversations";
+
+type ConversationScreenProps = { conversationId: string };
+
+export const ConversationScreen = ({
+  conversationId,
+}: ConversationScreenProps) => {
   const pulse = usePulse();
 
-  useEffect(() => pulse.on("foreground", refresh), [pulse, refresh]);
+  useEffect(
+    () => pulse.on("foreground", () => markConversationRead(conversationId)),
+    [pulse, conversationId],
+  );
+
+  return <h1>{conversationId}</h1>;
 };
 ```
 
-`on()` answers its unsubscribe, which is the effect's cleanup. Transition listeners hear every edge in order, even when React batches the commits and renders only the latest snapshot. Pass a stable `refresh` (a `useCallback` or a module function), or the effect resubscribes on every render. Services that are not components subscribe at bootstrap instead (lifecycle-integrations).
+`on()` answers its unsubscribe, which is the effect's cleanup. Transition listeners hear every edge in order, even when React batches the commits and renders only the latest snapshot. The listener reads `conversationId` from the render that subscribed, so it is a dependency. A callback prop the listener calls is a dependency too, and an unstable one resubscribes on every render; in React 19.2, wrap such a listener in `useEffectEvent` and depend on `pulse` alone (the binding also supports React 18.3, which has no `useEffectEvent`). App-wide reactions, such as refetching on foreground or pausing work in background, subscribe once in the client entry instead, next to `pulse.start()` (lifecycle-integrations).
 
 ### Render on a server and hydrate
 
@@ -107,7 +118,7 @@ import { createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { act, render } from "@testing-library/react";
 import { expect, test } from "vitest";
 
-const Phase = () => <span>{useLifecycle().phase}</span>;
+const Phase = () => <output>{useLifecycle().phase}</output>;
 
 test("follows the phase", () => {
   const mock = createMockAdapter({
@@ -123,11 +134,11 @@ test("follows the phase", () => {
     </PulseProvider>,
   );
 
-  expect(view.container.textContent).toBe("foreground");
+  expect(view.getByRole("status").textContent).toBe("foreground");
 
   act(() => mock.emit({ phase: "background", interaction: "unavailable" }));
 
-  expect(view.container.textContent).toBe("background");
+  expect(view.getByRole("status").textContent).toBe("background");
 
   view.unmount();
   pulse.dispose();
@@ -199,18 +210,32 @@ Wrong:
 import { useLifecycle } from "@priemskiyyy/pulse-react";
 import { useEffect } from "react";
 
-export const useRefreshOnForeground = (refresh: () => void) => {
+import { refreshConversations } from "src/conversations";
+
+export const Inbox = () => {
   const { phase } = useLifecycle();
 
   useEffect(() => {
     if (phase === "foreground") {
-      refresh();
+      refreshConversations();
     }
-  }, [phase, refresh]);
+  }, [phase]);
+
+  return <h1>Inbox</h1>;
 };
 ```
 
-This refreshes on mount and after hydration, when nothing returned, and misses a `background`, `foreground` pair that React batched into one render. Subscribe with `usePulse().on("foreground", …)` in an effect, as in Core Patterns. Source: docs/states-and-transitions.md#what-counts-as-a-transition.
+Correct, in the client entry:
+
+```ts
+import { refreshConversations } from "src/conversations";
+import { pulse } from "src/lifecycle";
+
+pulse.on("foreground", refreshConversations);
+pulse.start();
+```
+
+The effect refreshes on mount and after hydration, when nothing returned, misses a `background`, `foreground` pair that React batched into one render, runs once per mounted `Inbox` and stops when it unmounts. An app-wide reaction subscribes once in the client entry; a reaction that belongs to one component subscribes in one effect, as in Core Patterns. Source: docs/states-and-transitions.md#what-counts-as-a-transition.
 
 ### HIGH: Creating the Pulse in a component
 
@@ -227,6 +252,6 @@ Subscribing to a disposed Pulse throws `DISPOSED`, so a component that mounts af
 ## Completion
 
 - `pulse.start()` runs once in the client entry; no component or effect calls `start()` or `dispose()`.
-- Components read the snapshot with `useLifecycle()` and subscribe to transitions with `usePulse().on(...)` in an effect whose cleanup is the returned unsubscribe.
+- Components read the snapshot with `useLifecycle()`. App-wide reactions subscribe with `pulse.on(...)` in the client entry, and a component reaction subscribes with `usePulse().on(...)` in one effect whose cleanup is the returned unsubscribe.
 - Server-rendered markup shows the unknown state, and hydration logs no mismatch.
 - Under Strict Mode in development, switching tabs still updates every `useLifecycle` reader.

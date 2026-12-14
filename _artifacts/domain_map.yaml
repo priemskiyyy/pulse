@@ -332,7 +332,7 @@ skills:
   - name: react-lifecycle
     slug: react-lifecycle
     domain: framework-bindings
-    description: "Use when reading app lifecycle state in React or React Native components with @priemskiyyy/pulse-react: PulseProvider, useLifecycle() or useLifecycle(source) for phase and interaction, usePulse() with useEffect for on('foreground') and on('background') subscriptions, server rendering and hydration that read unknown first, Strict Mode, and keeping start() and dispose() out of components and effects. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter, react-native-adapter) or services outside components (lifecycle-integrations)."
+    description: "Use when showing or reacting to the app lifecycle in React or React Native components with @priemskiyyy/pulse-react: providing the Pulse to the tree, rendering whether the app is in foreground, reacting inside one component when the app comes back, rendering on a server and hydrating, or testing such a component. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter, react-native-adapter) or app-wide reactions such as refetching on return (lifecycle-integrations)."
     packages:
       - "@priemskiyyy/pulse-react"
     tasks:
@@ -352,7 +352,7 @@ skills:
         priority: HIGH
         status: active
       - mistake: "Deriving transitions from a re-render"
-        mechanism: 'This refreshes on mount and after hydration, when nothing returned, and misses a `background`, `foreground` pair that React batched into one render. Subscribe with `usePulse().on("foreground", …)` in an effect, as in Core Patterns.'
+        mechanism: "The effect refreshes on mount and after hydration, when nothing returned, misses a `background`, `foreground` pair that React batched into one render, runs once per mounted component and stops when it unmounts. Subscribe app-wide reactions with `pulse.on()` in the client entry, and a component reaction with `usePulse().on()` in one effect."
         source: "docs/states-and-transitions.md#what-counts-as-a-transition"
         priority: HIGH
         status: active

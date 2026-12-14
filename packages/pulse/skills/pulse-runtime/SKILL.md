@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the lifecycle of the one Pulse an application owns: constructing observes nothing, the application starts it once and disposes it only at a real teardown, and every reader follows the frozen snapshot and the two transitions through subscriptions instead of copying a value or waiting for a replay."
   type: core
   library: "@priemskiyyy/pulse"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Pulse.ts
   - src/utils/PulseError.ts

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the adapter contract as a plain object over a host the application owns: a cheap synchronous probe, a synchronous observe that reports complete snapshots in order and subscribes before it reads, a cleanup that removes only its own subscriptions, and the runner-independent conformance suite that proves it."
   type: core
   library: "@priemskiyyy/pulse"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/types/LifecycleAdapter.ts
   - src/types/LifecycleObserver.ts

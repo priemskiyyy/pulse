@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Vue binding: the Pulse is created, started and disposed outside Vue, PulseProvider only publishes it, useLifecycle is a read-only computed ref that reads unknown until mounted, and transition subscriptions are made after mount and released with the component's scope."
   type: framework
   library: "@priemskiyyy/pulse-vue"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: vue
 sources:
   - src/composables/useLifecycle.ts

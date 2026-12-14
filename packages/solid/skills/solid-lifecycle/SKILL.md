@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Solid binding: the Pulse is created, started and disposed outside Solid, PulseProvider only publishes it, both primitives answer accessors that are read where they are used, the snapshot reads unknown until mounted, and transition subscriptions live in effects that never run on the server."
   type: framework
   library: "@priemskiyyy/pulse-solid"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: solid
 sources:
   - src/primitives/useLifecycle.ts

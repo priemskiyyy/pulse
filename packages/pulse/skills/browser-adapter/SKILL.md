@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach what the browser adapter observes and what it does not: visibility is the phase and window focus the interaction, pagehide holds background until pageshow so one Pulse survives the back/forward cache, a server render stays unknown, and no browser event is a guaranteed exit hook."
   type: core
   library: "@priemskiyyy/pulse"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/adapters/browser/browser.ts
   - src/adapters/browser/utils/sampleDocument.ts

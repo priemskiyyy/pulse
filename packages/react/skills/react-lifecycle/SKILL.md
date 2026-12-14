@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the React binding: the Pulse is created, started and disposed outside React, the provider only publishes it, useLifecycle is the subscription to the snapshot, and transitions are subscribed with usePulse in an effect instead of being derived from re-renders."
   type: framework
   library: "@priemskiyyy/pulse-react"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: react
 sources:
   - src/hooks/useLifecycle.ts

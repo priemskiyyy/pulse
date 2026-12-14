@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Svelte binding: the Pulse is created, started and disposed outside Svelte, PulseProvider only publishes it, both utilities are read through a current getter that must not be destructured, the snapshot reads unknown until mounted, and transition subscriptions are returned from effects."
   type: framework
   library: "@priemskiyyy/pulse-svelte"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: svelte
 sources:
   - src/utilities/useLifecycle.svelte.ts

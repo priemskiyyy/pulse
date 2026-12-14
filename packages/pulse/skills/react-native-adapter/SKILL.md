@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the React Native adapter: the application passes AppState and Platform.OS in, iOS inactive is foreground without interaction, Android interaction is unknown until a focus or blur arrives, the web build uses the browser adapter, and nothing in JavaScript runs early enough to hide content from the app switcher."
   type: core
   library: "@priemskiyyy/pulse"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/adapters/react-native/reactNative.ts
   - src/adapters/react-native/types/AppStateLike.ts

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach tests that drive a real Pulse over the scriptable mock adapter and a manual clock: no faked document visibility, no sleeping, no fake timers, one Pulse per test, and assertions on what the code under test subscribed to and cleaned up."
   type: core
   library: "@priemskiyyy/pulse"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/testing/createMockAdapter.ts
   - src/testing/createTestClock.ts

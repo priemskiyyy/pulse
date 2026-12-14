@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach services to follow the lifecycle with their own explicit policy: reconcile with the current state at once and on every change, react to transitions only for edges, keep unknown distinct from background, own every subscription they create, and never treat the away estimate as a security or billing signal."
   type: core
   library: "@priemskiyyy/pulse"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/types/LifecycleSource.ts
   - src/types/ObservableValue.ts

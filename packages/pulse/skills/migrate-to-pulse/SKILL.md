@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach a migration that replaces every direct lifecycle listener with one bootstrap-owned Pulse, maps each old check to the snapshot or a transition, and makes each behavior difference (iOS inactive, focus-only changes, the first state, unknown) an explicit decision instead of an accident."
   type: lifecycle
   library: "@priemskiyyy/pulse"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Pulse.ts
   - src/adapters/react-native/utils/constants/classifications.ts

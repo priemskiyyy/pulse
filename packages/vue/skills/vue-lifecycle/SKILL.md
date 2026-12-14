@@ -1,6 +1,6 @@
 ---
 name: vue-lifecycle
-description: "Use when reading app lifecycle state in Vue 3 components and composables with @priemskiyyy/pulse-vue: PulseProvider, useLifecycle() or useLifecycle(source) as a read-only computed ref of phase and interaction, usePulse() as a computed ref for on() subscriptions cleaned up with onScopeDispose, Nuxt and server rendering where the ref reads unknown until mounted, and keeping start() and dispose() out of components. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or services outside components (lifecycle-integrations)."
+description: "Use when showing or reacting to the app lifecycle in Vue 3 or Nuxt components with @priemskiyyy/pulse-vue: providing the Pulse to the app, rendering whether the app is in foreground, reacting inside one component when the app comes back, rendering on a server and hydrating, or testing such a component. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or app-wide reactions such as refetching on return (lifecycle-integrations)."
 metadata:
   purpose: "Teach the Vue binding: the Pulse is created, started and disposed outside Vue, PulseProvider only publishes it, useLifecycle is a read-only computed ref that reads unknown until mounted, and transition subscriptions are made after mount and released with the component's scope."
   type: framework
@@ -18,7 +18,21 @@ requires:
 
 # Pulse in Vue
 
-This skill builds on `@priemskiyyy/pulse#pulse-runtime`; read it first. `@priemskiyyy/pulse-vue` has the same three names as the React binding with Vue shapes: `PulseProvider`, `useLifecycle` (a read-only computed ref of the snapshot) and `usePulse` (a computed ref of the provider's Pulse). None of them starts, disposes or configures the Pulse. It supports Vue 3.5 and later 3.x releases.
+This skill builds on `@priemskiyyy/pulse#pulse-runtime`; read it first. `@priemskiyyy/pulse-vue` has the same three names as the React binding, with Vue shapes:
+
+- `PulseProvider`, a component that publishes the Pulse.
+- `useLifecycle`, a read-only computed ref of the snapshot.
+- `usePulse`, a computed ref of the provider's Pulse.
+
+None of them starts, disposes or configures the Pulse. It supports Vue 3.5 and later 3.x releases.
+
+## Rules
+
+- Start the Pulse in client code and render one `PulseProvider` in the root template; never start or dispose it in a component (see Setup).
+- Subscribe app-wide reactions, such as refetching on return, with `pulse.on()` in the client entry (see Setup).
+- Keep the `useLifecycle()` ref and derive with `computed`; never copy `.value` during `setup` (see Render the snapshot with useLifecycle).
+- React inside one component with `usePulse().value.on()` inside `onMounted`, released by `onScopeDispose` (see React to a transition inside one component).
+- Never `watch` the phase to react to a transition (see Common Mistakes: Deriving transitions with watch).
 
 ## Setup
 
@@ -27,8 +41,10 @@ This skill builds on `@priemskiyyy/pulse#pulse-runtime`; read it first. `@priems
 import { createApp } from "vue";
 
 import App from "src/App.vue";
+import { refreshConversations } from "src/conversations";
 import { pulse } from "src/lifecycle";
 
+pulse.on("foreground", refreshConversations);
 pulse.start();
 createApp(App).mount("#app");
 ```
@@ -49,11 +65,16 @@ import { pulse } from "src/lifecycle";
 </template>
 ```
 
-`src/lifecycle.ts` creates the Pulse with its adapter (browser-adapter). Start it once from client code: the entry above, or a client-only plugin (a `.client.ts` plugin file) in Nuxt. There is no `app.use()` plugin: the provider is a component in the root template, and it follows a new `pulse` prop.
+- `src/lifecycle.ts` creates the Pulse with its adapter (browser-adapter).
+- Start it once from client code: the entry above, or a client-only plugin (a `.client.ts` plugin file) in Nuxt.
+- App-wide reactions subscribe in the same client code, outside any component, so they run once and keep running whichever components are mounted (lifecycle-integrations).
+- There is no `app.use()` plugin: the provider is a component in the root template, and it follows a new `pulse` prop.
 
 ## Core Patterns
 
 ### Render the snapshot with `useLifecycle`
+
+Use this when a component shows the phase or the interaction.
 
 ```vue
 <!-- src/LifecycleBadge.vue -->
@@ -72,9 +93,14 @@ const isAway = computed(() => lifecycle.value.phase === "background");
 </template>
 ```
 
-`useLifecycle()` reads the nearest provider's Pulse; `useLifecycle(source)` reads the given one, and a passed source always wins. The ref is read-only and holds the frozen snapshot itself, not a reactive proxy. It reads `UNKNOWN_LIFECYCLE_STATE` during `setup` and on the server, and follows the live state from `onMounted`, so the server and the hydrating client render the same markup. Derive values with `computed`; never copy `.value` into a variable during `setup`.
+- `useLifecycle()` reads the nearest provider's Pulse; `useLifecycle(source)` reads the given one, and a passed source always wins.
+- The ref is read-only and holds the frozen snapshot itself, not a reactive proxy.
+- It reads `UNKNOWN_LIFECYCLE_STATE` during `setup` and on the server, and follows the live state from `onMounted`, so the server and the hydrating client render the same markup.
+- Derive values with `computed`; never copy `.value` into a variable during `setup`.
 
 ### React to a transition inside one component
+
+Use this when a reaction belongs to one mounted component, such as marking the open conversation read when the user comes back.
 
 ```vue
 <!-- src/ConversationScreen.vue -->
@@ -103,9 +129,14 @@ onMounted(() => {
 </template>
 ```
 
-`on()` answers its unsubscribe, which the component's scope runs on unmount. Subscribing inside `onMounted` keeps the server from registering a listener: Vue runs `setup` on the server but never disposes a component's scope there, and never runs `onMounted`. The listener reads `props.conversationId` when it runs, so it always sees the current prop. Transition listeners hear every edge in order; `useLifecycle` reports only the snapshot. App-wide reactions, such as refetching on foreground or pausing work in background, subscribe once in the client entry instead, next to `pulse.start()` (lifecycle-integrations).
+- `on()` answers its unsubscribe, which the component's scope runs on unmount.
+- Subscribing inside `onMounted` keeps the server from registering a listener: Vue runs `setup` on the server but never disposes a component's scope there, and never runs `onMounted`.
+- The listener reads `props.conversationId` when it runs, so it always sees the current prop.
+- Transition listeners hear every edge in order; `useLifecycle` reports only the snapshot.
 
 ### Test a component with the mock adapter
+
+Use this when a component test should follow scripted lifecycle changes.
 
 ```ts
 import { Pulse } from "@priemskiyyy/pulse";
@@ -145,7 +176,8 @@ test("follows the phase", async () => {
 });
 ```
 
-The first render reads unknown and the mounted hook moves it to the live state, so await `nextTick()` before asserting. Run it in a DOM environment such as jsdom.
+- The first render reads unknown and the mounted hook moves it to the live state, so await `nextTick()` before asserting.
+- Run it in a DOM environment such as jsdom.
 
 ## Common Mistakes
 
@@ -201,19 +233,96 @@ onScopeDispose(
 </script>
 ```
 
-On the server, `setup` runs for every request and `onScopeDispose` never does, so each render adds a listener to the server's module-level Pulse that is never removed, holding the request's closures. Subscribe inside `onMounted`, as in Core Patterns; in a client-only app both forms behave the same. Source: src/composables/useLifecycle.ts.
+Correct:
+
+```vue
+<script setup lang="ts">
+import { usePulse } from "@priemskiyyy/pulse-vue";
+import { onMounted, onScopeDispose } from "vue";
+
+import { markConversationRead } from "src/conversations";
+
+type ConversationScreenProps = { conversationId: string };
+
+const props = defineProps<ConversationScreenProps>();
+const pulse = usePulse();
+
+onMounted(() => {
+  onScopeDispose(
+    pulse.value.on("foreground", () =>
+      markConversationRead(props.conversationId),
+    ),
+  );
+});
+</script>
+```
+
+On the server, `setup` runs for every request and `onScopeDispose` never does. So each render adds a listener to the server's module-level Pulse that is never removed, holding the request's closures; in a client-only app both forms behave the same. Source: src/composables/useLifecycle.ts.
 
 ### HIGH: Starting or disposing the Pulse in a component
 
-`pulse.start()` in `onMounted` and `pulse.dispose()` in `onUnmounted` ties the application's observation to one component: after the first unmount the Pulse cannot start again, and later subscriptions throw `DISPOSED`. Start it in the client entry; dispose only at an explicit teardown. Source: docs/vue.md#it-only-observes.
+Wrong:
+
+```vue
+<script setup lang="ts">
+import { onMounted, onUnmounted } from "vue";
+
+import { pulse } from "src/lifecycle";
+
+onMounted(() => pulse.start());
+onUnmounted(() => pulse.dispose());
+</script>
+```
+
+Correct, in the client entry:
+
+```ts
+import { pulse } from "src/lifecycle";
+
+pulse.start();
+```
+
+This ties the application's observation to one component: after the first unmount the Pulse cannot start again, and later subscriptions throw `DISPOSED`. Dispose only at an explicit teardown. Source: docs/vue.md#it-only-observes.
 
 ### HIGH: Deriving transitions with `watch`
 
-A `watch` on `lifecycle.value.phase` fires when the mounted hook replaces unknown with the live state, where nothing returned, and a `background`, `foreground` pair inside one tick can coalesce into no change. It also runs once per mounted component and stops when that component unmounts. Subscribe app-wide reactions with `pulse.on(...)` in the client entry, and a component reaction with `usePulse().value.on(...)` inside `onMounted`, as in Core Patterns. Source: docs/states-and-transitions.md#what-counts-as-a-transition.
+Wrong:
+
+```vue
+<script setup lang="ts">
+import { useLifecycle } from "@priemskiyyy/pulse-vue";
+import { watch } from "vue";
+
+import { refreshConversations } from "src/conversations";
+
+const lifecycle = useLifecycle();
+
+watch(
+  () => lifecycle.value.phase,
+  (phase) => {
+    if (phase === "foreground") {
+      refreshConversations();
+    }
+  },
+);
+</script>
+```
+
+Correct, in the client entry:
+
+```ts
+import { refreshConversations } from "src/conversations";
+import { pulse } from "src/lifecycle";
+
+pulse.on("foreground", refreshConversations);
+pulse.start();
+```
+
+The `watch` fires when the mounted hook replaces unknown with the live state, where nothing returned, and a `background`, `foreground` pair inside one tick can coalesce into no change. It also runs once per mounted component and stops when that component unmounts; a reaction that belongs to one component subscribes inside `onMounted` instead, as in Core Patterns. Source: docs/states-and-transitions.md#what-counts-as-a-transition.
 
 ### MEDIUM: Composables outside a provider
 
-`usePulse()` and a sourceless `useLifecycle()` throw `PulseError` with `INVALID_CONFIGURATION` when no `PulseProvider` is above the component. Wrap the root once, or pass the source: `useLifecycle(pulse)`. Source: src/composables/usePulse.ts.
+`usePulse()` and a sourceless `useLifecycle()` throw when no provider is above the component. The error is a `PulseError` with the code `INVALID_CONFIGURATION`. Wrap the root once, or pass the source: `useLifecycle(pulse)`. Source: src/composables/usePulse.ts.
 
 ### MEDIUM: Expecting a passed source to change
 
@@ -221,7 +330,7 @@ A `watch` on `lifecycle.value.phase` fires when the mounted hook replaces unknow
 
 ## Completion
 
-- `pulse.start()` runs once from client code, never from a component.
-- Components keep the `useLifecycle()` ref and derive with `computed`; no `setup` copies `.value`.
-- App-wide reactions subscribe with `pulse.on(...)` in the client entry. Component transition subscriptions are made in `onMounted` and released with the scope.
-- Server-rendered markup shows the unknown state, and hydration reports no mismatch.
+- `pulse.start()` runs once from client code, and a search finds no `start()` or `dispose()` call in a component. Move any such call to the client entry or an explicit teardown.
+- Components keep the `useLifecycle()` ref and derive with `computed`. If a `setup` copies `.value`, replace the copy with a `computed`.
+- No `watch` acts on the phase. Replace each one with `pulse.on()` in the client entry, or with `usePulse().value.on()` inside `onMounted`.
+- Server-rendered markup shows the unknown state, and hydration reports no mismatch. If the server logs a growing listener count, move transition subscriptions from `setup` into `onMounted`.

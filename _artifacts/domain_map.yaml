@@ -374,7 +374,7 @@ skills:
   - name: vue-lifecycle
     slug: vue-lifecycle
     domain: framework-bindings
-    description: "Use when reading app lifecycle state in Vue 3 components and composables with @priemskiyyy/pulse-vue: PulseProvider, useLifecycle() or useLifecycle(source) as a read-only computed ref of phase and interaction, usePulse() as a computed ref for on() subscriptions cleaned up with onScopeDispose, Nuxt and server rendering where the ref reads unknown until mounted, and keeping start() and dispose() out of components. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or services outside components (lifecycle-integrations)."
+    description: "Use when showing or reacting to the app lifecycle in Vue 3 or Nuxt components with @priemskiyyy/pulse-vue: providing the Pulse to the app, rendering whether the app is in foreground, reacting inside one component when the app comes back, rendering on a server and hydrating, or testing such a component. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or app-wide reactions such as refetching on return (lifecycle-integrations)."
     packages:
       - "@priemskiyyy/pulse-vue"
     tasks:
@@ -399,7 +399,7 @@ skills:
         priority: HIGH
         status: active
       - mistake: "Deriving transitions with `watch`"
-        mechanism: "A `watch` on `lifecycle.value.phase` fires when the mounted hook replaces unknown with the live state, where nothing returned, and a `background`, `foreground` pair inside one tick can coalesce into no change. Subscribe with `usePulse().value.on(...)` for edges."
+        mechanism: "A `watch` on `lifecycle.value.phase` fires when the mounted hook replaces unknown with the live state, where nothing returned, and a `background`, `foreground` pair inside one tick can coalesce into no change. It also runs once per mounted component and stops on unmount. Subscribe app-wide reactions with `pulse.on()` in the client entry, and a component reaction with `usePulse().value.on()` inside `onMounted`."
         source: "docs/states-and-transitions.md#what-counts-as-a-transition"
         priority: HIGH
         status: active

@@ -1,6 +1,6 @@
 ---
 name: write-adapter
-description: "Use when writing a custom Pulse lifecycle adapter (@priemskiyyy/pulse) for a host the browser and React Native adapters do not cover: the LifecycleAdapter { name, available, observe } contract, reporting complete snapshots through observer.next and failures through observer.error, the baseline race between subscribing and reading, a synchronous idempotent cleanup that removes only its own subscriptions, borrowing the platform module instead of importing it, and proving the adapter with testLifecycleAdapter and an AdapterConformanceHarness from @priemskiyyy/pulse/testing."
+description: "Use when writing a custom lifecycle adapter for @priemskiyyy/pulse because the browser and React Native adapters do not cover the host, mapping host statuses to the lifecycle, reporting host failures, or proving the adapter with the conformance suite from @priemskiyyy/pulse/testing. Not for documents or web views (browser-adapter), iOS and Android (react-native-adapter), or testing application code (test-lifecycle)."
 metadata:
   purpose: "Teach the adapter contract as a plain object over a host the application owns: a cheap synchronous probe, a synchronous observe that reports complete snapshots in order and subscribes before it reads, a cleanup that removes only its own subscriptions, and the runner-independent conformance suite that proves it."
   type: core
@@ -19,7 +19,16 @@ requires:
 
 # Writing a lifecycle adapter
 
-This skill builds on pulse-runtime; read it first for snapshots, ownership and errors. Use `browser()` for any document (Electron renderers, web builds) and `reactNative()` for iOS and Android; write an adapter only for another host. An adapter is a plain object, not a class or a subclass.
+This skill builds on pulse-runtime; read it first for snapshots, ownership and errors. Use `browser()` for any document, such as Electron renderers and web builds, and `reactNative()` for iOS and Android; write an adapter only for another host. An adapter is a plain object, not a class or a subclass.
+
+## Rules
+
+- Write a plain object with `name`, `available` and `observe`, over a host the application passes in (see Setup).
+- Subscribe to the host before reading its baseline, and skip the baseline when an event already arrived (see Setup).
+- Send complete snapshots; background always carries `interaction: "unavailable"` (see The contract).
+- Answer `available()` false for a missing host instead of throwing (see The contract).
+- Map host statuses with a `satisfies Record` table, and map a status without evidence to unknown (see Map host statuses with an exhaustive table).
+- Prove the adapter with `testLifecycleAdapter` (see Prove the adapter with the conformance suite).
 
 ## Setup
 
@@ -85,20 +94,24 @@ export const createPulse = (host: Host) => {
 
 The host is borrowed: the application creates it and passes it in, the way `reactNative()` takes `AppState` instead of importing React Native.
 
-## Core Patterns
+### The contract
 
-### Follow the contract
-
-- **`available()`** is a cheap, synchronous probe. When it answers false, `start()` never calls `observe`, the state stays unknown and `onDiagnostic` receives `unavailable`. A missing host is unavailable, not an error.
-- **`observe(observer)`** registers synchronously and answers a synchronous cleanup. It may report a baseline at once, later, or never. A snapshot sent during `observe` is held until `start()` owns the cleanup, then committed.
-- **Complete snapshots.** Every `observer.next` carries both `phase` and `interaction`. Duplicates are fine; the core drops them. `background` always has `interaction: "unavailable"`.
-- **Order.** Report observations in the order the source delivered them, and never let a baseline read overwrite a newer event: subscribe first, then read.
-- **Errors only report.** `observer.error(error)` changes no state; it reaches `onError` with the origin `adapter`. When evidence becomes unusable, first send a snapshot with those fields `unknown`, then the error.
-- **Cleanup** removes only this observation's own subscriptions, synchronously and idempotently, and silences its callbacks. One adapter object can serve two Pulses, so every `observe` call keeps its own state in its closure.
+| Part                    | Rule                                                                                                                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `available()`           | A cheap, synchronous probe. When it answers false, `start()` never calls `observe`, the state stays unknown and `onDiagnostic` receives `unavailable`. A missing host is unavailable, not an error.                 |
+| `observe(observer)`     | Registers synchronously and answers a synchronous cleanup. It may report a baseline at once, later, or never. A snapshot sent during `observe` is held until `start()` owns the cleanup, then committed.            |
+| `observer.next(state)`  | Carries both `phase` and `interaction`. Duplicates are fine; the core drops them. Background always has `interaction: "unavailable"`.                                                                               |
+| Order                   | Report observations in the order the source delivered them. Never let a baseline read overwrite a newer event: subscribe first, then read.                                                                          |
+| `observer.error(error)` | Changes no state, and reaches `onError` with the origin `adapter`. When evidence becomes unusable, first send a snapshot with those fields `unknown`, then the error.                                               |
+| Cleanup                 | Removes only this observation's own subscriptions, synchronously and idempotently, and silences its callbacks. One adapter object can serve two Pulses, so every `observe` call keeps its own state in its closure. |
 
 The core drops callbacks after cleanup on its own, but a conforming adapter is silent anyway.
 
+## Core Patterns
+
 ### Map host statuses with an exhaustive table
+
+Use this when the host reports its own status names instead of a phase and an interaction.
 
 ```ts
 import type { LifecycleState } from "@priemskiyyy/pulse";
@@ -113,9 +126,12 @@ export const HOST_STATES = {
 } satisfies Record<HostStatus, LifecycleState>;
 ```
 
-`satisfies Record` over the host's status union fails to compile when the host adds a status. A status that carries no evidence maps to `unknown`, never to a guess.
+- `satisfies Record` over the host's status union fails to compile when the host adds a status.
+- A status that carries no evidence maps to `unknown`, never to a guess.
 
 ### Prove the adapter with the conformance suite
+
+Use this when the adapter is written and needs proof that it follows the contract.
 
 ```ts
 // src/createFakeHost.ts
@@ -192,9 +208,30 @@ test("the host adapter conforms", async () => {
 });
 ```
 
-`testLifecycleAdapter(createHarness)` needs no test runner. It runs eight checks, each against a fresh harness: availability, no host subscription before `start()`, a valid foreground baseline with no transition, the background and foreground mapping, cleanup that removes every subscription, independent observations, idempotent cleanup and silence after cleanup. An error reported while a check's Pulse runs fails that check. It answers `{ passed }` or throws one error naming every failed check, and calls each harness's `disposeHost()` even after a failure.
+`testLifecycleAdapter(createHarness)` needs no test runner. It runs eight checks, each against a fresh harness:
 
-The harness's host starts in foreground; `settle()` resolves once the host delivered everything it queued (an `async () => {}` for a synchronous host); `subscriptionCount()` counts the subscriptions the adapter installed, 0 before any observation. Run the suite against a real host where one is available: passing it against a fake proves nothing about a device.
+1. Availability.
+2. No host subscription before `start()`.
+3. A valid foreground baseline with no transition.
+4. The background and foreground mapping.
+5. Cleanup that removes every subscription.
+6. Independent observations.
+7. Idempotent cleanup.
+8. Silence after cleanup.
+
+| Harness member      | Meaning                                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------------------- |
+| `adapter`           | The adapter under test; its host starts in foreground                                          |
+| `foreground`        | Moves the host to foreground                                                                   |
+| `background`        | Moves the host to background                                                                   |
+| `settle`            | Resolves once the host delivered everything it queued; `async () => {}` for a synchronous host |
+| `subscriptionCount` | Counts the subscriptions the adapter installed, 0 before any observation                       |
+| `disposeHost`       | Releases the harness's host after each check                                                   |
+
+- An error reported while a check's Pulse runs fails that check.
+- It answers `{ passed }` or throws one error naming every failed check.
+- It calls each harness's `disposeHost()` even after a failure.
+- Run the suite against a real host where one is available: passing it against a fake proves nothing about a device.
 
 ## Common Mistakes
 
@@ -218,19 +255,137 @@ export const fromHost = (host: Host): LifecycleAdapter => ({
 });
 ```
 
-A change between the read and the subscription is lost, and Pulse stays on the stale baseline until the next change. Subscribe first, read second, and skip the baseline when an event already arrived, as in Setup. Source: docs/custom-adapters.md#the-contract.
+Correct:
+
+```ts
+import type { LifecycleAdapter } from "@priemskiyyy/pulse";
+
+import type { Host } from "src/fromHost";
+
+export const fromHost = (host: Host): LifecycleAdapter => ({
+  name: "custom-host",
+  available: () => host.isReady(),
+  observe: (observer) => {
+    let closed = false;
+    let received = false;
+
+    const remove = host.subscribe((state) => {
+      if (closed) {
+        return;
+      }
+
+      received = true;
+      observer.next(state);
+    });
+
+    const baseline = host.read();
+
+    if (!received) {
+      observer.next(baseline);
+    }
+
+    return () => {
+      if (closed) {
+        return;
+      }
+
+      closed = true;
+      remove();
+    };
+  },
+});
+```
+
+A change between the read and the subscription is lost, and Pulse stays on the stale baseline until the next change. Subscribe first, read second, and skip the baseline when an event already arrived. Source: docs/custom-adapters.md#the-contract.
 
 ### HIGH: Background with interaction available or unknown
 
-`{ phase: "background", interaction: "available" }` type-checks, but the core publishes `UNKNOWN_LIFECYCLE_STATE` instead and reports `INVALID_OBSERVATION` to `onError`; the conformance suite fails it as an invalid snapshot. Background is always `interaction: "unavailable"`. Source: src/utils/internal/intake/readObservation.ts.
+Wrong:
+
+```ts
+import type { LifecycleState } from "@priemskiyyy/pulse";
+
+export const SUSPENDED = {
+  phase: "background",
+  interaction: "available",
+} satisfies LifecycleState;
+```
+
+Correct:
+
+```ts
+import type { LifecycleState } from "@priemskiyyy/pulse";
+
+export const SUSPENDED = {
+  phase: "background",
+  interaction: "unavailable",
+} satisfies LifecycleState;
+```
+
+The wrong snapshot type-checks, but the core publishes `UNKNOWN_LIFECYCLE_STATE` instead and reports `INVALID_OBSERVATION` to `onError`; the conformance suite fails it as an invalid snapshot. Background is always `interaction: "unavailable"`. Source: src/utils/internal/intake/readObservation.ts.
 
 ### HIGH: Removing listeners the adapter did not add
+
+Wrong:
+
+```ts
+import type { LifecycleAdapter } from "@priemskiyyy/pulse";
+
+import { fromHost } from "src/fromHost";
+import type { Host } from "src/fromHost";
+
+type SharedHost = Host & { removeAllListeners: () => void };
+
+export const fromSharedHost = (host: SharedHost): LifecycleAdapter => {
+  const adapter = fromHost(host);
+
+  return {
+    ...adapter,
+    observe: (observer) => {
+      adapter.observe(observer);
+
+      return () => host.removeAllListeners();
+    },
+  };
+};
+```
+
+Correct:
+
+```ts
+import type { LifecycleAdapter } from "@priemskiyyy/pulse";
+
+import { fromHost } from "src/fromHost";
+import type { Host } from "src/fromHost";
+
+type SharedHost = Host & { removeAllListeners: () => void };
+
+export const fromSharedHost = (host: SharedHost): LifecycleAdapter =>
+  fromHost(host);
+```
 
 A cleanup that calls the host's `removeAllListeners()` or clears a shared list also removes the application's own listeners and the other Pulse's. Keep each subscription's remover and call only those. Source: docs/custom-adapters.md#the-contract.
 
 ### HIGH: Importing the platform at module scope
 
-An adapter module that imports an SDK or native module runs it on import, everywhere the adapter's package is imported, servers included. Take the host as an option and let the application import it. Source: docs/custom-adapters.md#the-contract.
+Wrong:
+
+```ts
+import { AppState } from "react-native";
+
+export const isHostReady = () => AppState.isAvailable;
+```
+
+Correct:
+
+```ts
+import type { AppStateStatic } from "react-native";
+
+export const isHostReady = (appState: Pick<AppStateStatic, "isAvailable">) =>
+  appState.isAvailable;
+```
+
+An adapter module that imports an SDK or native module runs it on import, everywhere the adapter's package is imported, servers included. Take the host as an option and let the application import it; a type-only import runs nothing. Source: docs/custom-adapters.md#the-contract.
 
 ### MEDIUM: Throwing when the host is missing
 
@@ -238,7 +393,7 @@ A missing host answered by a throw in `observe` becomes `START_FAILED`, and that
 
 ### MEDIUM: Asynchronous registration or cleanup
 
-`observe` must answer its cleanup synchronously; an `async observe` does not compile against `LifecycleAdapter`. A host whose listener registration resolves later cannot honor a synchronous cleanup; this is one reason Capacitor's `App` plugin has no adapter. Prefer a synchronous host API, or `browser()` when the host is a web view. Source: src/types/LifecycleAdapter.ts, docs/decisions.md#adapters-left-out.
+`observe` must answer its cleanup synchronously; an `async observe` does not compile against `LifecycleAdapter`. A host whose listener registration resolves later cannot honor a synchronous cleanup, which is one reason Capacitor's `App` plugin has no adapter. Prefer a synchronous host API, or `browser()` when the host is a web view. Source: src/types/LifecycleAdapter.ts, docs/decisions.md#adapters-left-out.
 
 ### MEDIUM: Sending the error before the unknown snapshot
 
@@ -246,7 +401,7 @@ When a reading fails, send the snapshot with that field `unknown` first and the 
 
 ## Completion
 
-- `testLifecycleAdapter` passes all eight checks against the fake host, and against a real host where one is available.
-- `available()` answers false without throwing where the host is missing.
-- Every snapshot the adapter sends is complete, and background always carries `interaction: "unavailable"`.
-- Two Pulses over one adapter object keep independent subscriptions, and disposing one leaves the other running.
+- `testLifecycleAdapter` passes all eight checks against the fake host, and against a real host where one is available. If it throws, the error names each failed check; fix the contract rule that check covers.
+- `available()` answers false without throwing where the host is missing. If `start()` throws `START_FAILED` there, move the missing-host check into `available()`.
+- Every snapshot the adapter sends is complete, and background always carries `interaction: "unavailable"`. If `onError` receives `INVALID_OBSERVATION`, fix the status table.
+- Two Pulses over one adapter object keep independent subscriptions, and disposing one leaves the other running. If disposing one silences the other, keep each observation's state in its `observe` closure and remove only its own subscriptions.

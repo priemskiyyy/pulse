@@ -27,7 +27,7 @@ skills:
   - name: pulse-runtime
     slug: pulse-runtime
     domain: runtime
-    description: "Use when creating or driving the Pulse application lifecycle runtime (@priemskiyyy/pulse): new Pulse({ adapter, now, onError, onDiagnostic }), where the one instance lives, start() at bootstrap, dispose() only at an explicit host teardown, reading the phase and interaction snapshot with state.get(), following it with state.subscribe() instead of copying it, foreground and background transitions with on(), observedAway, what unknown means, PulseError codes such as START_FAILED, FAILED_INSTANCE and DISPOSED, and onError and onDiagnostic. Not for choosing an adapter (browser-adapter, react-native-adapter), making services follow the lifecycle (lifecycle-integrations), or components (the framework binding skills)."
+    description: "Use when creating, starting or tearing down the one Pulse an app owns with @priemskiyyy/pulse, reading whether the app is in foreground or background, reacting when it leaves or returns, measuring how long the user was away, or reporting lifecycle errors and diagnostics. Not for choosing an adapter (browser-adapter, react-native-adapter), making services pause or refresh (lifecycle-integrations), or reading the lifecycle in components (react-lifecycle, vue-lifecycle, solid-lifecycle, svelte-lifecycle)."
     packages:
       - "@priemskiyyy/pulse"
     tasks:
@@ -80,7 +80,7 @@ skills:
   - name: lifecycle-integrations
     slug: lifecycle-integrations
     domain: integrations
-    description: "Use when making application work follow the app lifecycle with Pulse (@priemskiyyy/pulse): pausing and resuming polling, sockets or timers in background, refreshing data when the app comes back to foreground, wiring TanStack Query's focusManager to Pulse, deciding what unknown and interaction-only changes mean for a service, reconciling a service that attaches late with the current state instead of waiting for an event, async work in transition listeners, and why observedAway is no session timeout, authorization or billing signal. Not for creating or starting the Pulse (pulse-runtime) or components (the framework binding skills)."
+    description: "Use when making app work follow the lifecycle with @priemskiyyy/pulse: pausing polling, sockets or timers while the app is in background, refreshing data when the user comes back, driving TanStack Query focus from the app state, or deciding what an unknown state means for a service. Not for creating or starting the Pulse (pulse-runtime) or reacting inside components (react-lifecycle, vue-lifecycle, solid-lifecycle, svelte-lifecycle)."
     packages:
       - "@priemskiyyy/pulse"
     tasks:
@@ -128,7 +128,7 @@ skills:
   - name: browser-adapter
     slug: browser-adapter
     domain: adapters
-    description: "Use when observing a web page's lifecycle with the Pulse browser adapter (@priemskiyyy/pulse/browser): browser() or browser({ target }) for another window's document, server rendering where the adapter is unavailable and the state stays unknown, how document visibility and window focus map to phase and interaction, pagehide, pageshow and the back/forward cache, freeze, resume and prerendering, and web views such as Electron renderers or Expo and React Native Web builds. Not for iOS and Android native builds (react-native-adapter) or replacing existing visibilitychange code (migrate-to-pulse)."
+    description: "Use when observing a web page or web view with @priemskiyyy/pulse/browser: setting up the browser adapter, rendering on a server, telling a hidden tab from an unfocused window, keeping one Pulse across the back and forward cache, handling prerendered or background-opened tabs, or watching an iframe's document. Not for iOS and Android builds (react-native-adapter) or replacing existing visibilitychange code (migrate-to-pulse)."
     packages:
       - "@priemskiyyy/pulse"
     tasks:
@@ -170,7 +170,7 @@ skills:
   - name: react-native-adapter
     slug: react-native-adapter
     domain: adapters
-    description: "Use when observing a React Native or Expo app's lifecycle with Pulse (@priemskiyyy/pulse/react-native): reactNative({ appState: AppState, platform: Platform.OS }), how iOS active, inactive, background and extension and Android active, focus and blur map to phase and interaction, why Android interaction stays unknown until focus evidence arrives, choosing browser() for the web build with .native.ts and .web.ts files, and headless tasks. Not for the runtime itself (pulse-runtime) or replacing existing AppState listeners (migrate-to-pulse)."
+    description: "Use when observing a React Native or Expo app's lifecycle with @priemskiyyy/pulse/react-native: setting up the adapter with AppState, handling iOS interruptions such as Notification Center or a call, deciding what Android's unknown focus means, picking the adapter for the web build, or keeping headless tasks out of the lifecycle. Not for the runtime itself (pulse-runtime) or replacing existing AppState listeners (migrate-to-pulse)."
     packages:
       - "@priemskiyyy/pulse"
     tasks:
@@ -207,7 +207,7 @@ skills:
   - name: write-adapter
     slug: write-adapter
     domain: adapters
-    description: "Use when writing a custom Pulse lifecycle adapter (@priemskiyyy/pulse) for a host the browser and React Native adapters do not cover: the LifecycleAdapter { name, available, observe } contract, reporting complete snapshots through observer.next and failures through observer.error, the baseline race between subscribing and reading, a synchronous idempotent cleanup that removes only its own subscriptions, borrowing the platform module instead of importing it, and proving the adapter with testLifecycleAdapter and an AdapterConformanceHarness from @priemskiyyy/pulse/testing."
+    description: "Use when writing a custom lifecycle adapter for @priemskiyyy/pulse because the browser and React Native adapters do not cover the host, mapping host statuses to the lifecycle, reporting host failures, or proving the adapter with the conformance suite from @priemskiyyy/pulse/testing. Not for documents or web views (browser-adapter), iOS and Android (react-native-adapter), or testing application code (test-lifecycle)."
     packages:
       - "@priemskiyyy/pulse"
     tasks:
@@ -253,7 +253,7 @@ skills:
   - name: test-lifecycle
     slug: test-lifecycle
     domain: testing
-    description: "Use when testing application code that reacts to Pulse lifecycle state or transitions (@priemskiyyy/pulse/testing): createMockAdapter with initial, deferInitial, emit, error, resolveInitial and stats, createTestClock with advance and set for observedAway, asserting snapshots and events without timers, fake timers or real visibility changes, checking that code unsubscribes and never starts or disposes the Pulse, and the unsafe late-callback helpers. Not for proving a custom adapter (write-adapter)."
+    description: "Use when testing app code that follows the lifecycle with @priemskiyyy/pulse/testing: scripting foreground and background changes, testing how long the user was away, testing a late first state or an adapter error, and checking that the code unsubscribes and never starts or disposes the Pulse. Not for proving a custom adapter (write-adapter)."
     packages:
       - "@priemskiyyy/pulse"
     tasks:
@@ -290,7 +290,7 @@ skills:
   - name: migrate-to-pulse
     slug: migrate-to-pulse
     domain: adoption
-    description: "Use when replacing hand-written lifecycle code with Pulse (@priemskiyyy/pulse): React Native AppState.addEventListener('change') handlers and useAppState hooks, the appState.current.match(/inactive|background/) return check, document visibilitychange listeners and document.hidden or visibilityState checks, window focus and blur refetch listeners, and pagehide handlers; mapping each to state.subscribe or on(), moving listeners out of components into one Pulse the application starts, and keeping or deliberately changing behavior for iOS inactive, focus-only changes and unknown."
+    description: "Use when replacing hand-written lifecycle code with @priemskiyyy/pulse: React Native AppState listeners and useAppState hooks, document visibilitychange or document.hidden checks, window focus and blur refetch listeners, or pagehide and beforeunload saves, and deciding which behavior changes to keep. Not for an app without such code (pulse-runtime) or services built on Pulse from the start (lifecycle-integrations)."
     packages:
       - "@priemskiyyy/pulse"
     tasks:

@@ -1,6 +1,6 @@
 ---
 name: pulse-runtime
-description: "Use when creating or driving the Pulse application lifecycle runtime (@priemskiyyy/pulse): new Pulse({ adapter, now, onError, onDiagnostic }), where the one instance lives, start() at bootstrap, dispose() only at an explicit host teardown, reading the phase and interaction snapshot with state.get(), following it with state.subscribe() instead of copying it, foreground and background transitions with on(), observedAway, what unknown means, PulseError codes such as START_FAILED, FAILED_INSTANCE and DISPOSED, and onError and onDiagnostic. Not for choosing an adapter (browser-adapter, react-native-adapter), making services follow the lifecycle (lifecycle-integrations), or components (the framework binding skills)."
+description: "Use when creating, starting or tearing down the one Pulse an app owns with @priemskiyyy/pulse, reading whether the app is in foreground or background, reacting when it leaves or returns, measuring how long the user was away, or reporting lifecycle errors and diagnostics. Not for choosing an adapter (browser-adapter, react-native-adapter), making services pause or refresh (lifecycle-integrations), or reading the lifecycle in components (react-lifecycle, vue-lifecycle, solid-lifecycle, svelte-lifecycle)."
 metadata:
   purpose: "Teach the lifecycle of the one Pulse an application owns: constructing observes nothing, the application starts it once and disposes it only at a real teardown, and every reader follows the frozen snapshot and the two transitions through subscriptions instead of copying a value or waiting for a replay."
   type: core
@@ -20,7 +20,16 @@ requires: []
 
 # The Pulse runtime
 
-One `Pulse` owns one observation of one host (a page, a React Native app) through one adapter. Its state is two fields, `phase` and `interaction`, published as frozen snapshots; its events are `foreground` and `background`. It reports what the host observed and never decides what the application may run. The application creates, starts and disposes it; components and services only read and subscribe.
+One `Pulse` owns one observation of one host, such as a page or a React Native app, through one adapter. Its state is two fields, `phase` and `interaction`, published as frozen snapshots. Its events are `foreground` and `background`. It reports what the host observed and never decides what the application may run. The application creates, starts and disposes it; components and services only read and subscribe.
+
+## Rules
+
+- Create one Pulse per host at module scope, and call `start()` once from the entry module (see Setup).
+- Read the current state with `pulse.state.get()` when you decide, never from a copy (see Read the snapshot, then follow it).
+- Follow every change with `pulse.state.subscribe()`, and call the reaction once yourself first, because it never calls back at once (see Read the snapshot, then follow it).
+- React to leaving or returning with `pulse.on()`; the first known state is never an event (see Listen to the two transitions).
+- Treat `unknown` as missing evidence, never as background (see Common Mistakes: Treating unknown as background or as false).
+- Dispose only at an explicit teardown, never on background, pagehide, blur or unmount (see Dispose only at an explicit teardown).
 
 ## Setup
 
@@ -39,20 +48,27 @@ import { pulse } from "src/lifecycle";
 pulse.start();
 ```
 
-Create the instance once, at module scope or in the entry file, and call `start()` once from client bootstrap code. Constructing observes nothing: the adapter is not called, the clock is not read. `start()` probes `adapter.available()`; when it answers false (the browser adapter on a server, the React Native adapter on the web) Pulse observes nothing and the state stays unknown. A repeated `start()` is a no-op. The adapter choice lives in browser-adapter and react-native-adapter.
+Create the instance once, at module scope or in the entry module, and call `start()` once from client bootstrap code.
+
+- Constructing observes nothing: the adapter is not called and the clock is not read.
+- `start()` probes `adapter.available()`. When it answers false, Pulse observes nothing and the state stays unknown. This happens with the browser adapter on a server and with the React Native adapter on the web.
+- A repeated `start()` does nothing.
+- The adapter choice lives in browser-adapter and react-native-adapter.
 
 | Option         | Default         | Meaning                                                                |
 | -------------- | --------------- | ---------------------------------------------------------------------- |
-| `adapter`      | required        | `browser()`, `reactNative({ appState, platform })` or a custom adapter |
+| `adapter`      | Required        | `browser()`, `reactNative({ appState, platform })` or a custom adapter |
 | `now`          | `Date.now`      | Epoch milliseconds, sampled once per observation                       |
-| `onError`      | `console.error` | `(error, context)` for every reported error                            |
-| `onDiagnostic` | none            | `started`, `unavailable`, `commit` and `duplicate` records             |
+| `onError`      | `console.error` | Called with the error and its context for every reported error         |
+| `onDiagnostic` | None            | Called with each diagnostic record (see Report errors and diagnostics) |
 
 Every option is read once, at construction.
 
 ## Core Patterns
 
 ### Read the snapshot, then follow it
+
+Use this when code shows or acts on the current lifecycle state.
 
 ```ts
 import { pulse } from "src/lifecycle";
@@ -70,11 +86,22 @@ render();
 const stop = pulse.state.subscribe(render);
 ```
 
-`state.get()` answers the current snapshot, the same frozen object until the next commit, without touching the host. `state.subscribe(listener)` calls a listener with no arguments after each commit and answers its unsubscribe; it never calls back at once, so read `get()` first when the current value matters, and read it again inside the listener. Both methods work detached (`const { get } = pulse.state`).
+- `state.get()` answers the current snapshot without touching the host. It is the same frozen object until the next commit.
+- `state.subscribe(listener)` calls the listener with no arguments after each commit and answers its unsubscribe. It never calls back at once, so call the reaction first when the current value matters, and read `get()` again inside the listener.
+- Both methods work detached: `const { get } = pulse.state`.
+- The first snapshot of every Pulse is `UNKNOWN_LIFECYCLE_STATE`.
 
-There are seven valid snapshots. `background` always carries `interaction: "unavailable"`; `foreground` and `unknown` combine with `available`, `unavailable` or `unknown`. The first snapshot of every Pulse is `UNKNOWN_LIFECYCLE_STATE`.
+Seven snapshots are valid:
+
+| `phase`      | Possible `interaction`                  |
+| ------------ | --------------------------------------- |
+| `foreground` | `available`, `unavailable` or `unknown` |
+| `background` | `unavailable` only                      |
+| `unknown`    | `available`, `unavailable` or `unknown` |
 
 ### Listen to the two transitions
+
+Use this when code reacts to the moment the app leaves or returns.
 
 ```ts
 import { pulse } from "src/lifecycle";
@@ -94,24 +121,40 @@ const stopBackground = pulse.on("background", (event) => {
 
 Only an observed, adjacent change between known phases is a transition:
 
-| Previous   | Next       | Event        |
-| ---------- | ---------- | ------------ |
-| unknown    | foreground | none         |
-| unknown    | background | none         |
-| foreground | background | `background` |
-| background | foreground | `foreground` |
-| foreground | foreground | none         |
-| any known  | unknown    | none         |
+| Previous phase | Next phase | Event        |
+| -------------- | ---------- | ------------ |
+| unknown        | foreground | None         |
+| unknown        | background | None         |
+| foreground     | background | `background` |
+| background     | foreground | `foreground` |
+| foreground     | foreground | None         |
+| any known      | unknown    | None         |
 
-Discovering the first state is a baseline, so startup is never a return. An unknown phase breaks continuity: `foreground`, `unknown`, `foreground` is no event. A change of interaction alone commits a new snapshot and notifies `state.subscribe`, never `on`. Events never replay, and a listener added during a commit starts with the next one. Each call to `on` or `subscribe` is its own registration, even for the same function.
+- Discovering the first state is a baseline, so startup is never a return. An unknown phase breaks continuity: `foreground`, `unknown`, `foreground` is no event.
+- A change of interaction alone commits a new snapshot and notifies `state.subscribe`, never `on`.
+- Events never replay, and a listener added during a commit starts with the next one.
+- Each call to `on` or `subscribe` is its own registration, even for the same function.
 
-`observedAway` is the milliseconds between an observed departure and this entry, an estimate from the clock, never a stopwatch. It is `null` when the background phase was a baseline, an unknown phase came between, or the clock threw, answered a non-finite number or moved backwards. Zero is a valid duration. Each event also carries `sequence`, `from`, `to` and `observedAt` (`null` when the clock failed).
+Each event carries these fields:
 
-### Know the delivery order
+| Field          | Meaning                                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------- |
+| `sequence`     | The commit sequence of the new state                                                         |
+| `from`, `to`   | The snapshots before and after the transition                                                |
+| `observedAt`   | Epoch milliseconds when the observation arrived, or `null` when the clock failed             |
+| `observedAway` | Foreground events only: milliseconds between an observed departure and this entry, or `null` |
 
-For each commit the snapshot changes first, then every state listener runs, then every transition listener, then errors are reported, then the `commit` diagnostic. Every callback of a commit reads that commit: an observation sent from inside a callback waits until the current commit's callbacks finish. A listener that throws is caught, the others still run, and the error goes to `onError` with the origin `state-listener` or `transition-listener`. Delivery is synchronous: Pulse neither awaits nor catches a promise a listener returns.
+`observedAway` is an estimate from the clock, never a stopwatch, and zero is a valid duration. It is `null` in three cases:
+
+- The background phase was a baseline.
+- An unknown phase came between.
+- The clock threw, answered a non-finite number or moved backwards.
+
+Read [delivery order](references/delivery-order.md) when a listener throws, sends an observation, or depends on another listener having run.
 
 ### Report errors and diagnostics
+
+Use this when errors and lifecycle records should reach your logging instead of the console.
 
 ```ts
 import { Pulse } from "@priemskiyyy/pulse";
@@ -135,18 +178,39 @@ export const pulse = new Pulse({
 });
 ```
 
-`onError` receives every error a running Pulse reports, with a frozen context: `origin` is one of `adapter`, `observation`, `clock`, `state-listener`, `transition-listener`, `diagnostic` or `cleanup`. Without it, Pulse writes to `console.error`. Reporting an error never changes the state on its own; the exception is an invalid observation (background with an interaction other than `unavailable`), which publishes unknown and reports `INVALID_OBSERVATION`. `onDiagnostic` receives `started`, `unavailable`, `commit` (with `from`, `to` and `transition`) and `duplicate` records synchronously; none is built without it, and Pulse keeps no history.
+- `onError` receives every error a running Pulse reports, with a frozen context. Without it, Pulse writes to `console.error`.
+- Reporting an error never changes the state on its own. The exception is an invalid observation (background with an interaction other than `unavailable`): Pulse publishes unknown and reports `INVALID_OBSERVATION`.
+- `onDiagnostic` receives records synchronously. None is built without it, and Pulse keeps no history.
 
-| `PulseError` code       | When                                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------------------- |
-| `START_FAILED`          | `start()` threw because the adapter's `available()` or `observe()` threw; see `cause`       |
-| `FAILED_INSTANCE`       | `start()`, `state.subscribe()` or `on()` on an instance whose start failed                  |
-| `DISPOSED`              | `start()`, `state.subscribe()` or `on()` after `dispose()`                                  |
-| `INVALID_OBSERVATION`   | reported to `onError`: an adapter sent background with interaction other than `unavailable` |
-| `INVALID_CLOCK`         | reported to `onError`: `now` threw, answered a non-finite number or moved backwards         |
-| `INVALID_CONFIGURATION` | thrown by a binding's `usePulse()` or sourceless `useLifecycle()` without a provider        |
+| Error `origin`        | What failed                                                      |
+| --------------------- | ---------------------------------------------------------------- |
+| `adapter`             | The adapter reported an error through its observer               |
+| `observation`         | The adapter sent an invalid snapshot                             |
+| `clock`               | The clock threw, answered a non-finite number or moved backwards |
+| `state-listener`      | A listener passed to `state.subscribe()` threw                   |
+| `transition-listener` | A listener passed to `on()` threw                                |
+| `diagnostic`          | The `onDiagnostic` callback threw                                |
+| `cleanup`             | The adapter's cleanup threw                                      |
+
+| Diagnostic `type` | When                                                                   |
+| ----------------- | ---------------------------------------------------------------------- |
+| `started`         | The adapter began observing                                            |
+| `unavailable`     | The adapter answered unavailable, so the state stays unknown           |
+| `commit`          | A new snapshot was committed; it carries `from`, `to` and `transition` |
+| `duplicate`       | An observation repeated the current snapshot, so nothing was committed |
+
+| `PulseError` code       | When                                                                                   |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `START_FAILED`          | Thrown by `start()` when the adapter's `available()` or `observe()` threw; see `cause` |
+| `FAILED_INSTANCE`       | Thrown by `start()`, `state.subscribe()` or `on()` after a failed start                |
+| `DISPOSED`              | Thrown by `start()`, `state.subscribe()` or `on()` after `dispose()`                   |
+| `INVALID_OBSERVATION`   | Reported to `onError`: an adapter sent background with interaction not `unavailable`   |
+| `INVALID_CLOCK`         | Reported to `onError`: `now` threw, answered a non-finite number or moved backwards    |
+| `INVALID_CONFIGURATION` | Thrown by a binding's `usePulse()` or sourceless `useLifecycle()` without a provider   |
 
 ### Handle a failed start with a new instance
+
+Use this when the adapter can throw while starting and the app should keep running.
 
 ```ts
 import { Pulse, PulseError } from "@priemskiyyy/pulse";
@@ -169,9 +233,13 @@ export const startLifecycle = () => {
 };
 ```
 
-A failed start is final for that instance: it clears its listeners, and `start()`, `state.subscribe()` and `on()` then throw `FAILED_INSTANCE`. To retry, create a new Pulse and register again.
+- A failed start is final for that instance, and it clears its listeners.
+- After it, every call that starts or subscribes throws `FAILED_INSTANCE`.
+- To retry, create a new Pulse and register again.
 
 ### Dispose only at an explicit teardown
+
+Use this when a host really ends, such as an embedded root unmounting or a test finishing.
 
 ```ts
 import { Pulse } from "@priemskiyyy/pulse";
@@ -190,7 +258,9 @@ export const mountWidget = (onReturn: () => void) => {
 };
 ```
 
-`dispose()` ends the observation for good: queued input is dropped, listeners are cleared without being told, the adapter's cleanup runs, and the last snapshot stays readable. Later `dispose()` calls do nothing; `start()`, `state.subscribe()` and `on()` throw `DISPOSED`. There is no restart. Dispose in tests, at the end of an embedded root's mount, or at another explicit host teardown, after removing the integrations that read the Pulse.
+- `dispose()` ends the observation for good: queued input is dropped, listeners are cleared without being told, the adapter's cleanup runs, and the last snapshot stays readable.
+- Later `dispose()` calls do nothing. Every call that starts or subscribes throws `DISPOSED`, and there is no restart.
+- Dispose in tests, at the end of an embedded root's mount, or at another explicit host teardown, after removing the integrations that read the Pulse.
 
 ## Common Mistakes
 
@@ -246,15 +316,89 @@ The baseline is never an event and events never replay, so code that only listen
 
 ### HIGH: Disposing on background, pagehide, blur or unmount
 
-`dispose()` is terminal. A page restored from the back/forward cache, an app returning from background or a remounted component would find a Pulse that can never start again, and subscribing to it throws `DISPOSED`. Dispose only at an explicit host teardown; components and providers never dispose. Source: docs/getting-started.md#ownership.
+Wrong:
+
+```ts
+import { pulse } from "src/lifecycle";
+
+pulse.on("background", () => {
+  pulse.dispose();
+});
+```
+
+Correct:
+
+```ts
+import { pulse } from "src/lifecycle";
+
+export const teardownApplication = (stopIntegrations: () => void) => {
+  stopIntegrations();
+  pulse.dispose();
+};
+```
+
+`dispose()` is terminal. A page restored from the back and forward cache, an app returning from background or a remounted component would find a Pulse that can never start again, and subscribing to it throws `DISPOSED`. Dispose only at an explicit host teardown; components and providers never dispose. Source: docs/getting-started.md#ownership.
 
 ### HIGH: Treating unknown as background or as false
 
-`unknown` means no usable evidence: before `start()`, on a server, with an unavailable adapter, after an unmapped platform status, and for Android interaction until focus evidence arrives. Writing `phase !== "foreground"` as "the user left" or `interaction !== "available"` as "unfocused" turns missing evidence into a claim. Decide per service what unknown means and name it in code. Source: docs/states-and-transitions.md#two-fields.
+Wrong:
+
+```ts
+import { pulse } from "src/lifecycle";
+
+export const hasUserLeft = () => pulse.state.get().phase !== "foreground";
+```
+
+Correct:
+
+```ts
+import type { LifecyclePhase } from "@priemskiyyy/pulse";
+
+import { pulse } from "src/lifecycle";
+
+const pausesPolling = {
+  foreground: false,
+  background: true,
+  unknown: true,
+} satisfies Record<LifecyclePhase, boolean>;
+
+export const shouldPausePolling = () => pausesPolling[pulse.state.get().phase];
+```
+
+`unknown` means no usable evidence: before `start()`, on a server, with an unavailable adapter, after an unmapped platform status, and for Android interaction until focus evidence arrives. Reading `phase !== "foreground"` as "the user left", or `interaction !== "available"` as "unfocused", turns missing evidence into a claim; decide per service what unknown means and name it in code. Source: docs/states-and-transitions.md#two-fields.
 
 ### HIGH: Retrying `start()` on a failed instance
 
-After `START_FAILED`, the same instance throws `FAILED_INSTANCE` from `start()`, `state.subscribe()` and `on()`, and the listeners registered before the failure are gone. Create a new Pulse and register again. Source: src/utils/Pulse.ts.
+Wrong:
+
+```ts
+import { pulse } from "src/lifecycle";
+
+export const startWithRetry = () => {
+  try {
+    pulse.start();
+  } catch {
+    pulse.start();
+  }
+};
+```
+
+Correct:
+
+```ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
+
+export const restartLifecycle = () => {
+  const pulse = new Pulse({ adapter: browser() });
+
+  pulse.start();
+
+  return pulse;
+};
+```
+
+After `START_FAILED`, every call on the same instance that starts or subscribes throws `FAILED_INSTANCE`, and the listeners registered before the failure are gone. Create a new Pulse and register again. Source: src/utils/Pulse.ts.
 
 ### MEDIUM: Expecting `on` to report interaction changes
 
@@ -288,11 +432,11 @@ Pulse calls listeners synchronously and ignores what they return, so a rejected 
 
 ### MEDIUM: A Pulse per component, service or call
 
-Each `new Pulse` that starts installs its own host listeners and is never disposed by anyone. One Pulse per observed host; every reader subscribes to it. Source: docs/getting-started.md.
+Each `new Pulse` that starts installs its own host listeners and is never disposed by anyone. Keep one Pulse per observed host; every reader subscribes to it. Source: docs/getting-started.md.
 
 ## Completion
 
-- The application has one `new Pulse` per observed host, and `start()` is called once, from client bootstrap code.
-- After `start()` in a working host, `pulse.state.get().phase` becomes known once the host reports a state; when it stays unknown, look for an `onDiagnostic` `unavailable` record or an `onError` report. React Native also reads unknown, without either, while `AppState` reports no mapped status.
-- Every `state.subscribe()` and `on()` call has an owner that calls the returned unsubscribe.
-- `dispose()` appears only in explicit teardown paths, never in a visibility, pagehide, blur or unmount handler.
+- A search for `new Pulse(` finds one call per observed host, and `start()` runs once, from client bootstrap code. If a component, service or helper creates or starts one, move it to the entry module.
+- After `start()` in a working host, `pulse.state.get().phase` becomes known once the host reports a state. If it stays unknown, look for an `onDiagnostic` `unavailable` record or an `onError` report. React Native also reads unknown, without either, while `AppState` reports no mapped status.
+- Every `state.subscribe()` and `on()` call has an owner that calls the returned unsubscribe. If a subscription is dropped on the floor, store the unsubscribe where its owner's teardown can call it.
+- A search for `dispose()` finds it only in explicit teardown paths and tests. If one sits in a visibility, pagehide, blur or unmount handler, remove it.

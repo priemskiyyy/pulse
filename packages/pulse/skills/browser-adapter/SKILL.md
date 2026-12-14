@@ -1,6 +1,6 @@
 ---
 name: browser-adapter
-description: "Use when observing a web page's lifecycle with the Pulse browser adapter (@priemskiyyy/pulse/browser): browser() or browser({ target }) for another window's document, server rendering where the adapter is unavailable and the state stays unknown, how document visibility and window focus map to phase and interaction, pagehide, pageshow and the back/forward cache, freeze, resume and prerendering, and web views such as Electron renderers or Expo and React Native Web builds. Not for iOS and Android native builds (react-native-adapter) or replacing existing visibilitychange code (migrate-to-pulse)."
+description: "Use when observing a web page or web view with @priemskiyyy/pulse/browser: setting up the browser adapter, rendering on a server, telling a hidden tab from an unfocused window, keeping one Pulse across the back and forward cache, handling prerendered or background-opened tabs, or watching an iframe's document. Not for iOS and Android builds (react-native-adapter) or replacing existing visibilitychange code (migrate-to-pulse)."
 metadata:
   purpose: "Teach what the browser adapter observes and what it does not: visibility is the phase and window focus the interaction, pagehide holds background until pageshow so one Pulse survives the back/forward cache, a server render stays unknown, and no browser event is a guaranteed exit hook."
   type: core
@@ -20,6 +20,14 @@ requires:
 
 This skill builds on pulse-runtime; read it first for ownership, snapshots and transitions. `browser()` from `@priemskiyyy/pulse/browser` observes one document: its visibility is the phase and `document.hasFocus()` is the interaction.
 
+## Rules
+
+- Create the Pulse with `browser()` at module scope, with no `typeof window` guard (see Setup).
+- Read leaving from the phase and focus from the interaction; a blurred window is still in foreground (see Tell focus from visibility).
+- Never dispose on pagehide: one Pulse survives the back and forward cache (see Keep one Pulse across pagehide and the back and forward cache).
+- Check `observedAway !== null` before treating a foreground event as a return (see Tell a return from a first entry).
+- Persist as the app changes; no browser event is a guaranteed exit hook (see Common Mistakes: Saving state on background or pagehide).
+
 ## Setup
 
 ```ts
@@ -37,37 +45,52 @@ import { pulse } from "src/lifecycle";
 pulse.start();
 ```
 
-Creating the adapter reads nothing: the global `window` is resolved only when observation starts. The adapter is unavailable when there is no window (a server render) or the target is a detached frame; `start()` then observes nothing, `onDiagnostic` receives `unavailable`, and the state stays unknown. So the same module can be imported during server rendering without a `typeof window` guard.
+- Creating the adapter reads nothing: the global `window` is resolved only when observation starts.
+- The adapter is unavailable when there is no window (a server render) or the target is a detached frame. `start()` then observes nothing, `onDiagnostic` receives `unavailable`, and the state stays unknown.
+- So the same module can be imported during server rendering without a `typeof window` guard.
 
-| Document                                  | `phase`      | `interaction`               |
-| ----------------------------------------- | ------------ | --------------------------- |
-| visible, `hasFocus()` true / false        | `foreground` | `available` / `unavailable` |
-| hidden, pagehide-latched, or prerendering | `background` | `unavailable`               |
-| any other `visibilityState`               | `unknown`    | from `hasFocus()`           |
-| `visibilityState` throws                  | `unknown`    | from `hasFocus()`           |
-| `hasFocus()` throws while visible         | `foreground` | `unknown`                   |
+| Document                                  | `phase`      | `interaction`     |
+| ----------------------------------------- | ------------ | ----------------- |
+| Visible, and `hasFocus()` answers true    | `foreground` | `available`       |
+| Visible, and `hasFocus()` answers false   | `foreground` | `unavailable`     |
+| Hidden, held by pagehide, or prerendering | `background` | `unavailable`     |
+| Any other `visibilityState`               | `unknown`    | From `hasFocus()` |
+| `visibilityState` throws                  | `unknown`    | From `hasFocus()` |
+| `hasFocus()` throws while visible         | `foreground` | `unknown`         |
 
 A getter that throws is reported through `onError` after the snapshot it left unknown. A throwing `prerendering` getter reads as not prerendering, so visibility and focus still decide the snapshot.
 
+Every document is a page to this adapter, web views included:
+
+| Host                                             | Adapter                                                                                   |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| A browser page or an Electron renderer           | `browser()`                                                                               |
+| The web build of an Expo or React Native Web app | `browser()`, because React Native Web's `AppState` answers `active` when it does not know |
+| A Capacitor WebView                              | Likely `browser()`, which no device trace has confirmed yet                               |
+| The Electron main process or a Tauri window      | None: they describe desktop windows, not an application lifecycle                         |
+
 ## Core Patterns
 
-### Keep one Pulse across pagehide and the back/forward cache
+### Keep one Pulse across pagehide and the back and forward cache
 
-Every `pagehide`, persisted or not, holds the phase at background until the next `pageshow`; while held, `resume`, `focus` and `visibilitychange` cannot declare foreground early. `pageshow` releases the hold and resamples, so a page restored hidden stays background until it is visible. A restore after an observed departure is at most one foreground event, however many signals announce it.
-
-A page restored from the back/forward cache keeps its JavaScript and its listeners, so the Pulse that was running keeps running. Never dispose on `pagehide`. When every departure signal was missed, a restore invents nothing; a service that must react to a restore itself reads `pageshow.persisted` directly:
+Use this when a page can be restored from the back and forward cache, which is any page by default.
 
 ```ts
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) {
-    console.info("Restored from the back/forward cache");
+    console.info("Restored from the back and forward cache");
   }
 });
 ```
 
+- Every `pagehide`, persisted or not, holds the phase at background until the next `pageshow`. While held, `resume`, `focus` and `visibilitychange` cannot declare foreground early.
+- `pageshow` releases the hold and resamples, so a page restored hidden stays background until it is visible. A restore after an observed departure is at most one foreground event, however many signals announce it.
+- A restored page keeps its JavaScript and its listeners, so the Pulse that was running keeps running. Never dispose on `pagehide`.
+- When every departure signal was missed, a restore invents nothing. A service that must react to a restore itself reads `pageshow.persisted` directly, as above.
+
 ### Tell focus from visibility
 
-A visible window that loses focus to another window, the devtools or a native dialog stays `foreground` with `interaction: "unavailable"`. That is a commit, not a transition: `state.subscribe` hears it, `on` does not. Focus moving between controls, or into an iframe, never changes interaction; only the window's own focus and blur events resample.
+Use this when code cares whether the window has focus, not whether the page is visible.
 
 ```ts
 import { pulse } from "src/lifecycle";
@@ -85,7 +108,13 @@ export const followFocus = (apply: (focused: boolean | null) => void) => {
 };
 ```
 
+- A visible window that loses focus to another window, the devtools or a native dialog stays `foreground` with `interaction: "unavailable"`.
+- That is a commit, not a transition: `state.subscribe` hears it, `on` does not.
+- Focus moving between controls, or into an iframe, never changes interaction. Only the window's own focus and blur events resample.
+
 ### Observe another window's document
+
+Use this when a same-origin iframe or another window needs its own lifecycle.
 
 ```ts
 import { Pulse } from "@priemskiyyy/pulse";
@@ -106,15 +135,30 @@ export const observeFrame = (frame: HTMLIFrameElement) => {
 };
 ```
 
-`browser({ target })` observes that window's own document, never a parent's. The owner of this Pulse disposes it when it removes the frame. The frame must be same-origin: reading a cross-origin frame's document throws, and `start()` turns that into `START_FAILED`.
+- `browser({ target })` observes that window's own document, never a parent's.
+- The owner of this Pulse disposes it when it removes the frame.
+- The frame must be same-origin: reading a cross-origin frame's document throws, and `start()` turns that into `START_FAILED`.
 
-### Read prerendering and background-opened tabs correctly
+### Tell a return from a first entry
 
-A positively prerendering document, or a tab opened in the background, starts with a background baseline. Its activation is a `foreground` event with `observedAway: null`, because no departure was observed. A foreground event is an entry, not proof of a return: check `observedAway !== null` when the code means "came back after being away". `freeze` and `resume` only resample; a discarded or reloaded document starts a new Pulse with no history.
+Use this when code should only act when the user comes back after being away.
 
-### Use `browser()` in every web view
+```ts
+import { pulse } from "src/lifecycle";
 
-An Electron renderer and the web build of an Expo or React Native Web app are documents: use `browser()` there. A Capacitor WebView's document is likely observable with `browser()` too, which no device trace has confirmed yet. React Native Web's `AppState` answers `active` when it does not know, and `reactNative()` is unavailable on the web anyway. The Electron main process and Tauri windows describe desktop windows, not an application lifecycle, and have no adapter.
+export const welcomeBack = (show: (awayMs: number) => void) =>
+  pulse.on("foreground", (event) => {
+    if (event.observedAway === null) {
+      return;
+    }
+
+    show(event.observedAway);
+  });
+```
+
+- A positively prerendering document, or a tab opened in the background, starts with a background baseline.
+- Its activation is a `foreground` event with `observedAway: null`, because no departure was observed. A foreground event is an entry, not proof of a return.
+- `freeze` and `resume` only resample. A discarded or reloaded document starts a new Pulse with no history.
 
 ## Common Mistakes
 
@@ -130,11 +174,37 @@ window.addEventListener("pagehide", () => {
 });
 ```
 
-Correct: no handler. The same document can come back from the back/forward cache with its listeners intact, and a disposed Pulse cannot start again. The adapter already holds background from `pagehide` to `pageshow`. Source: docs/browser.md#pagehide-and-pageshow.
+Correct, with no pagehide handler at all:
+
+```ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
+
+export const pulse = new Pulse({ adapter: browser() });
+```
+
+The same document can come back from the back and forward cache with its listeners intact, and a disposed Pulse cannot start again. The adapter already holds background from `pagehide` to `pageshow`. Source: docs/browser.md#pagehide-and-pageshow.
 
 ### HIGH: Saving state on background or pagehide
 
-The browser can terminate a page without any final event, and Pulse neither awaits nor guarantees work started from a listener. A `background` event is no time to save state the user cannot lose: persist as the application changes. Pulse registers no `unload` or `beforeunload` listener, and adding one does not make it an exit hook. Source: docs/getting-started.md#async-work-is-yours, docs/browser.md#limits.
+Wrong:
+
+```ts
+import { pulse } from "src/lifecycle";
+
+export const saveOnBackground = (save: () => void) =>
+  pulse.on("background", save);
+```
+
+Correct:
+
+```ts
+export const updateDraft = (text: string) => {
+  localStorage.setItem("draft", text);
+};
+```
+
+The browser can terminate a page without any final event, and Pulse neither awaits nor guarantees work started from a listener, so persist as the application changes. Pulse registers no `unload` or `beforeunload` listener, and adding one does not make it an exit hook. Source: docs/getting-started.md#async-work-is-yours, docs/browser.md#limits.
 
 ### HIGH: Treating blur as leaving
 
@@ -159,6 +229,29 @@ const stop = pulse.on("background", () => {
 A blurred window can still be fully visible beside another window. Leaving is a phase change; focus is interaction evidence and says nothing about attention. Source: docs/browser.md#mapping.
 
 ### HIGH: Treating every foreground event as a return
+
+Wrong:
+
+```ts
+import { pulse } from "src/lifecycle";
+
+export const welcomeBack = (show: () => void) => pulse.on("foreground", show);
+```
+
+Correct:
+
+```ts
+import { pulse } from "src/lifecycle";
+
+export const welcomeBack = (show: () => void) =>
+  pulse.on("foreground", (event) => {
+    if (event.observedAway === null) {
+      return;
+    }
+
+    show();
+  });
+```
 
 A prerendered page's activation and a tab opened in the background both produce a `foreground` event from a background baseline, with `observedAway: null`. Code that shows "welcome back" or refreshes "after being away" checks `observedAway !== null`. Source: src/types/ForegroundEvent.ts, docs/browser.md#freeze-discard-and-prerendering.
 
@@ -191,7 +284,7 @@ React Native's adapter is unavailable on `web`, so the state stays unknown there
 
 ## Completion
 
-- In a real browser, switching tabs moves `phase` to `background` and back, with one `background` and one `foreground` event.
-- Focusing another window leaves `phase` at `foreground` and moves `interaction` to `unavailable`, with no transition.
-- A server render reads `UNKNOWN_LIFECYCLE_STATE`, not an error; if `start()` runs there, it reports the `unavailable` diagnostic instead of throwing.
-- No `pagehide`, `blur` or `visibilitychange` handler disposes the Pulse.
+- In a real browser, switching tabs moves the phase to background and back, with one `background` and one `foreground` event. If no event arrives, check that `start()` ran and that `onDiagnostic` reported `started`.
+- Focusing another window leaves the phase at foreground and moves the interaction to unavailable, with no transition. If code reacts to this as leaving, move it from `blur` or `interaction` to `on("background")`.
+- A server render reads `UNKNOWN_LIFECYCLE_STATE`, not an error; if `start()` runs there, it reports the `unavailable` diagnostic instead of throwing. If the render throws, remove any `typeof window` guard that hands the bindings `null`.
+- A search for `dispose()` finds no pagehide, blur or visibilitychange handler. Remove any you find.

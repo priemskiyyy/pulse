@@ -416,7 +416,7 @@ skills:
   - name: solid-lifecycle
     slug: solid-lifecycle
     domain: framework-bindings
-    description: "Use when reading app lifecycle state in Solid or SolidStart with @priemskiyyy/pulse-solid: PulseProvider, useLifecycle() or useLifecycle(source) as an accessor of phase and interaction, usePulse() as an accessor for on() subscriptions cleaned up with onCleanup, server rendering and hydration that read unknown until mounted, and keeping start() and dispose() out of components. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or services outside components (lifecycle-integrations)."
+    description: "Use when showing or reacting to the app lifecycle in Solid or SolidStart components with @priemskiyyy/pulse-solid: providing the Pulse to the tree, rendering whether the app is in foreground, reacting inside one component when the app comes back, or rendering on a server and hydrating. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or app-wide reactions such as refetching on return (lifecycle-integrations)."
     packages:
       - "@priemskiyyy/pulse-solid"
     tasks:
@@ -441,9 +441,9 @@ skills:
         priority: MEDIUM
         status: active
       - mistake: "Deriving transitions from an effect on the phase"
-        mechanism: 'A `createEffect` that calls `refresh()` when `lifecycle().phase` is `"foreground"` fires after mount, when unknown becomes the live state and nothing returned. Subscribe with `pulse().on("foreground", …)` for edges.'
+        mechanism: "A `createEffect` that refreshes when `lifecycle().phase` is foreground fires after mount, when unknown becomes the live state and nothing returned, runs once per mounted component and stops when its owner is disposed. Subscribe app-wide reactions with `pulse.on()` in the client entry, and a component reaction with `pulse().on()` inside `createEffect`."
         source: "docs/states-and-transitions.md#what-counts-as-a-transition"
-        priority: MEDIUM
+        priority: HIGH
         status: active
       - mistake: "Primitives outside a provider"
         mechanism: "`usePulse()` and a sourceless `useLifecycle()` throw `PulseError` with `INVALID_CONFIGURATION` when no `PulseProvider` is above them. Wrap the root once, or pass the source: `useLifecycle(pulse)`."

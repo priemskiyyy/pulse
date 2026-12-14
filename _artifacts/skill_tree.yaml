@@ -194,15 +194,7 @@ skills:
     domain: framework-bindings
     package: packages/solid
     path: skills/solid-lifecycle/SKILL.md
-    description:
-      "Use when reading app lifecycle state in Solid or SolidStart with
-      @priemskiyyy/pulse-solid: PulseProvider, useLifecycle() or
-      useLifecycle(source) as an accessor of phase and interaction, usePulse()
-      as an accessor for on() subscriptions cleaned up with onCleanup, server
-      rendering and hydration that read unknown until mounted, and keeping
-      start() and dispose() out of components. Not for creating the Pulse or
-      choosing an adapter (pulse-runtime, browser-adapter) or services outside
-      components (lifecycle-integrations)."
+    description: "Use when showing or reacting to the app lifecycle in Solid or SolidStart components with @priemskiyyy/pulse-solid: providing the Pulse to the tree, rendering whether the app is in foreground, reacting inside one component when the app comes back, or rendering on a server and hydrating. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or app-wide reactions such as refetching on return (lifecycle-integrations)."
     sources:
       - src/primitives/useLifecycle.ts
       - src/primitives/usePulse.ts

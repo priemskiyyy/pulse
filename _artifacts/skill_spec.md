@@ -138,8 +138,8 @@ Pulse observes one host's application lifecycle (a page or a React Native app) t
 | --- | ------------------------------------------------ | -------- | ---------------------------------------------------------- |
 | 1   | Reading the accessor once in the component body  | HIGH     | src/primitives/useLifecycle.ts                             |
 | 2   | Starting or disposing the Pulse in a component   | HIGH     | docs/solid.md#it-only-observes                             |
-| 3   | Subscribing in the component body                | MEDIUM   | src/primitives/usePulse.ts                                 |
-| 4   | Deriving transitions from an effect on the phase | MEDIUM   | docs/states-and-transitions.md#what-counts-as-a-transition |
+| 3   | Deriving transitions from an effect on the phase | HIGH     | docs/states-and-transitions.md#what-counts-as-a-transition |
+| 4   | Subscribing in the component body                | MEDIUM   | src/primitives/usePulse.ts                                 |
 | 5   | Primitives outside a provider                    | MEDIUM   | src/primitives/usePulse.ts                                 |
 | 6   | Expecting a passed source to change              | MEDIUM   | src/primitives/useLifecycle.ts                             |
 

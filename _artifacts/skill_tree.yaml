@@ -213,16 +213,7 @@ skills:
     domain: framework-bindings
     package: packages/svelte
     path: skills/svelte-lifecycle/SKILL.md
-    description:
-      "Use when reading app lifecycle state in Svelte 5 or SvelteKit with
-      @priemskiyyy/pulse-svelte: PulseProvider, useLifecycle() or
-      useLifecycle(source) read through current for phase and interaction,
-      usePulse().current.on() returned from $effect, keeping reactivity by
-      reading current instead of destructuring it, server rendering and
-      hydration that read unknown until mounted, and keeping start() and
-      dispose() out of components. Not for creating the Pulse or choosing an
-      adapter (pulse-runtime, browser-adapter) or services outside components
-      (lifecycle-integrations)."
+    description: "Use when showing or reacting to the app lifecycle in Svelte 5 or SvelteKit components with @priemskiyyy/pulse-svelte: providing the Pulse to the app, rendering whether the app is in foreground, reacting inside one component when the app comes back, or rendering on a server and hydrating. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or app-wide reactions such as refetching on return (lifecycle-integrations)."
     sources:
       - src/utilities/useLifecycle.svelte.ts
       - src/utilities/usePulse.ts

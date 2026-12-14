@@ -458,7 +458,7 @@ skills:
   - name: svelte-lifecycle
     slug: svelte-lifecycle
     domain: framework-bindings
-    description: "Use when reading app lifecycle state in Svelte 5 or SvelteKit with @priemskiyyy/pulse-svelte: PulseProvider, useLifecycle() or useLifecycle(source) read through current for phase and interaction, usePulse().current.on() returned from $effect, keeping reactivity by reading current instead of destructuring it, server rendering and hydration that read unknown until mounted, and keeping start() and dispose() out of components. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or services outside components (lifecycle-integrations)."
+    description: "Use when showing or reacting to the app lifecycle in Svelte 5 or SvelteKit components with @priemskiyyy/pulse-svelte: providing the Pulse to the app, rendering whether the app is in foreground, reacting inside one component when the app comes back, or rendering on a server and hydrating. Not for creating the Pulse or choosing an adapter (pulse-runtime, browser-adapter) or app-wide reactions such as refetching on return (lifecycle-integrations)."
     packages:
       - "@priemskiyyy/pulse-svelte"
     tasks:
@@ -478,9 +478,9 @@ skills:
         priority: HIGH
         status: active
       - mistake: "Deriving transitions from an effect on the phase"
-        mechanism: 'A `$effect` that calls `refresh()` when `lifecycle.current.phase` is `"foreground"` runs after mount, when unknown becomes the live state and nothing returned. Return `pulse.current.on("foreground", …)` from the effect for edges.'
+        mechanism: "A `$effect` that refreshes when `lifecycle.current.phase` is foreground runs after mount, when unknown becomes the live state and nothing returned, runs once per mounted component and stops when it unmounts. Subscribe app-wide reactions with `pulse.on()` in the client entry, and return `pulse.current.on()` from an effect for a component reaction."
         source: "docs/states-and-transitions.md#what-counts-as-a-transition"
-        priority: MEDIUM
+        priority: HIGH
         status: active
       - mistake: "Calling the utilities outside component initialization"
         mechanism: "Both utilities read Svelte context, so they must run while a component initializes: at the top of its script or in a function it calls synchronously. Called from an event handler, a timer or an async function after its first `await`, Svelte refuses the context read."

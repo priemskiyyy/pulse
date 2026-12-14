@@ -3,66 +3,67 @@
   "baseline": "82890ece043f2b32f82836212036a6e81a2872e3",
   "items": {
     "skill:packages/pulse/skills/browser-adapter/SKILL.md": {
-      "fingerprint": "105757b2eb7d08a441a61cef896b294bd653b1c8f4f3dfd0113711d37b926c30",
+      "fingerprint": "bc608ffdcfbaedd2d1f44a40e01ac177ebe87c5187fed3f7ac1fc692da9ea14d",
       "snapshot": {
         "docs/browser.md": "af69fb693f9938de101226b767453c2def132f4dab652553ff68d71306270abb",
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
-        "packages/pulse/skills/browser-adapter/SKILL.md": "b09d89b1b53a8c7383b35a3fce24b9a9f8b499901b3e75f54c241b029fb10e99",
+        "packages/pulse/skills/browser-adapter/SKILL.md": "e4f498c1edaa8c6546b79cb1f2baa4fa56ba0518a36a42be083e9d64ffadaf86",
         "packages/pulse/src/adapters/browser/browser.ts": "05f1379481f49f7896e1636b923da65c3067f1e778b4b18c80649cdf2352bf75",
         "packages/pulse/src/adapters/browser/types/BrowserOptions.ts": "9ea2a308ade7357a1da5391c49ad0a6384519d7b72af606119f4e528b647b421",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: packages/pulse/skills/browser-adapter/SKILL.md at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: packages/pulse/skills/browser-adapter/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "skill:packages/pulse/skills/lifecycle-integrations/SKILL.md": {
-      "fingerprint": "18007f5b321fb67f91d80599f41f8f4b354d696d52f74fdbb8c9cf7c902da5a5",
+      "fingerprint": "0ea7e8757155a52df36f47f5a4b2fd84279dd6a4c532063bb75f6b01c8c3c031",
       "snapshot": {
         "docs/recipes.md": "0d61951364ca6534d8c2f0603986e5035f9749964bdaedd6e2c58bb56ab0f27b",
         "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
         "examples/shared/recipes/installPulseQueryFocus.ts": "302147288dfb3489acba8be0be869ea9940aa12ff9fc5e753774acff1e5b44b7",
         "examples/shared/recipes/observeForegroundEligibility.ts": "71d907a5cfd22d782ab71e216bf151c5dbf02d644a164c05e5f435b631e5324b",
-        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "eff1261d4a0daf5588ae09c0ac7305cdd31e6e87873b7fc32197ced0c599f1a7",
+        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "46f7ec50a317da1d8bbf742f79e1de3bc21fc93f476ab5648af4ac7d6afe2a5f",
         "packages/pulse/src/types/ForegroundEvent.ts": "a84445a39499cbbbbe6b3f3a0f532a732fced4c3d05edfef7321f64872be7e8a",
         "packages/pulse/src/types/LifecycleSource.ts": "0e177233e9cc8ea050423a018842434ac17b7b5566d151145291f57aa445cf5b",
         "packages/pulse/src/types/ObservableValue.ts": "b01d6ca55e91d1ba9ca6b318ea899cec803285dbb99d459cc4a601f62e01442b"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: packages/pulse/skills/lifecycle-integrations/SKILL.md at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: packages/pulse/skills/lifecycle-integrations/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "skill:packages/pulse/skills/migrate-to-pulse/SKILL.md": {
-      "fingerprint": "5d0e8dd26d4cc49bc3bd35e3697b89d9733947a49a0bd42519ca7fcc69f071cf",
+      "fingerprint": "21119305264328692cf844c34dc56b3f11c2a4d05de0e2dc6c9147358dfb85fd",
       "snapshot": {
         "README.md": "93db4cb0d738c427d45af38519feed49e9c8de477587d48370321666b1af45af",
         "docs/browser.md": "af69fb693f9938de101226b767453c2def132f4dab652553ff68d71306270abb",
         "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
         "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
-        "packages/pulse/skills/migrate-to-pulse/SKILL.md": "d83d969a387f2cf2cec72717c86a10183d88c804b5dd87332f5982934d206517",
+        "packages/pulse/skills/migrate-to-pulse/SKILL.md": "b7d35ebff3ef888de671e7bcac2704141b54c9397b3f41f546c03a2e94befcb0",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c",
         "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "6a0dd2262f77bb5aa31f4d429928f729d2c5cbc8d6530fce71b67ad9e6eed0eb",
         "packages/pulse/src/utils/Pulse.ts": "4d116b22303c7fb8e594cf958557eb73f07caff1a05c281bc5f8a7e32c2f549a"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: packages/pulse/skills/migrate-to-pulse/SKILL.md at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: packages/pulse/skills/migrate-to-pulse/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "skill:packages/pulse/skills/pulse-runtime/SKILL.md": {
-      "fingerprint": "0028bdb04fed96ad5fb259114030388b7a26bb4deb7f4604f3df34f353f7f7ac",
+      "fingerprint": "7a61aebda7a13b4816501cbcbcda058c4de1459a1f2940aec34b996ba4566b3a",
       "snapshot": {
         "docs/getting-started.md": "2f306cb75faa75ecb0440b83c176f890027d5385d5555abe681b1a65075c40a9",
         "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
-        "packages/pulse/skills/pulse-runtime/SKILL.md": "dec541b2532daa9e07fd1e5a4cc47edfc45aee947e470fa5eafaa03e3670bcd6",
+        "packages/pulse/skills/pulse-runtime/SKILL.md": "4638e4428e956998c0d936a5f185b1a3d176a13a8fd6125fe48b82af2b7629d1",
+        "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "9603e0205efe1fadb4c6feb39a02d690157122ba0e438820f89cf8ec2627fc13",
         "packages/pulse/src/types/ForegroundEvent.ts": "a84445a39499cbbbbe6b3f3a0f532a732fced4c3d05edfef7321f64872be7e8a",
         "packages/pulse/src/types/ObservableValue.ts": "b01d6ca55e91d1ba9ca6b318ea899cec803285dbb99d459cc4a601f62e01442b",
         "packages/pulse/src/types/PulseDiagnostic.ts": "00a2aa1fe2cd8def911cab94fa8d4b52f22e2df65ad8f76b76438101fe091ea7",
@@ -70,137 +71,137 @@
         "packages/pulse/src/utils/Pulse.ts": "4d116b22303c7fb8e594cf958557eb73f07caff1a05c281bc5f8a7e32c2f549a",
         "packages/pulse/src/utils/PulseError.ts": "5170499a1f6f28f243f059c04547cf7fa630e4684b338bccfedaed06ae0a0139"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: packages/pulse/skills/pulse-runtime/SKILL.md at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: packages/pulse/skills/pulse-runtime/SKILL.md, packages/pulse/skills/pulse-runtime/references/delivery-order.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "skill:packages/pulse/skills/react-native-adapter/SKILL.md": {
-      "fingerprint": "6d23fdcc56e53779e106fa966e23c08b170bedcb6adc3defa24a9b7580648d6d",
+      "fingerprint": "3ef7fa58c8e53632ed9d43ca096c26d05b09fb5aa793a1a1eeee7c6677e44c4a",
       "snapshot": {
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
         "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
-        "packages/pulse/skills/react-native-adapter/SKILL.md": "8e4194044b069b8b7943a6cc6fdbb6657ae2291488328d40feac96f9989d0456",
+        "packages/pulse/skills/react-native-adapter/SKILL.md": "1d572702c117484f787e08740d8ae5d356f7881b77e4f4120672be4b7cc3d2a2",
         "packages/pulse/src/adapters/react-native/reactNative.ts": "a6feeee0e55d300283113ef5ed725abee749ea1071c1106167dcfe6dd0dd17ff",
         "packages/pulse/src/adapters/react-native/types/AppStateLike.ts": "f4b6441ea09e5f1f5c19698a629e3f163dbfd4f69a141e8da2bdb3d161e9fa64",
         "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "6a0dd2262f77bb5aa31f4d429928f729d2c5cbc8d6530fce71b67ad9e6eed0eb",
         "packages/pulse/src/adapters/react-native/utils/constants/states.ts": "e318d67cc4257049ec23736764b76d6c358bf2d6500ae9c1bd8b92edf20f3dcc"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: packages/pulse/skills/react-native-adapter/SKILL.md at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: packages/pulse/skills/react-native-adapter/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "skill:packages/pulse/skills/test-lifecycle/SKILL.md": {
-      "fingerprint": "499464da7a672d55bb090679041ef8aa631bf639f6ee29f8f157bd72cc846297",
+      "fingerprint": "2405e775dca20e9d2337a73125441896296ca4c75c795c2806a44d83d25ea94a",
       "snapshot": {
         "docs/testing.md": "c4ffbbc050a47dfe6c4e1495ffabb171e9c3b058b63609b6578ee5cf090ee470",
-        "packages/pulse/skills/test-lifecycle/SKILL.md": "27909abf135be9975338883572b5aec2eeb28e6f7eac2f4e0063679b8226754a",
+        "packages/pulse/skills/test-lifecycle/SKILL.md": "5317580c0fd2555f9fcda1c0fc85c10b8eacabbaa40401c6ce12bcd97c9d043c",
         "packages/pulse/src/testing/createMockAdapter.ts": "86c82021bdcba9e76699933468f04ad5d00201158f11ec7d8f97d558c9e73cf0",
         "packages/pulse/src/testing/createTestClock.ts": "5979453b177f442537805ebdeb5eff80597be6d05d8c7343071288c2714d42aa",
         "packages/pulse/src/testing/types/MockLifecycleAdapter.ts": "d893072c6900f873178ace61d893db525afe9774e39d96c0f1e6cb7c355593f2",
         "packages/pulse/src/testing/types/TestClock.ts": "1537c371a86bfbeddae247982628aeb149f67a902c633e53f0f840af4692e51b"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: docs/testing.md, packages/pulse/skills/test-lifecycle/SKILL.md at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: packages/pulse/skills/test-lifecycle/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "skill:packages/pulse/skills/write-adapter/SKILL.md": {
-      "fingerprint": "0dc7813d2d6b11601227e8c8ce07e076165e9cef9c280669cf4f0b0abf0ce71c",
+      "fingerprint": "a8bc1aad77b0518a1203ad48432b568a4c083de8ec3ac4e5bca1e430b2efde23",
       "snapshot": {
         "docs/custom-adapters.md": "da2c3cbe829ac215b9b3863568a357a24e47cd750390e1548b339700a0ddf4b2",
-        "packages/pulse/skills/write-adapter/SKILL.md": "06a5efcf18ceae3cce16cf961e4d6908465033af67ee3eb78fa30e3aaa0a8a43",
+        "packages/pulse/skills/write-adapter/SKILL.md": "a247ae55e089421e596543178f75fd66d52a6171c095796e281b1d37af0694ca",
         "packages/pulse/src/testing/testLifecycleAdapter.ts": "f1dca4eba33980a3987f8f485ba6632c6bd127820eb6e5314cc824100b471732",
         "packages/pulse/src/testing/types/AdapterConformanceHarness.ts": "edf6236faa23ff46678579db6d66159348a413347f3e6d5fa6669402e14f56ca",
         "packages/pulse/src/types/LifecycleAdapter.ts": "01111128285e47dfa25c846383de087347bf447b67cef8a13447203721fa3b34",
         "packages/pulse/src/types/LifecycleObserver.ts": "3569d3abc6bc9c99fafc1a4a936a831a5971cb14a8cdbcefc9dac66161656f38",
         "packages/pulse/src/utils/internal/intake/readObservation.ts": "f1e4042144f72d9a3e64077afac7904265b56c214df4444915dc02062293eb09"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: packages/pulse/skills/write-adapter/SKILL.md, packages/pulse/src/testing/testLifecycleAdapter.ts at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: packages/pulse/skills/write-adapter/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "skill:packages/react/skills/react-lifecycle/SKILL.md": {
-      "fingerprint": "0155232972cb5315de24f4841068ca648be8ece5f5358864b0f01203ad46952f",
+      "fingerprint": "d580e9602ed76c7077e713e35a66eb538d3224962dec45603545a167c585ba81",
       "snapshot": {
         "docs/react.md": "e19a47a1af49eb3a10532abedfc35666e8c20114a1f3cf7c4e7b4783717538a1",
-        "packages/react/skills/react-lifecycle/SKILL.md": "9ce99d4365ed814fa991b68899128ed9fa715e2048ca918563c60176a4b904f7",
+        "packages/react/skills/react-lifecycle/SKILL.md": "6a06483902500041a6f687ef1dd943bcaa95b0014b4a3ba42a7a16ee370a9305",
         "packages/react/src/context/PulseProvider.tsx": "2be83d36b045e7f3d4ab06fa544dcf42d656fc41ff78633451cdf81d0388c5f9",
         "packages/react/src/hooks/useLifecycle.ts": "f8c77ad543b0de157a189a2946b1dc512d425ba1ffb28992684d02756e7b06b9",
         "packages/react/src/hooks/usePulse.ts": "b91c3d9b77c495348591c41d050558c28242d32195288852f0cf8428ca736d18"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: packages/react/skills/react-lifecycle/SKILL.md at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: packages/react/skills/react-lifecycle/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "skill:packages/solid/skills/solid-lifecycle/SKILL.md": {
-      "fingerprint": "33105dce5e818c669b70bcd79d9b2dd505441ffad8fbb8608a605441ab110bc6",
+      "fingerprint": "3d05f400415ac46361a52095e73c77919df8ec8743fec3e0f6c0eae29a065af5",
       "snapshot": {
-        "docs/solid.md": "61214357643c0bcfd8fc01d15de9ec7a0ab28cc7747f6b02fcd854089cb6b4aa",
-        "packages/solid/skills/solid-lifecycle/SKILL.md": "797c3cdaab6d9977a2d1529f2752f1c934aca598b1be3e2a1997ca15ede7c513",
+        "docs/solid.md": "4214e06ded01eb4acfc85cacf35d0913fc7dace42d0609499caecb84f808a497",
+        "packages/solid/skills/solid-lifecycle/SKILL.md": "5819d7434658af045777740e8357df35b779f567be0afb80901660ae78b4034d",
         "packages/solid/src/context/PulseProvider.ts": "8182348d4682ed77dcf1db27c1b117178a607ce122a931f6936e6926631c4961",
         "packages/solid/src/primitives/useLifecycle.ts": "8229b643db16052fdd76ada344c80fa86f86ce740b5765ac720dbb57edd1d10c",
         "packages/solid/src/primitives/usePulse.ts": "0e4f767a5211d30db32ea4cb4bb1acf9d533c4e890304f1e01725f05a573e1bd"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: packages/solid/skills/solid-lifecycle/SKILL.md at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: docs/solid.md, packages/solid/skills/solid-lifecycle/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "skill:packages/svelte/skills/svelte-lifecycle/SKILL.md": {
-      "fingerprint": "0d3016d4b52c733ba75f6970e5e0d1e3bbb8caceac4a36e20313be758f72bccb",
+      "fingerprint": "858632ff298372b0666ebdfc8172da10331a2f09ffb3192cc31cde53f4414f8d",
       "snapshot": {
         "docs/svelte.md": "adf225553ba6cd58ddade0dcfb694e2270d281cf466f4e5724cb93f610756153",
-        "packages/svelte/skills/svelte-lifecycle/SKILL.md": "c8746666b51ccd8e3f77c84a254a0f8c7edcbc16490d005249f5d2df6293f110",
+        "packages/svelte/skills/svelte-lifecycle/SKILL.md": "b18565adcddd60647de71c9e75d8f03cb5e8b107993ead19bbd0e4ec30b24ddf",
         "packages/svelte/src/context/PulseProvider.svelte": "b9c95e79540cd102c61117671a9ef6110fd83fa2ac281f5cdb575bd5600cd664",
         "packages/svelte/src/utilities/useLifecycle.svelte.ts": "0c1b3809cbd0096579477506d29a24169fcec21a6fb077805874b7d9a1d4abd9",
         "packages/svelte/src/utilities/usePulse.ts": "cfa2b75ea2a5b2a996dfd71ad1850b386a905363a52c9b42e3b7f33927b9343e"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: docs/svelte.md, packages/svelte/skills/svelte-lifecycle/SKILL.md at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: packages/svelte/skills/svelte-lifecycle/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "skill:packages/vue/skills/vue-lifecycle/SKILL.md": {
-      "fingerprint": "df9142048b5f1e7336db57a787af621aff9ac73cf0898c20f93421804349e36b",
+      "fingerprint": "6e37ad67636ccdf9fea85bb0d1d40dc5fc59daa77912f498bca980554879e274",
       "snapshot": {
         "docs/vue.md": "3d1cc2480268c779da22b2b07f22fd9fee5e912c913c4e9b3f49d5f0701c5a98",
-        "packages/vue/skills/vue-lifecycle/SKILL.md": "1b89f6485a6aba6b960ce671e478213ce3f62b10dfdfd1a5637091fb51dfdb8e",
+        "packages/vue/skills/vue-lifecycle/SKILL.md": "3737d170be52fe5a1181fef655d94d578584ff1a21b655aa56b1e0f437d57dd0",
         "packages/vue/src/composables/useLifecycle.ts": "61b5dc10607f21b3f86b8ce0d49c75407bc28d280ff5376148f28811339ea6dc",
         "packages/vue/src/composables/usePulse.ts": "428b0a278f3af8cce4198af816c884fbbb8d0dcb96b5d10ddffa04537b342647",
         "packages/vue/src/context/PulseProvider.ts": "10a7805fb6b9cc4a552d8fb96aa797a4375b4128496c28281a4f51864aed0559"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: docs/vue.md, packages/vue/skills/vue-lifecycle/SKILL.md, packages/vue/src/composables/usePulse.ts at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: packages/vue/skills/vue-lifecycle/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "5a32db3e9be5a3c34d4b0cc7fe5859997ee55b46e28267e2de4399d251665f0d",
+      "fingerprint": "9db44560be7552458e3baa796f73290b9990439dd28ccf3ef920f669684f9226",
       "snapshot": {
         "README.md": "93db4cb0d738c427d45af38519feed49e9c8de477587d48370321666b1af45af",
-        "_artifacts/domain_map.yaml": "8c13bfaa99cd0a2b55203e21982776c1756fdb36bf9c36817748a0dd5ab16cf0",
-        "_artifacts/skill_spec.md": "8dfa38726f66fdf9196c8dd7359dc47d2e01226f238dc72ab78b0aec7c77c793",
-        "_artifacts/skill_tree.yaml": "9bbef938744f63d0d91037560759b7966c1beea672e01857cdfc61d1e7a68233",
+        "_artifacts/domain_map.yaml": "5bd02dc3b6fe06a3bafcdb76029ae22309e45378faa959d971cb253b6be7124b",
+        "_artifacts/skill_spec.md": "931f08844109c534a65f8f70c0560940034daa7ea1a51446f1673b09896c09da",
+        "_artifacts/skill_tree.yaml": "0063eb328ff2be51fa0a7a5faea7658cd5b48df1eb1fba0c011ce8672b6ba0ce",
         "docs/browser.md": "af69fb693f9938de101226b767453c2def132f4dab652553ff68d71306270abb",
         "docs/custom-adapters.md": "da2c3cbe829ac215b9b3863568a357a24e47cd750390e1548b339700a0ddf4b2",
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
@@ -208,20 +209,21 @@
         "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
         "docs/react.md": "e19a47a1af49eb3a10532abedfc35666e8c20114a1f3cf7c4e7b4783717538a1",
         "docs/recipes.md": "0d61951364ca6534d8c2f0603986e5035f9749964bdaedd6e2c58bb56ab0f27b",
-        "docs/solid.md": "61214357643c0bcfd8fc01d15de9ec7a0ab28cc7747f6b02fcd854089cb6b4aa",
+        "docs/solid.md": "4214e06ded01eb4acfc85cacf35d0913fc7dace42d0609499caecb84f808a497",
         "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
         "docs/svelte.md": "adf225553ba6cd58ddade0dcfb694e2270d281cf466f4e5724cb93f610756153",
         "docs/testing.md": "c4ffbbc050a47dfe6c4e1495ffabb171e9c3b058b63609b6578ee5cf090ee470",
         "docs/vue.md": "3d1cc2480268c779da22b2b07f22fd9fee5e912c913c4e9b3f49d5f0701c5a98",
         "examples/shared/recipes/installPulseQueryFocus.ts": "302147288dfb3489acba8be0be869ea9940aa12ff9fc5e753774acff1e5b44b7",
         "examples/shared/recipes/observeForegroundEligibility.ts": "71d907a5cfd22d782ab71e216bf151c5dbf02d644a164c05e5f435b631e5324b",
-        "packages/pulse/skills/browser-adapter/SKILL.md": "b09d89b1b53a8c7383b35a3fce24b9a9f8b499901b3e75f54c241b029fb10e99",
-        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "eff1261d4a0daf5588ae09c0ac7305cdd31e6e87873b7fc32197ced0c599f1a7",
-        "packages/pulse/skills/migrate-to-pulse/SKILL.md": "d83d969a387f2cf2cec72717c86a10183d88c804b5dd87332f5982934d206517",
-        "packages/pulse/skills/pulse-runtime/SKILL.md": "dec541b2532daa9e07fd1e5a4cc47edfc45aee947e470fa5eafaa03e3670bcd6",
-        "packages/pulse/skills/react-native-adapter/SKILL.md": "8e4194044b069b8b7943a6cc6fdbb6657ae2291488328d40feac96f9989d0456",
-        "packages/pulse/skills/test-lifecycle/SKILL.md": "27909abf135be9975338883572b5aec2eeb28e6f7eac2f4e0063679b8226754a",
-        "packages/pulse/skills/write-adapter/SKILL.md": "06a5efcf18ceae3cce16cf961e4d6908465033af67ee3eb78fa30e3aaa0a8a43",
+        "packages/pulse/skills/browser-adapter/SKILL.md": "e4f498c1edaa8c6546b79cb1f2baa4fa56ba0518a36a42be083e9d64ffadaf86",
+        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "46f7ec50a317da1d8bbf742f79e1de3bc21fc93f476ab5648af4ac7d6afe2a5f",
+        "packages/pulse/skills/migrate-to-pulse/SKILL.md": "b7d35ebff3ef888de671e7bcac2704141b54c9397b3f41f546c03a2e94befcb0",
+        "packages/pulse/skills/pulse-runtime/SKILL.md": "4638e4428e956998c0d936a5f185b1a3d176a13a8fd6125fe48b82af2b7629d1",
+        "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "9603e0205efe1fadb4c6feb39a02d690157122ba0e438820f89cf8ec2627fc13",
+        "packages/pulse/skills/react-native-adapter/SKILL.md": "1d572702c117484f787e08740d8ae5d356f7881b77e4f4120672be4b7cc3d2a2",
+        "packages/pulse/skills/test-lifecycle/SKILL.md": "5317580c0fd2555f9fcda1c0fc85c10b8eacabbaa40401c6ce12bcd97c9d043c",
+        "packages/pulse/skills/write-adapter/SKILL.md": "a247ae55e089421e596543178f75fd66d52a6171c095796e281b1d37af0694ca",
         "packages/pulse/src/adapters/browser/browser.ts": "05f1379481f49f7896e1636b923da65c3067f1e778b4b18c80649cdf2352bf75",
         "packages/pulse/src/adapters/browser/types/BrowserOptions.ts": "9ea2a308ade7357a1da5391c49ad0a6384519d7b72af606119f4e528b647b421",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c",
@@ -245,28 +247,28 @@
         "packages/pulse/src/utils/Pulse.ts": "4d116b22303c7fb8e594cf958557eb73f07caff1a05c281bc5f8a7e32c2f549a",
         "packages/pulse/src/utils/PulseError.ts": "5170499a1f6f28f243f059c04547cf7fa630e4684b338bccfedaed06ae0a0139",
         "packages/pulse/src/utils/internal/intake/readObservation.ts": "f1e4042144f72d9a3e64077afac7904265b56c214df4444915dc02062293eb09",
-        "packages/react/skills/react-lifecycle/SKILL.md": "9ce99d4365ed814fa991b68899128ed9fa715e2048ca918563c60176a4b904f7",
+        "packages/react/skills/react-lifecycle/SKILL.md": "6a06483902500041a6f687ef1dd943bcaa95b0014b4a3ba42a7a16ee370a9305",
         "packages/react/src/context/PulseProvider.tsx": "2be83d36b045e7f3d4ab06fa544dcf42d656fc41ff78633451cdf81d0388c5f9",
         "packages/react/src/hooks/useLifecycle.ts": "f8c77ad543b0de157a189a2946b1dc512d425ba1ffb28992684d02756e7b06b9",
         "packages/react/src/hooks/usePulse.ts": "b91c3d9b77c495348591c41d050558c28242d32195288852f0cf8428ca736d18",
-        "packages/solid/skills/solid-lifecycle/SKILL.md": "797c3cdaab6d9977a2d1529f2752f1c934aca598b1be3e2a1997ca15ede7c513",
+        "packages/solid/skills/solid-lifecycle/SKILL.md": "5819d7434658af045777740e8357df35b779f567be0afb80901660ae78b4034d",
         "packages/solid/src/context/PulseProvider.ts": "8182348d4682ed77dcf1db27c1b117178a607ce122a931f6936e6926631c4961",
         "packages/solid/src/primitives/useLifecycle.ts": "8229b643db16052fdd76ada344c80fa86f86ce740b5765ac720dbb57edd1d10c",
         "packages/solid/src/primitives/usePulse.ts": "0e4f767a5211d30db32ea4cb4bb1acf9d533c4e890304f1e01725f05a573e1bd",
-        "packages/svelte/skills/svelte-lifecycle/SKILL.md": "c8746666b51ccd8e3f77c84a254a0f8c7edcbc16490d005249f5d2df6293f110",
+        "packages/svelte/skills/svelte-lifecycle/SKILL.md": "b18565adcddd60647de71c9e75d8f03cb5e8b107993ead19bbd0e4ec30b24ddf",
         "packages/svelte/src/context/PulseProvider.svelte": "b9c95e79540cd102c61117671a9ef6110fd83fa2ac281f5cdb575bd5600cd664",
         "packages/svelte/src/utilities/useLifecycle.svelte.ts": "0c1b3809cbd0096579477506d29a24169fcec21a6fb077805874b7d9a1d4abd9",
         "packages/svelte/src/utilities/usePulse.ts": "cfa2b75ea2a5b2a996dfd71ad1850b386a905363a52c9b42e3b7f33927b9343e",
-        "packages/vue/skills/vue-lifecycle/SKILL.md": "1b89f6485a6aba6b960ce671e478213ce3f62b10dfdfd1a5637091fb51dfdb8e",
+        "packages/vue/skills/vue-lifecycle/SKILL.md": "3737d170be52fe5a1181fef655d94d578584ff1a21b655aa56b1e0f437d57dd0",
         "packages/vue/src/composables/useLifecycle.ts": "61b5dc10607f21b3f86b8ce0d49c75407bc28d280ff5376148f28811339ea6dc",
         "packages/vue/src/composables/usePulse.ts": "428b0a278f3af8cce4198af816c884fbbb8d0dcb96b5d10ddffa04537b342647",
         "packages/vue/src/context/PulseProvider.ts": "10a7805fb6b9cc4a552d8fb96aa797a4375b4128496c28281a4f51864aed0559"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/svelte.md, docs/testing.md, docs/vue.md, packages/pulse/skills/browser-adapter/SKILL.md, packages/pulse/skills/lifecycle-integrations/SKILL.md, packages/pulse/skills/migrate-to-pulse/SKILL.md, packages/pulse/skills/pulse-runtime/SKILL.md, packages/pulse/skills/react-native-adapter/SKILL.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/pulse/skills/write-adapter/SKILL.md, packages/pulse/src/testing/testLifecycleAdapter.ts, packages/react/skills/react-lifecycle/SKILL.md, packages/solid/skills/solid-lifecycle/SKILL.md, packages/svelte/skills/svelte-lifecycle/SKILL.md, packages/vue/skills/vue-lifecycle/SKILL.md, packages/vue/src/composables/usePulse.ts at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/solid.md, packages/pulse/skills/browser-adapter/SKILL.md, packages/pulse/skills/lifecycle-integrations/SKILL.md, packages/pulse/skills/migrate-to-pulse/SKILL.md, packages/pulse/skills/pulse-runtime/SKILL.md, packages/pulse/skills/pulse-runtime/references/delivery-order.md, packages/pulse/skills/react-native-adapter/SKILL.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/pulse/skills/write-adapter/SKILL.md, packages/react/skills/react-lifecycle/SKILL.md, packages/solid/skills/solid-lifecycle/SKILL.md, packages/svelte/skills/svelte-lifecycle/SKILL.md, packages/vue/skills/vue-lifecycle/SKILL.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "source:packages/react/README.md": {
@@ -282,15 +284,15 @@
       ]
     },
     "source:packages/solid/README.md": {
-      "fingerprint": "d4b73346cb9bdb865f3650db868b79daafe848f002c6a181ab45f03be103b6e8",
+      "fingerprint": "8cb1af1a81749eaf5da5f1cb52aa34d92f440876e0a81a196dc3a1cdc5bae038",
       "snapshot": {
-        "packages/solid/README.md": "47776e675db4d601f8e2c7ad876c913d4de405468a5681ade1d5cdb613ef01f4"
+        "packages/solid/README.md": "a58005d797672f400679dcbdbf70690c64c66626871d1214cde5a61764fe3872"
       },
-      "head": "82890ece043f2b32f82836212036a6e81a2872e3",
+      "head": "78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Skills react to lifecycle changes by subscribing at the entry or in one component effect, and follow the rules-first format with Wrong and Correct pairs",
       "evidence": [
-        "Changed: packages/solid/README.md at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: packages/solid/README.md at 78d535a0ebcda1d0dd0c0c3a2aa0ee0c223b64b4"
       ]
     },
     "source:packages/svelte/README.md": {

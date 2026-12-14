@@ -149,7 +149,7 @@ Pulse observes one host's application lifecycle (a page or a React Native app) t
 | --- | ------------------------------------------------------ | -------- | ---------------------------------------------------------- |
 | 1   | Destructuring `current`                                | HIGH     | src/utilities/useLifecycle.svelte.ts                       |
 | 2   | Starting or disposing the Pulse in a component         | HIGH     | docs/svelte.md#it-only-observes                            |
-| 3   | Deriving transitions from an effect on the phase       | MEDIUM   | docs/states-and-transitions.md#what-counts-as-a-transition |
+| 3   | Deriving transitions from an effect on the phase       | HIGH     | docs/states-and-transitions.md#what-counts-as-a-transition |
 | 4   | Calling the utilities outside component initialization | MEDIUM   | src/utilities/usePulse.ts                                  |
 | 5   | Expecting a passed source to change                    | MEDIUM   | src/utilities/useLifecycle.svelte.ts                       |
 

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/pulse-svelte",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Svelte bindings for Pulse: a provider, and utilities for the Pulse and its lifecycle state that observe without starting or disposing anything.",
   "type": "module",
   "license": "MIT",

@@ -1,5 +1,30 @@
 # Changelog
 
+## @priemskiyyy/pulse 0.1.1 - 2026-12-14
+
+Physical-device behavior, real back/forward-cache restoration and freeze/discard
+remain unverified; see the
+[verification matrix](https://priemskiyyy.github.io/pulse/verification).
+
+- `reactNative({ appState })` accepts the `AppState` of React Native 0.87, whose `currentState` is a plain string. `AppStateLike.currentState` is typed `string | null | undefined`, and its listeners take an optional status. A status the adapter does not map still reads as unknown.
+- Ships the `pulse-runtime`, `browser-adapter`, `react-native-adapter`, `lifecycle-integrations`, `write-adapter`, `test-lifecycle` and `migrate-to-pulse` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.
+
+## @priemskiyyy/pulse-react 0.1.1 - 2026-12-14
+
+- Ships the `react-lifecycle` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
+## @priemskiyyy/pulse-solid 0.1.1 - 2026-12-14
+
+- Ships the `solid-lifecycle` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
+## @priemskiyyy/pulse-vue 0.1.1 - 2026-12-14
+
+- Ships the `vue-lifecycle` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
+## @priemskiyyy/pulse-svelte 0.1.1 - 2026-12-14
+
+- Ships the `svelte-lifecycle` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/pulse 0.1.0 - 2026-09-29
 
 First stable release. Physical-device behavior, real back/forward-cache

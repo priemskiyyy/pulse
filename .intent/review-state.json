@@ -58,9 +58,9 @@
       ]
     },
     "skill:packages/pulse/skills/pulse-runtime/SKILL.md": {
-      "fingerprint": "d7a758049b245f02de44caf4e09f8188d64f91cf6530f8f5de776132486afed9",
+      "fingerprint": "3cc5a4640e2c8b99276bf53d740932301d3fd2ea712200f52fefa20129f3fcfe",
       "snapshot": {
-        "docs/getting-started.md": "2f306cb75faa75ecb0440b83c176f890027d5385d5555abe681b1a65075c40a9",
+        "docs/getting-started.md": "570340621576bd771d80332b7bad1c715396dd00db69352d728c4c74e73d1f4b",
         "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
         "packages/pulse/skills/pulse-runtime/SKILL.md": "2489463fd58c51255b83ea572398738b1c038256b08e484903650e84dfd7ffd8",
         "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "9603e0205efe1fadb4c6feb39a02d690157122ba0e438820f89cf8ec2627fc13",
@@ -71,11 +71,11 @@
         "packages/pulse/src/utils/Pulse.ts": "4d116b22303c7fb8e594cf958557eb73f07caff1a05c281bc5f8a7e32c2f549a",
         "packages/pulse/src/utils/PulseError.ts": "5170499a1f6f28f243f059c04547cf7fa630e4684b338bccfedaed06ae0a0139"
       },
-      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
-      "outcome": "updated",
-      "reason": "Every dispatch on phase or interaction covers each variant or names its yes or no check, and unhandled start errors are rethrown",
+      "head": "606f41ee68c5910c2ed31e6c60812e9cca644011",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
       "evidence": [
-        "Changed: packages/pulse/skills/pulse-runtime/SKILL.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+        "Changed: docs/getting-started.md at 606f41ee68c5910c2ed31e6c60812e9cca644011"
       ]
     },
     "skill:packages/pulse/skills/react-native-adapter/SKILL.md": {
@@ -196,7 +196,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "05e9bfa452de72a5b7b61a85d955fc2b2fb3a934f346decaebfc94e9c79c3acc",
+      "fingerprint": "4e5d888c538b14f5b15b4244e3a49afc83f82c5e8be001b837c94b24115b35d0",
       "snapshot": {
         "README.md": "93db4cb0d738c427d45af38519feed49e9c8de477587d48370321666b1af45af",
         "_artifacts/domain_map.yaml": "5bd02dc3b6fe06a3bafcdb76029ae22309e45378faa959d971cb253b6be7124b",
@@ -205,7 +205,7 @@
         "docs/browser.md": "af69fb693f9938de101226b767453c2def132f4dab652553ff68d71306270abb",
         "docs/custom-adapters.md": "da2c3cbe829ac215b9b3863568a357a24e47cd750390e1548b339700a0ddf4b2",
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
-        "docs/getting-started.md": "2f306cb75faa75ecb0440b83c176f890027d5385d5555abe681b1a65075c40a9",
+        "docs/getting-started.md": "570340621576bd771d80332b7bad1c715396dd00db69352d728c4c74e73d1f4b",
         "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
         "docs/react.md": "e19a47a1af49eb3a10532abedfc35666e8c20114a1f3cf7c4e7b4783717538a1",
         "docs/recipes.md": "0d61951364ca6534d8c2f0603986e5035f9749964bdaedd6e2c58bb56ab0f27b",
@@ -264,11 +264,11 @@
         "packages/vue/src/composables/usePulse.ts": "428b0a278f3af8cce4198af816c884fbbb8d0dcb96b5d10ddffa04537b342647",
         "packages/vue/src/context/PulseProvider.ts": "10a7805fb6b9cc4a552d8fb96aa797a4375b4128496c28281a4f51864aed0559"
       },
-      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
-      "outcome": "updated",
-      "reason": "Every dispatch on phase or interaction covers each variant or names its yes or no check, and unhandled start errors are rethrown",
+      "head": "606f41ee68c5910c2ed31e6c60812e9cca644011",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
       "evidence": [
-        "Changed: packages/pulse/skills/browser-adapter/SKILL.md, packages/pulse/skills/lifecycle-integrations/SKILL.md, packages/pulse/skills/migrate-to-pulse/SKILL.md, packages/pulse/skills/pulse-runtime/SKILL.md, packages/pulse/skills/react-native-adapter/SKILL.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/svelte/skills/svelte-lifecycle/SKILL.md, packages/vue/skills/vue-lifecycle/SKILL.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+        "Changed: docs/getting-started.md at 606f41ee68c5910c2ed31e6c60812e9cca644011"
       ]
     },
     "source:packages/react/README.md": {
@@ -413,6 +413,30 @@
       "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
       "evidence": [
         "Changed: scripts/verify-snippets.mjs at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+      ]
+    },
+    "source:CHANGELOG.md": {
+      "fingerprint": "e97f4f29ebca37c8e73c85bcbaa03e3d4ed265109fb33ca0b30622f6215de77f",
+      "snapshot": {
+        "CHANGELOG.md": "4703565aebed82cadc0f8829b2bf622f9174c23f35a64839e89f33169d9f99f3"
+      },
+      "head": "606f41ee68c5910c2ed31e6c60812e9cca644011",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
+      "evidence": [
+        "Changed: CHANGELOG.md at 606f41ee68c5910c2ed31e6c60812e9cca644011"
+      ]
+    },
+    "source:docs/.vitepress/config.ts": {
+      "fingerprint": "92cfb5d610f4430ed4c2c1a65d5dd9d0158fbe76a96d23ec558b5bc3c0f3575e",
+      "snapshot": {
+        "docs/.vitepress/config.ts": "9b9b0fb8a5054d2f51ac3739f61c19d7688a18c18e7228a88c09df8af6f4b199"
+      },
+      "head": "606f41ee68c5910c2ed31e6c60812e9cca644011",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
+      "evidence": [
+        "Changed: docs/.vitepress/config.ts at 606f41ee68c5910c2ed31e6c60812e9cca644011"
       ]
     }
   }

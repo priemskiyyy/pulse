@@ -9,6 +9,8 @@ export default defineConfig<{ engine: "firefox" | "webkit" }>({
   fullyParallel: false,
   workers: 1,
   forbidOnly: process.env.CI !== undefined,
+  // With the time of each story, also in CI. A browser that starts slowly is the first thing to look at.
+  reporter: "list",
   timeout: 60_000,
   expect: { timeout: 10_000 },
   projects: [

@@ -41,3 +41,6 @@ jobs:
 
       - name: The mistakes that the tests have to notice
         run: pnpm test:mutation
+
+      - name: The ticket of the eval can be solved
+        run: pnpm test:evals

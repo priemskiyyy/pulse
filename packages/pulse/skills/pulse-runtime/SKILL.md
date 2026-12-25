@@ -262,6 +262,7 @@ export const mountWidget = (onReturn: () => void) => {
 ```
 
 - `dispose()` ends the observation for good: queued input is dropped, listeners are cleared without being told, the adapter's cleanup runs, and the last snapshot stays readable.
+- It is final wherever it is called: inside a listener, inside `onError` or `onDiagnostic`, and inside `now` or an adapter's `available()` or `observe()`. The rest of the current delivery is dropped.
 - Later `dispose()` calls do nothing. Every call that starts or subscribes throws `DISPOSED`, and there is no restart.
 - Dispose in tests, at the end of an embedded root's mount, or at another explicit host teardown, after removing the integrations that read the Pulse.
 

@@ -149,6 +149,7 @@ export const refreshWhenStale = (
 ```
 
 - `observedAway` is `null` when the departure was not observed: a background baseline, an unknown phase between, or a failed clock. A `null` away time means "unknown", never zero, and this policy refreshes then.
+- Unknown straight to foreground is no event, also after background, so this policy does not run then. When a host can lose track, for example after a failed reading, and the data has to be fresh once it is back, subscribe to `state` as well and decide what that entry means.
 - A rapid background, foreground, background, foreground sequence is two foreground events, in order. Deduplicate or cancel in-flight work in the service.
 - Pulse neither awaits nor catches the promise, and a background event does not keep JavaScript running.
 

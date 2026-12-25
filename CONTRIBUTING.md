@@ -63,3 +63,5 @@ Pages under `docs/` start with a small working example, qualify every guarantee 
 ## Skills
 
 Each package's `skills/` folder ships in its npm package and teaches coding agents to use it, through [TanStack Intent](https://tanstack.com/intent). `pnpm check` validates the skills, and `verify-snippets.mjs` compiles their examples against the built packages, as it does the documentation's. A change to an API or behavior a skill describes updates that skill in the same commit. Record the outcome with `pnpm exec intent maintainer review --updated "<what changed>"`, or `--unchanged "<why>"` when no skill needed a change, so `pnpm exec intent maintainer check` passes.
+
+`evals/` measures whether the skills help. `node evals/run.mjs prepare <folder>` makes a small app with the package of today and one ticket, for an agent that has never seen this repository; `--without-skills` makes the same one without them. `node evals/run.mjs grade <folder>` grades the work with tests that the agent does not know, and `pnpm test:evals` proves that the ticket can be solved and that the app does not solve it by itself. The results are in `_artifacts/skill_spec.md`.

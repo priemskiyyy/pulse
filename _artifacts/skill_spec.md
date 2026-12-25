@@ -217,3 +217,23 @@ Pulse observes one host's application lifecycle (a page or a React Native app) t
   - The packed core tarball (`pnpm test:package`) holds the seven skills: 28 files, after `scripts/verify-packages.mjs` was allowed to ship `skills/<name>/SKILL.md` and `references/*.md`.
   - An independent review of every claim against the sources reported 11 findings, all confirmed and corrected: an invalid observation changes the state to unknown; a late on()-only reader is wrong until the next transition, not forever; a React Native start can stay unknown without a diagnostic or error; a throwing `prerendering` getter leaves nothing unknown; the `unavailable` diagnostic needs a `start()` on the server; a foreground invalidation on top of Query focus is merged into one request but ignores `staleTime`; the conformance suite guarantees `disposeHost()` for each harness, not every observation; Pulse emits no background event after unknown; Solid's server render runs component cleanups after it finishes, so the body-subscription mistake is about following the provider, not a leak; the bindings support their framework's current major only; and a compiler-managed `await` keeps Svelte context in async mode. docs/svelte.md, docs/testing.md, the four binding READMEs and the conformance JSDoc were corrected with them, and docs/vue.md, the Vue README and the `usePulse` JSDoc now subscribe after mount.
 - **Remaining work:** confirm the browser and React Native mappings on real browsers and devices (docs/verification.md lists them as unverified); add Solid and Svelte component test examples once the test setup for their compilers is settled.
+
+### Batch 2, 2026-12-25, all packages 0.1.1, after revision 487f6ff
+
+- **Scope:** three existing skills, pulse-runtime, lifecycle-integrations and write-adapter. No new one.
+- **Decisions:**
+  - pulse-runtime says that `dispose()` is final from every callback, `now` and the adapter's own probe included.
+  - write-adapter says what the conformance suite now notices: a closed observation that takes another one with it, a second cleanup that does, and a first snapshot after the cleanup.
+  - lifecycle-integrations says that unknown straight to foreground is no event. All four agents of the first round had to find that in the code.
+  - write-adapter names the order inside the baseline: read first, then ask whether an event arrived. An agent with the skill had asked first.
+- **Measured:** agents that had never seen this repository each got the app of `evals/app` with the installed package, one ticket and nobody to ask. `evals/run.mjs` graded them with eleven tests that they did not know. Half of them had the skills, and the other half only the README and the types of the package.
+
+  | Agent                    | With the skills | Without them |
+  | ------------------------ | --------------- | ------------ |
+  | A small one, three times | 11, 11 and 10   | 10, 9 and 8  |
+  | A larger one, once       | 11              | 11           |
+
+  Everybody's own check was green, and nobody used `any`, `as`, `!` or a silenced error. Without the skills, all three small agents reported a fault before the state it explains, two let the old answer of the shell win over a newer event, and one took a return for the first sight. The one failure with the skills is the order inside the baseline.
+
+- **What this does not say:** four agents on each side are few. The larger one read the compiled code of the package and needed no skill. The sentence about unknown was added between the first round and the second, and the one about the order after both, so no number here shows whether they help. One assertion was taken out after the first round, because the ticket never asked for it; every number is counted without it.
+- **Checks:** `pnpm lint:skills`, `pnpm verify:snippets` and `pnpm test:evals`, which proves that the ticket can be solved and that the app alone does not solve it.

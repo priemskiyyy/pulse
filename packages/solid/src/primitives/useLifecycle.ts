@@ -1,12 +1,6 @@
 import { PulseError, UNKNOWN_LIFECYCLE_STATE } from "@priemskiyyy/pulse";
 import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
-import {
-  createEffect,
-  createSignal,
-  onCleanup,
-  onMount,
-  useContext,
-} from "solid-js";
+import { createEffect, createSignal, onCleanup, useContext } from "solid-js";
 import type { Accessor } from "solid-js";
 import { PulseContext } from "src/context/PulseContext";
 
@@ -41,14 +35,12 @@ export const useLifecycle = (
     UNKNOWN_LIFECYCLE_STATE,
   );
 
-  // A provider's Pulse can change, so the subscription follows it.
-  onMount(() => {
-    createEffect(() => {
-      const current = resolve();
+  // An effect never runs on the server, and runs in its turn with the component's own onMount. A provider's Pulse can change, so the subscription follows it.
+  createEffect(() => {
+    const current = resolve();
 
-      setState(current.state.get());
-      onCleanup(current.state.subscribe(() => setState(current.state.get())));
-    });
+    setState(current.state.get());
+    onCleanup(current.state.subscribe(() => setState(current.state.get())));
   });
 
   return state;

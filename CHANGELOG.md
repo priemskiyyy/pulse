@@ -11,6 +11,10 @@
 
 - `useLifecycle(source)` calls `get` and `subscribe` on the readable, so an instance of a class can be a source. It used to lose its `this` and throw.
 
+## @priemskiyyy/pulse-solid - Unreleased
+
+- `useLifecycle` follows the source as soon as the component is mounted, so its `onMount` reads the live state. It used to read unknown there.
+
 ## @priemskiyyy/pulse 0.1.1 - 2026-12-14
 
 Physical-device behavior, real back/forward-cache restoration and freeze/discard

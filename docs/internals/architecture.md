@@ -26,7 +26,7 @@ CREATED, STARTING ───────────────► DISPOSED
 
 ## Intake and the reducer
 
-`#accept` reads the snapshot once into its interned state (`readObservation`) and samples the clock once (`sampleClock`), then queues the record at the place it had before the clock was called: `now` is a function of the application, and what the source says while it runs came later. A `dispose()` from inside `now` drops the record. `reduceObservation` is pure: the previous timeline and one observation in, the next timeline, an optional commit, an optional frozen event and whether the clock rolled back out. The clock is checked before duplicates, because a duplicate can reveal a discontinuity.
+`#accept` reads the snapshot once into its interned state (`readObservation`) and samples the clock once (`sampleClock`), then queues the record at the place it had before the clock was called. `now` is a function of the application, and what the source says while it runs came later. A `dispose()` from inside `now` drops the record. `reduceObservation` is pure: the previous timeline and one observation in, the next timeline, an optional commit, an optional frozen event and whether the clock rolled back out. The clock is checked before duplicates, because a duplicate can reveal a discontinuity.
 
 ## Delivery
 

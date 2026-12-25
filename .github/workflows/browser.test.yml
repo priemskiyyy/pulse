@@ -80,7 +80,7 @@ jobs:
       - name: Labs in Firefox and WebKitGTK
         run: xvfb-run -a sh -c "openbox & pnpm test:engines"
         env:
-          # The bus of the runner has nobody who answers, and WebKitGTK waits for it 25 seconds each time.
+          # With the session bus of the runner, WebKitGTK waits up to 26 seconds in each story. Without it, a story takes two.
           DBUS_SESSION_BUS_ADDRESS: "disabled:"
 
       - name: Upload results

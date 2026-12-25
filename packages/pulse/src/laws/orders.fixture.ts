@@ -4,7 +4,6 @@ import type { Told } from "src/laws/types/Told";
 import type { LifecycleState } from "src/types/LifecycleState";
 import type { PulseDiagnostic } from "src/types/PulseDiagnostic";
 
-/** Every list of these values with exactly this many of them. */
 export function* listOrders<TValue>(
   values: TValue[],
   length: number,
@@ -70,7 +69,7 @@ export const EVERY_ACTION: Action[] = [
   { kind: "dispose" },
 ];
 
-export const isSame = (one: LifecycleState, other: LifecycleState) =>
+const isSame = (one: LifecycleState, other: LifecycleState) =>
   one.phase === other.phase && one.interaction === other.interaction;
 
 const isKnown = ({ phase }: LifecycleState) => phase !== "unknown";

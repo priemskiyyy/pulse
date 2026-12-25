@@ -8,7 +8,6 @@ type CompareOptions = {
   who: Told["who"][];
 };
 
-/** The first place where what was told is not what should have been told. */
 export const compareTold = (
   trace: Iterable<Observation>,
   expected: Told[],

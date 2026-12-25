@@ -9,7 +9,6 @@ export const LISTENERS: Action[] = [
   { kind: "join", group: "foreground" },
 ];
 
-/** An ordinary life with the four listeners and a start, and whatever is given on top of it. */
 export const createLife = ({
   steps = [],
   ...rest

@@ -136,7 +136,6 @@ export class TwoPulses<TEvent> {
 
       tenant.life = "over";
 
-      // The first end counts, and a second one changes nothing.
       if (tenant.lastState === null) {
         tenant.lastState = tenant.pulse.state.get();
       }

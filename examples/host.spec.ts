@@ -148,12 +148,10 @@ test("a page that comes back from the back/forward cache is the same Pulse and o
 
   await page.getByRole("link", { name: "Open the second page" }).click();
   await page.waitForURL("**/second.html");
-  // A page out of the cache never loads again, so `goBack()` would wait for ever.
-  await page
-    .evaluate(() => history.back())
-    .catch(() => {
-      // The page is gone before it can answer.
-    });
+  // A page out of the cache never loads again, so `goBack()` would wait for ever. The timer lets this page answer first.
+  await page.evaluate(() => {
+    setTimeout(() => history.back());
+  });
   await expect(timeline(page)).toContainText("pageshow persisted=true");
 
   const entries = await expectOnePair(page);

@@ -22,7 +22,7 @@ CREATED ─► STARTING ─► RUNNING ─► DISPOSED
 CREATED, STARTING ───────────────► DISPOSED
 ```
 
-`Pulse` holds its ownership as a discriminated union. Only `STARTING` and `RUNNING` carry the observation token; an observer callback whose token is not the current one is ignored, so a failed or disposed observation can never publish. `start()` takes the ownership and then calls `available()`, so a `start()` or a `dispose()` from inside the probe meets a start that is under way; when the answer is false the instance runs with no observation. During setup, observations are only queued: nothing is delivered before the adapter's cleanup is owned. A dispose during setup runs that cleanup once, as soon as setup returns.
+`Pulse` holds its ownership as a discriminated union. Only `STARTING` and `RUNNING` carry the observation token; an observer callback whose token is not the current one is ignored, so a failed or disposed observation can never publish. `start()` takes the ownership and then calls `available()`, so a `start()` or a `dispose()` from inside the probe meets a start that is under way. When the answer is false, the instance runs with no observation. During setup, observations are only queued: nothing is delivered before the adapter's cleanup is owned. A dispose during setup runs that cleanup once, as soon as setup returns.
 
 ## Intake and the reducer
 

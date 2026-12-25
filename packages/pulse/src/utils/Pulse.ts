@@ -338,9 +338,16 @@ export class Pulse {
     }
 
     const observation = readObservation(state);
+    const place = this.#queue.length;
+    const isDraining = this.#draining;
+
+    // The clock is the application's own function. What the source says while it is read waits behind this observation, and a dispose from inside it is final too.
+    this.#draining = true;
+
     const sample = sampleClock(ownership.host.now);
 
-    // The clock is the application's own function, and a dispose from inside it is final too.
+    this.#draining = isDraining;
+
     if (this.#getLiveOwnership(token) === null) {
       return;
     }
@@ -355,12 +362,16 @@ export class Pulse {
       reports.push({ error: observation.error, origin: "observation" });
     }
 
-    this.#queue.push({
-      kind: "observation",
-      state: observation.state,
-      timestamp: sample.timestamp,
-      reports,
-    });
+    this.#queue = [
+      ...this.#queue.slice(0, place),
+      {
+        kind: "observation",
+        state: observation.state,
+        timestamp: sample.timestamp,
+        reports,
+      },
+      ...this.#queue.slice(place),
+    ];
 
     this.#drain();
   }

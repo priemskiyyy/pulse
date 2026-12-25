@@ -5,6 +5,7 @@ import {
   BACKGROUND,
   createCapturingAdapter,
   FOREGROUND,
+  recordDelivery,
 } from "src/utils/Pulse.fixture";
 import { expect, test, vi } from "vitest";
 
@@ -88,4 +89,36 @@ test("a dispose from the clock drops the observation being sampled", () => {
 
   expect(pulse.state.get()).toEqual(FOREGROUND);
   expect(told).toEqual(["started"]);
+});
+
+test("what the source says while the clock is read waits behind the observation it was read for", () => {
+  const { adapter, getObserver } = createCapturingAdapter();
+  let isSpeaking = false;
+
+  const pulse = new Pulse({
+    adapter,
+    now: () => {
+      if (isSpeaking) {
+        isSpeaking = false;
+        getObserver().next(FOREGROUND);
+      }
+
+      return 0;
+    },
+  });
+
+  const log = recordDelivery(pulse);
+
+  pulse.start();
+  getObserver().next(FOREGROUND);
+  isSpeaking = true;
+  getObserver().next(BACKGROUND);
+
+  expect(log).toEqual([
+    "state foreground/available",
+    "state background/unavailable",
+    "background #2",
+    "state foreground/available",
+    "foreground #3",
+  ]);
 });

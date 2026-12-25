@@ -5,6 +5,7 @@
 - `dispose()` from inside an adapter's `available()` is final: nothing is observed and nothing is told afterwards. It used to start the Pulse again.
 - `start()` from inside `available()` is a repeat, like any other. It used to observe the source twice, and `dispose()` let go only one of the two.
 - `dispose()` from inside `now` drops the observation that the time was for. It used to change the last snapshot when a callback was running.
+- What the source says while `now` runs waits behind the observation that the time is for. It used to come first, so an older state could stay.
 
 ## @priemskiyyy/pulse 0.1.1 - 2026-12-14
 

@@ -2480,27 +2480,27 @@
       ]
     },
     "source:.github/workflows/browser.test.yml": {
-      "fingerprint": "207b80943b7c4e648abe09706ede58a579b1a05c751198eb8eed1ca8db5370e3",
+      "fingerprint": "cc01980f839f0485e8857e52b4b039d4251befaca39d9c6b463cd11cd42f44c0",
       "snapshot": {
-        ".github/workflows/browser.test.yml": "98fcf1b58abaabc7ddc65b6bace05044067029a09870b38783af8c397361a027"
+        ".github/workflows/browser.test.yml": "8a53889ee29e256fbf3e1866ce7a7388d77c0d6af6eeb3b18c423f7d083ec98a"
       },
-      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "head": "d3c7e601ef330a081a890f1c1c437a514e1f18ca",
       "outcome": "no-change",
       "reason": "A CI job that no skill speaks about",
       "evidence": [
-        "Changed: .github/workflows/browser.test.yml at dcb78d33dad62179224920312f4432a53cee10cc"
+        "Changed: .github/workflows/browser.test.yml at d3c7e601ef330a081a890f1c1c437a514e1f18ca"
       ]
     },
     "source:examples/engines.config.ts": {
-      "fingerprint": "5633c840d227f2bf611948570bdf0044ccfb8bbbaf626ef70545be3e469bb7af",
+      "fingerprint": "aa389c77aeade38d00d0dc47c08df27db2e09634581b5c3c17f9f8d9dd8710c8",
       "snapshot": {
-        "examples/engines.config.ts": "5cd0fdb4d71145e56233d999a2d7c6caa6981cc4b4d040a76b13d229d8f1fb32"
+        "examples/engines.config.ts": "40ca907df94131828ca21f4d14681d5995cb315b90d1d072699bca3c91031b30"
       },
-      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "head": "d3c7e601ef330a081a890f1c1c437a514e1f18ca",
       "outcome": "no-change",
       "reason": "A test or an example page of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: examples/engines.config.ts at dcb78d33dad62179224920312f4432a53cee10cc"
+        "Changed: examples/engines.config.ts at d3c7e601ef330a081a890f1c1c437a514e1f18ca"
       ]
     },
     "source:examples/engines.spec.ts": {

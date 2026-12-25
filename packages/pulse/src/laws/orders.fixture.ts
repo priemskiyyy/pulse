@@ -7,7 +7,7 @@ import type { PulseDiagnostic } from "src/types/PulseDiagnostic";
 export function* listOrders<TValue>(
   values: TValue[],
   length: number,
-): Generator<TValue[]> {
+): Generator<TValue[], void, void> {
   if (length === 0) {
     yield [];
 

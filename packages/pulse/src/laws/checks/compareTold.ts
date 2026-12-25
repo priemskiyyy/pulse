@@ -9,7 +9,7 @@ type CompareOptions = {
 };
 
 export const compareTold = (
-  trace: Iterable<Observation>,
+  trace: Iterable<Observation, unknown, unknown>,
   expected: Told[],
   { law, who }: CompareOptions,
 ) => {

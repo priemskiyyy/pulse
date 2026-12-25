@@ -3,7 +3,7 @@ import type { Life } from "src/laws/types/Life";
 
 /** What is left when all is over: the snapshot that stays readable, and what the adapter was asked. */
 export const compareRest = (
-  trace: Iterable<Observation>,
+  trace: Iterable<Observation, unknown, unknown>,
   { state, probed, observed, released }: Life,
   law: string,
 ) => {

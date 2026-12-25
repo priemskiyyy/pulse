@@ -4,7 +4,7 @@ import type { Told } from "src/laws/types/Told";
 
 /** A wrong answer for a calibration: `change` replaces the first entry that it answers a list for. An empty list takes the entry away. */
 export const changeTold = (
-  trace: Iterable<Observation>,
+  trace: Iterable<Observation, unknown, unknown>,
   change: (entry: Told) => Told[] | null,
 ) => {
   const observations = [...trace];

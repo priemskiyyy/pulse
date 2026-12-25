@@ -137,7 +137,11 @@ export class Pulse {
     }
 
     const { adapter, host } = ownership;
+    const token = {};
     let isAvailable: boolean;
+
+    // Owned before the probe, so a start or a dispose from inside it meets a start that is under way.
+    this.#ownership = { state: "STARTING", token, host };
 
     try {
       isAvailable = adapter.available();
@@ -145,11 +149,15 @@ export class Pulse {
       throw this.#failStart(host, error);
     }
 
+    if (this.#isDisposed()) {
+      return;
+    }
+
     // An unavailable host, such as a server render, is observed as unknown rather than as a failure.
     if (!isAvailable) {
       this.#ownership = {
         state: "RUNNING",
-        token: {},
+        token,
         host,
         cleanup: () => {},
       };
@@ -160,10 +168,6 @@ export class Pulse {
 
       return;
     }
-
-    const token = {};
-
-    this.#ownership = { state: "STARTING", token, host };
 
     const observer: LifecycleObserver = Object.freeze({
       next: (state: LifecycleState) => this.#accept(token, state),

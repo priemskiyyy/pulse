@@ -1,5 +1,10 @@
 # Changelog
 
+## @priemskiyyy/pulse - Unreleased
+
+- `dispose()` from inside an adapter's `available()` is final: nothing is observed and nothing is told afterwards. It used to start the Pulse again.
+- `start()` from inside `available()` is a repeat, like any other. It used to observe the source twice, and `dispose()` let go only one of the two.
+
 ## @priemskiyyy/pulse 0.1.1 - 2026-12-14
 
 Physical-device behavior, real back/forward-cache restoration and freeze/discard

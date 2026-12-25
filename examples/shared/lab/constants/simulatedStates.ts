@@ -1,5 +1,4 @@
 import type { LifecycleState } from "@priemskiyyy/pulse";
-
 import type { SimulatedStateId } from "example-shared/lab/types/SimulatedStateId";
 import type { Option } from "example-shared/types/Option";
 

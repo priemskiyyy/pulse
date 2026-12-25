@@ -1,11 +1,10 @@
-import { expect, test } from "vitest";
-
 import type { LifecycleState } from "src/types/LifecycleState";
 import {
   LIFECYCLE_STATES,
   UNKNOWN_LIFECYCLE_STATE,
 } from "src/utils/constants/states";
 import { readObservation } from "src/utils/internal/intake/readObservation";
+import { expect, test } from "vitest";
 
 test("a valid snapshot is copied into its interned state", () => {
   const source: LifecycleState = {
@@ -27,7 +26,7 @@ test("a valid snapshot is copied into its interned state", () => {
 });
 
 test("C-043 background with any interaction other than unavailable is rejected", () => {
-  const interactions: Array<"available" | "unknown"> = ["available", "unknown"];
+  const interactions: ("available" | "unknown")[] = ["available", "unknown"];
 
   for (const interaction of interactions) {
     const read = readObservation({ phase: "background", interaction });

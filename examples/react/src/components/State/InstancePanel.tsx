@@ -1,8 +1,7 @@
 import { ArrowSquareOut, Fingerprint, Prohibit } from "@phosphor-icons/react";
-import type React from "react";
-
 import type { LifecycleLab } from "example-shared/lab/types/LifecycleLab";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { Fact } from "src/components/Fact/Fact";
 import { Panel } from "src/components/Panel/Panel";

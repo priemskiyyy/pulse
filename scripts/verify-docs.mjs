@@ -60,7 +60,7 @@ for (const file of prose) {
   }
 
   for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
-    if (/^(https?:|mailto:|#)/.test(target)) {
+    if (/^(?:https?:|mailto:|#)/.test(target)) {
       continue;
     }
 

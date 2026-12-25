@@ -1,6 +1,5 @@
 import { flushSync, hydrate, unmount } from "svelte";
 import { afterEach, expect, test, vi } from "vitest";
-
 import { STATUS_MARKUP } from "./serverMarkup.fixture.js";
 import { createStatus } from "./status.fixture.js";
 import StatusHarness from "./StatusHarness.fixture.svelte";
@@ -9,7 +8,7 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-test("R-006 hydration reads the server snapshot, then the state the client already knows", () => {
+test("R-006 hydration reads the server snapshot, then the state the client already knows", async () => {
   const warn = vi.spyOn(console, "warn");
   const error = vi.spyOn(console, "error");
 
@@ -30,5 +29,5 @@ test("R-006 hydration reads the server snapshot, then the state the client alrea
   expect(error.mock.calls).toEqual([]);
   expect(target.textContent).toBe("foreground/available");
 
-  unmount(app);
+  await unmount(app);
 });

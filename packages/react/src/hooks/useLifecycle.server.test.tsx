@@ -5,9 +5,8 @@ import { JSDOM } from "jsdom";
 import { act, createElement } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { expect, test, vi } from "vitest";
-
 import { useLifecycle } from "src/hooks/useLifecycle";
+import { expect, test, vi } from "vitest";
 
 const FOREGROUND: LifecycleState = {
   phase: "foreground",

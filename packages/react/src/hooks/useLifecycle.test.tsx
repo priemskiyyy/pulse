@@ -4,9 +4,8 @@ import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
 import { createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { act, cleanup, render } from "@testing-library/react";
 import { StrictMode, useLayoutEffect } from "react";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { useLifecycle } from "src/hooks/useLifecycle";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 
@@ -20,7 +19,7 @@ const BACKGROUND: LifecycleState = {
   interaction: "unavailable",
 };
 
-const createStarted = (initial: LifecycleState = FOREGROUND) => {
+const createStarted = (initial = FOREGROUND) => {
   const mock = createMockAdapter({ initial });
   const pulse = new Pulse({ adapter: mock.adapter });
 

@@ -1,7 +1,6 @@
+import type { Tone } from "example-shared/ui/types/Tone";
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
-import type { Tone } from "example-shared/ui/types/Tone";
 import { TONE_COLORS } from "src/utils/constants/colors";
 
 type FactProps = { term: string; value: string; tone: Tone; testID: string };

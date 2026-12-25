@@ -1,8 +1,7 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/testing/createMockAdapter";
 import type { LifecycleObserver } from "src/types/LifecycleObserver";
 import type { LifecycleState } from "src/types/LifecycleState";
+import { expect, test, vi } from "vitest";
 
 const FOREGROUND: LifecycleState = {
   phase: "foreground",
@@ -86,7 +85,7 @@ test("a reentrant resolveInitial during an emit cannot publish a stale baseline"
 test("a reentrant emit leaves every observation on the newest state", () => {
   const mock = createMockAdapter({ initial: FOREGROUND });
   const second = createObserver();
-  let reentered = false;
+  let hasReentered = false;
 
   mock.adapter.observe({
     next: (state) => {
@@ -94,11 +93,11 @@ test("a reentrant emit leaves every observation on the newest state", () => {
         return;
       }
 
-      if (reentered) {
+      if (hasReentered) {
         return;
       }
 
-      reentered = true;
+      hasReentered = true;
       mock.emit(FOREGROUND);
     },
     error: () => {},

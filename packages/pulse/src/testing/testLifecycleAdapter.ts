@@ -10,11 +10,11 @@ import { Pulse } from "src/utils/Pulse";
 
 type Check = {
   name: string;
-  run: (harness: AdapterConformanceHarness) => Promise<void>;
+  run: (harness: AdapterConformanceHarness) => void | Promise<void>;
 };
 
-const assert = (condition: boolean, message: string) => {
-  if (!condition) {
+const assert = (isMet: boolean, message: string) => {
+  if (!isMet) {
     throw new Error(message);
   }
 };
@@ -56,7 +56,7 @@ const startPulse = (adapter: LifecycleAdapter) => {
       ),
   });
 
-  const events: Array<ForegroundEvent | BackgroundEvent> = [];
+  const events: (ForegroundEvent | BackgroundEvent)[] = [];
 
   pulse.on("foreground", (event) => events.push(event));
   pulse.on("background", (event) => events.push(event));
@@ -81,7 +81,7 @@ const expectPhase = (pulse: Pulse, expected: LifecyclePhase, when: string) => {
 const CHECKS: Check[] = [
   {
     name: "is available in a working host",
-    run: async (harness) => {
+    run: (harness) => {
       assert(
         harness.adapter.available(),
         "available() answered false in a host that should support it.",
@@ -243,10 +243,10 @@ const CHECKS: Check[] = [
     name: "stays silent after cleanup",
     run: async (harness) => {
       let lateCalls = 0;
-      let closed = false;
+      let isClosed = false;
 
       const handleCall = () => {
-        if (closed) {
+        if (isClosed) {
           lateCalls += 1;
         }
       };
@@ -262,7 +262,7 @@ const CHECKS: Check[] = [
         await harness.settle();
       } finally {
         cleanup();
-        closed = true;
+        isClosed = true;
       }
 
       await harness.background();
@@ -292,7 +292,7 @@ export const testLifecycleAdapter = async (
     AdapterConformanceHarness | Promise<AdapterConformanceHarness>,
 ): Promise<AdapterConformanceReport> => {
   const passed: string[] = [];
-  const failures: Array<{ name: string; error: unknown }> = [];
+  const failures: { name: string; error: unknown }[] = [];
 
   for (const { name, run } of CHECKS) {
     let harness: AdapterConformanceHarness | null = null;

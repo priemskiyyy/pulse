@@ -1,7 +1,6 @@
 import { PulseError, UNKNOWN_LIFECYCLE_STATE } from "@priemskiyyy/pulse";
 import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
 import { useContext, useSyncExternalStore } from "react";
-
 import { PulseContext } from "src/context/PulseContext";
 
 // One interned snapshot, so the server render and hydration read the same data.

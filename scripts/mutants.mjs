@@ -6,7 +6,7 @@ const source = "packages/pulse/src";
 export const mutants = [
   {
     file: `${source}/utils/internal/commit/reduceObservation.ts`,
-    find: "const usableTimestamp = rolledBack ? null : timestamp;",
+    find: "const usableTimestamp = wasRolledBack ? null : timestamp;",
     replace: "const usableTimestamp = timestamp;",
     describes: "a backward clock still timing an away interval",
   },
@@ -54,7 +54,7 @@ export const mutants = [
   },
   {
     file: `${source}/utils/Pulse.ts`,
-    find: "    if (!available) {",
+    find: "    if (!isAvailable) {",
     replace: "    if (false) {",
     describes: "an unavailable adapter observed anyway",
   },
@@ -72,7 +72,7 @@ export const mutants = [
   },
   {
     file: `${source}/adapters/browser/browser.ts`,
-    find: "      const { state, errors } = latched\n        ? { state: LIFECYCLE_STATES.background.unavailable, errors: [] }\n        : sampleDocument(targetDocument);",
+    find: "      const { state, errors } = isLatched\n        ? { state: LIFECYCLE_STATES.background.unavailable, errors: [] }\n        : sampleDocument(targetDocument);",
     replace: "      const { state, errors } = sampleDocument(targetDocument);",
     describes: "resume or focus ending the pagehide latch",
   },
@@ -114,8 +114,8 @@ export const mutants = [
   },
   {
     file: `${source}/utils/Pulse.ts`,
-    find: "    try {\n      available = adapter.available();\n    } catch (error) {\n      throw this.#failStart(host, error);\n    }",
-    replace: "    available = adapter.available();",
+    find: "    try {\n      isAvailable = adapter.available();\n    } catch (error) {\n      throw this.#failStart(host, error);\n    }",
+    replace: "    isAvailable = adapter.available();",
     describes: "a throwing availability probe escaping as a raw error",
   },
   {
@@ -132,7 +132,7 @@ export const mutants = [
   },
   {
     file: `${source}/adapters/react-native/reactNative.ts`,
-    find: "      if (!changedBeforeBaseline) {",
+    find: "      if (!hasChangedBeforeBaseline) {",
     replace: "      if (true) {",
     describes: "a stale AppState baseline overwriting a change",
   },

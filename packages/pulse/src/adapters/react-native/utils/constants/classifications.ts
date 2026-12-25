@@ -1,5 +1,5 @@
-import type { AppStateClassification } from "src/adapters/react-native/types/internal/AppStateClassification";
 import type { AppStateStatus } from "src/adapters/react-native/types/AppStateStatus";
+import type { AppStateClassification } from "src/adapters/react-native/types/internal/AppStateClassification";
 
 /** iOS statuses: `inactive` is still foreground, and an app extension has no app lifecycle to observe. */
 export const IOS_CLASSIFICATIONS: Record<

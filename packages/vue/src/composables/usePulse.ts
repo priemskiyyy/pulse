@@ -1,9 +1,8 @@
 import { PulseError } from "@priemskiyyy/pulse";
 import type { Pulse } from "@priemskiyyy/pulse";
+import { PULSE_CONTEXT } from "src/context/PulseContext";
 import { inject } from "vue";
 import type { ComputedRef } from "vue";
-
-import { PULSE_CONTEXT } from "src/context/PulseContext";
 
 /**
  * Returns the nearest provider's Pulse as a computed ref and throws

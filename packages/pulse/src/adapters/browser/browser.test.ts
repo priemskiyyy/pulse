@@ -1,5 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { browser } from "src/adapters/browser/browser";
 import { createPage } from "src/adapters/browser/browser.fixture";
 import { testLifecycleAdapter } from "src/testing/testLifecycleAdapter";
@@ -8,6 +6,7 @@ import type { LifecycleState } from "src/types/LifecycleState";
 import { UNKNOWN_LIFECYCLE_STATE } from "src/utils/constants/states";
 import { Pulse } from "src/utils/Pulse";
 import { recordDelivery } from "src/utils/Pulse.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -205,12 +204,12 @@ test("B-020 hiding the application with CSS is not a page phase change", () => {
 
 test("B-042 a sample taken while the host dispatched a newer event cannot overwrite it", () => {
   const page = createPage();
-  let reentered = false;
+  let hasReentered = false;
 
   Object.defineProperty(page.document, "hasFocus", {
     value: () => {
-      if (!reentered) {
-        reentered = true;
+      if (!hasReentered) {
+        hasReentered = true;
         page.hide();
       }
 
@@ -406,10 +405,10 @@ test("B-011 a getter error is dropped once a listener published newer evidence",
   const page = createPage();
   const failure = new Error("hasFocus threw");
   const onError = vi.fn();
-  let failing = false;
+  let isFailing = false;
 
   vi.spyOn(page.document, "hasFocus").mockImplementation(() => {
-    if (failing) {
+    if (isFailing) {
       throw failure;
     }
 
@@ -425,14 +424,14 @@ test("B-011 a getter error is dropped once a listener published newer evidence",
 
   pulse.start();
   pulse.state.subscribe(() => {
-    if (!failing) {
+    if (!isFailing) {
       return;
     }
 
-    failing = false;
+    isFailing = false;
     page.fire(page.window, "focus");
   });
-  failing = true;
+  isFailing = true;
   page.fire(page.window, "blur");
 
   expect(log).toEqual([

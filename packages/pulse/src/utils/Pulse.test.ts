@@ -1,5 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/testing/createMockAdapter";
 import type { LifecycleAdapter } from "src/types/LifecycleAdapter";
 import { UNKNOWN_LIFECYCLE_STATE } from "src/utils/constants/states";
@@ -10,6 +8,7 @@ import {
   FOREGROUND,
   recordDelivery,
 } from "src/utils/Pulse.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.restoreAllMocks();

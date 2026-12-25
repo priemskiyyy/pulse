@@ -3,7 +3,6 @@ import type {
   ForegroundEvent,
   PulseDiagnostic,
 } from "@priemskiyyy/pulse";
-
 import type { HostSignal } from "example-shared/lab/types/HostSignal";
 import type { RefreshStatus } from "example-shared/lab/types/RefreshStatus";
 

@@ -1,5 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { reactNative } from "src/adapters/react-native/reactNative";
 import { createAppState } from "src/adapters/react-native/reactNative.fixture";
 import type { AppStateStatus } from "src/adapters/react-native/types/AppStateStatus";
@@ -9,6 +7,7 @@ import type { ForegroundEvent } from "src/types/ForegroundEvent";
 import { UNKNOWN_LIFECYCLE_STATE } from "src/utils/constants/states";
 import { Pulse } from "src/utils/Pulse";
 import { recordDelivery } from "src/utils/Pulse.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -119,7 +118,7 @@ test("N-008 an unresolved current state is unknown, with listeners attached and 
     vi.spyOn(globalThis, "setInterval"),
   ];
 
-  const initials: Array<AppStateStatus | null> = [null, "unknown"];
+  const initials: (AppStateStatus | null)[] = [null, "unknown"];
 
   for (const initial of initials) {
     const host = createAppState(initial);
@@ -137,7 +136,7 @@ test("N-008 an unresolved current state is unknown, with listeners attached and 
 });
 
 test("N-009 N-018 extension, unknown and statuses outside a platform are unknown on both axes", () => {
-  const cases: Array<["ios" | "android", AppStateStatus]> = [
+  const cases: ["ios" | "android", AppStateStatus][] = [
     ["ios", "extension"],
     ["ios", "unknown"],
     ["android", "inactive"],
@@ -158,7 +157,7 @@ test("N-009 a status React Native adds later, or an inherited key, is unknown in
   // Untyped host values, as a newer React Native could deliver them.
   const unmapped: AppStateStatus[] = JSON.parse('["hibernating", "toString"]');
 
-  const platforms: Array<"ios" | "android"> = ["ios", "android"];
+  const platforms: ("ios" | "android")[] = ["ios", "android"];
 
   for (const platform of platforms) {
     for (const value of unmapped) {
@@ -223,7 +222,7 @@ test("N-013 Android focus after active is unknown first, then available, with on
 });
 
 test("N-014 N-015 old Android focus or blur never crosses a new departure", () => {
-  const signals: Array<"focus" | "blur"> = ["focus", "blur"];
+  const signals: ("focus" | "blur")[] = ["focus", "blur"];
 
   for (const signal of signals) {
     const host = createAppState("active");
@@ -308,7 +307,7 @@ test("N-022 N-023 N-024 an unavailable AppState, the web and unmapped platforms 
 
   unavailable.appState.isAvailable = false;
 
-  const cases: Array<[ReturnType<typeof createAppState>, string]> = [
+  const cases: [ReturnType<typeof createAppState>, string][] = [
     [unavailable, "ios"],
     [createAppState("active"), "web"],
     [createAppState("active"), "windows"],
@@ -378,7 +377,7 @@ test("N-030 creating the adapter, as a headless task would, subscribes to nothin
 });
 
 test("the adapter passes the conformance suite on both platforms", async () => {
-  const platforms: Array<"ios" | "android"> = ["ios", "android"];
+  const platforms: ("ios" | "android")[] = ["ios", "android"];
 
   for (const platform of platforms) {
     const report = await testLifecycleAdapter(() => {

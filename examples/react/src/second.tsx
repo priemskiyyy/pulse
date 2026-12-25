@@ -1,6 +1,5 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-
 import { SecondPage } from "src/components/SecondPage/SecondPage";
 import "src/styles.css";
 

@@ -1,7 +1,6 @@
 import { Pulse } from "@priemskiyyy/pulse";
 import type { LifecycleAdapter } from "@priemskiyyy/pulse";
 import { createMockAdapter } from "@priemskiyyy/pulse/testing";
-
 import { TIMELINE_LENGTH } from "example-shared/lab/constants/lab";
 import type { LifecycleLab } from "example-shared/lab/types/LifecycleLab";
 import type { RefreshState } from "example-shared/lab/types/RefreshState";

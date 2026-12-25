@@ -1,7 +1,5 @@
 import { Flask } from "@phosphor-icons/react";
 import { useLifecycle } from "@priemskiyyy/pulse-react";
-import type React from "react";
-
 import {
   SIMULATED_STATE_OPTIONS,
   SIMULATED_STATES,
@@ -9,6 +7,7 @@ import {
 import { getSimulatedStateId } from "example-shared/lab/getSimulatedStateId";
 import type { LifecycleLab } from "example-shared/lab/types/LifecycleLab";
 import type { SimulatedStateId } from "example-shared/lab/types/SimulatedStateId";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { InteractionBadge } from "src/components/Badge/InteractionBadge";
 import { PhaseBadge } from "src/components/Badge/PhaseBadge";

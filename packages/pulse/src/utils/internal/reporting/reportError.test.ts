@@ -1,8 +1,7 @@
-import { expect, test, vi } from "vitest";
-
 import type { PulseHost } from "src/types/internal/PulseHost";
 import type { PulseErrorContext } from "src/types/PulseErrorContext";
 import { reportError } from "src/utils/internal/reporting/reportError";
+import { expect, test, vi } from "vitest";
 
 const context: PulseErrorContext = Object.freeze({
   origin: "state-listener",

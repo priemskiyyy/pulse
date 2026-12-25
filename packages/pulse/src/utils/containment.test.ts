@@ -1,5 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/testing/createMockAdapter";
 import { createTestClock } from "src/testing/createTestClock";
 import type { ForegroundEvent } from "src/types/ForegroundEvent";
@@ -11,6 +9,7 @@ import {
   FOREGROUND,
   recordDelivery,
 } from "src/utils/Pulse.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -18,7 +17,7 @@ afterEach(() => {
 
 const createReported = (options: { now?: () => number } = {}) => {
   const mock = createMockAdapter({ initial: FOREGROUND });
-  const reports: Array<[unknown, PulseErrorContext]> = [];
+  const reports: [unknown, PulseErrorContext][] = [];
 
   const pulse = new Pulse({
     adapter: mock.adapter,

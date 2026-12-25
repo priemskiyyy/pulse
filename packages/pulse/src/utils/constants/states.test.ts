@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import {
   LIFECYCLE_STATES,
   UNKNOWN_LIFECYCLE_STATE,
 } from "src/utils/constants/states";
+import { expect, test } from "vitest";
 
 test("seven combinations are valid, and background is always unavailable", () => {
   const valid = Object.values(LIFECYCLE_STATES).flatMap((row) =>

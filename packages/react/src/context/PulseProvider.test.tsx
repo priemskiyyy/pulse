@@ -4,11 +4,10 @@ import { createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { act, cleanup, render, renderHook } from "@testing-library/react";
 import { StrictMode } from "react";
 import type { PropsWithChildren } from "react";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { PulseProvider } from "src/context/PulseProvider";
 import { useLifecycle } from "src/hooks/useLifecycle";
 import { usePulse } from "src/hooks/usePulse";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   cleanup();

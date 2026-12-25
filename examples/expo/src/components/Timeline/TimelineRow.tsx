@@ -1,11 +1,10 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatTimelineEntry } from "example-shared/formatting/formatTimelineEntry";
 import { TIMELINE_SOURCE_LABELS } from "example-shared/lab/constants/labels";
 import type { TimelineEntry } from "example-shared/lab/types/TimelineEntry";
 import { TIMELINE_SOURCE_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 
 type TimelineRowProps = { entry: TimelineEntry };

@@ -2,7 +2,6 @@ import { PulseError } from "@priemskiyyy/pulse";
 import type { Pulse } from "@priemskiyyy/pulse";
 import { useContext } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { PulseContext } from "src/context/PulseContext";
 
 /**

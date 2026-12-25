@@ -33,13 +33,13 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
     const targetWindow = target ?? globalThis.window;
     const targetDocument = targetWindow.document;
 
-    let closed = false;
-    let latched = false;
+    let isClosed = false;
+    let isLatched = false;
     let generation = 0;
-    const removals: Array<() => void> = [];
+    const removals: (() => void)[] = [];
 
     const publish = () => {
-      if (closed) {
+      if (isClosed) {
         return;
       }
 
@@ -48,11 +48,11 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
       const sampled = generation;
 
       // The latch holds background without reading the document, so a restoring callback cannot end it early.
-      const { state, errors } = latched
+      const { state, errors } = isLatched
         ? { state: LIFECYCLE_STATES.background.unavailable, errors: [] }
         : sampleDocument(targetDocument);
 
-      if (closed) {
+      if (isClosed) {
         return;
       }
 
@@ -65,7 +65,7 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
 
       // The unknown axes are published first, so a report never outlives the evidence it explains.
       for (const error of errors) {
-        if (closed) {
+        if (isClosed) {
           return;
         }
 
@@ -88,12 +88,12 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
     };
 
     const handlePageHide = () => {
-      latched = true;
+      isLatched = true;
       publish();
     };
 
     const handlePageShow = () => {
-      latched = false;
+      isLatched = false;
       publish();
     };
 
@@ -117,16 +117,16 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
       listen(targetDocument, "prerenderingchange", publish);
       publish();
     } catch (error) {
-      closed = true;
+      isClosed = true;
       rollBack(removals, error);
     }
 
     return () => {
-      if (closed) {
+      if (isClosed) {
         return;
       }
 
-      closed = true;
+      isClosed = true;
       removeAll(removals);
     };
   },

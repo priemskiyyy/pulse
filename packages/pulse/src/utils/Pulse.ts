@@ -137,16 +137,16 @@ export class Pulse {
     }
 
     const { adapter, host } = ownership;
-    let available: boolean;
+    let isAvailable: boolean;
 
     try {
-      available = adapter.available();
+      isAvailable = adapter.available();
     } catch (error) {
       throw this.#failStart(host, error);
     }
 
     // An unavailable host, such as a server render, is observed as unknown rather than as a failure.
-    if (!available) {
+    if (!isAvailable) {
       this.#ownership = {
         state: "RUNNING",
         token: {},
@@ -394,7 +394,7 @@ export class Pulse {
 
     const { reports } = intake;
 
-    if (reduction.rolledBack) {
+    if (reduction.wasRolledBack) {
       reports.push({
         error: new PulseError({
           code: "INVALID_CLOCK",

@@ -3,11 +3,10 @@ import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
 import { createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { createComponent, createRoot, createSignal } from "solid-js";
 import type { Accessor } from "solid-js";
-import { expect, test } from "vitest";
-
 import { PulseProvider } from "src/context/PulseProvider";
 import { useLifecycle } from "src/primitives/useLifecycle";
 import { usePulse } from "src/primitives/usePulse";
+import { expect, test } from "vitest";
 
 const createPulse = () => {
   const mock = createMockAdapter({

@@ -1,7 +1,6 @@
 import "@expo/metro-runtime";
 import { registerRootComponent } from "expo";
 import type React from "react";
-
 import { Application } from "src/Application";
 import { startLab } from "src/lab/startLab";
 

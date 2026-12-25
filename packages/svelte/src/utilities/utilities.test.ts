@@ -4,7 +4,6 @@ import { createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { cleanup, render } from "@testing-library/svelte";
 import { flushSync } from "svelte";
 import { afterEach, expect, test } from "vitest";
-
 import type { ReadableValue } from "../types/ReadableValue.js";
 import { useLifecycle } from "./useLifecycle.svelte.js";
 import { usePulse } from "./usePulse.js";

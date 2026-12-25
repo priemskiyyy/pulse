@@ -2,13 +2,12 @@
 import { Pulse, UNKNOWN_LIFECYCLE_STATE } from "@priemskiyyy/pulse";
 import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
 import { createMockAdapter } from "@priemskiyyy/pulse/testing";
-import { expect, test } from "vitest";
-import { createApp, defineComponent, h, shallowRef } from "vue";
-import type { Ref } from "vue";
-
 import { useLifecycle } from "src/composables/useLifecycle";
 import { usePulse } from "src/composables/usePulse";
 import { PulseProvider } from "src/context/PulseProvider";
+import { expect, test } from "vitest";
+import { createApp, defineComponent, h, shallowRef } from "vue";
+import type { Ref } from "vue";
 
 const createPulse = () => {
   const mock = createMockAdapter({
@@ -44,7 +43,7 @@ const mount = <TValue>(read: () => TValue, pulse?: Ref<Pulse>) => {
 
   app.mount(document.createElement("div"));
 
-  return { value, unmount: app.unmount };
+  return { value, unmount: () => app.unmount() };
 };
 
 test("R-001 R-003 useLifecycle reads unknown in setup, then follows the source, and unmounting only unsubscribes", () => {

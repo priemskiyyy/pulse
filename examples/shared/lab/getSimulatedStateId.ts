@@ -1,5 +1,4 @@
 import type { LifecycleState } from "@priemskiyyy/pulse";
-
 import {
   SIMULATED_STATE_OPTIONS,
   SIMULATED_STATES,

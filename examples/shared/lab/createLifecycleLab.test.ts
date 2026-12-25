@@ -1,7 +1,6 @@
 import type { LifecycleState } from "@priemskiyyy/pulse";
 import { createMockAdapter, createTestClock } from "@priemskiyyy/pulse/testing";
 import { expect, test } from "vitest";
-
 import { formatTimelineEntry } from "example-shared/formatting/formatTimelineEntry";
 import { createLifecycleLab } from "example-shared/lab/createLifecycleLab";
 
@@ -19,10 +18,10 @@ const setup = ({ recording = false } = {}) => {
   const clock = createTestClock(1_000);
   const mock = createMockAdapter({ initial: FOREGROUND });
 
-  const requests: Array<{
+  const requests: {
     resolve: () => void;
     reject: (error: Error) => void;
-  }> = [];
+  }[] = [];
 
   const lab = createLifecycleLab({
     adapter: mock.adapter,
@@ -43,7 +42,10 @@ const setup = ({ recording = false } = {}) => {
   return { clock, mock, lab, requests, describeTimeline };
 };
 
-const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+const settle = () =>
+  new Promise((resolve) => {
+    setTimeout(resolve, 0);
+  });
 
 test("a foreground transition refreshes only stale data", async () => {
   const { clock, mock, lab, requests } = setup();

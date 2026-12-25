@@ -1,5 +1,6 @@
 import { PulseError, UNKNOWN_LIFECYCLE_STATE } from "@priemskiyyy/pulse";
 import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
+import { PULSE_CONTEXT } from "src/context/PulseContext";
 import {
   computed,
   inject,
@@ -9,8 +10,6 @@ import {
   watch,
 } from "vue";
 import type { ComputedRef, ShallowRef, WatchSource } from "vue";
-
-import { PULSE_CONTEXT } from "src/context/PulseContext";
 
 /**
  * Reads a lifecycle source's snapshot as a computed ref, the given one or the

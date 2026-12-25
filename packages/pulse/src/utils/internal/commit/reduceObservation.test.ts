@@ -1,13 +1,13 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import type { Timeline } from "src/types/internal/Timeline";
+import type { LifecyclePhase } from "src/types/LifecyclePhase";
 import type { LifecycleState } from "src/types/LifecycleState";
 import {
   LIFECYCLE_STATES,
   UNKNOWN_LIFECYCLE_STATE,
 } from "src/utils/constants/states";
 import { reduceObservation } from "src/utils/internal/commit/reduceObservation";
+import { expect, test } from "vitest";
 
 const F = LIFECYCLE_STATES.foreground.available;
 const FU = LIFECYCLE_STATES.foreground.unavailable;
@@ -37,7 +37,7 @@ const run = (steps: Step[], timeline = INITIAL) =>
         events:
           next.event === null ? result.events : [...result.events, next.event],
         commits: result.commits + (next.commit === null ? 0 : 1),
-        rollbacks: result.rollbacks + (next.rolledBack ? 1 : 0),
+        rollbacks: result.rollbacks + (next.wasRolledBack ? 1 : 0),
       };
     },
     {
@@ -304,6 +304,18 @@ test("C-027 C-037 an edge references the exact snapshots and is frozen", () => {
   expect(Object.isFrozen(event)).toBe(true);
 });
 
+const getEdge = (from: LifecyclePhase, to: LifecyclePhase) => {
+  if (from === "foreground" && to === "background") {
+    return "background";
+  }
+
+  if (from === "background" && to === "foreground") {
+    return "foreground";
+  }
+
+  return null;
+};
+
 test("all 49 adjacent pairs commit, count and label edges exactly", () => {
   for (const from of VALID_STATES) {
     for (const to of VALID_STATES) {
@@ -315,17 +327,12 @@ test("all 49 adjacent pairs commit, count and label edges exactly", () => {
       };
 
       const next = reduceObservation(timeline, { state: to, timestamp: 2_000 });
-      const changed = from !== to;
+      const isChanged = from !== to;
 
-      const edge =
-        from.phase === "foreground" && to.phase === "background"
-          ? "background"
-          : from.phase === "background" && to.phase === "foreground"
-            ? "foreground"
-            : null;
+      const edge = getEdge(from.phase, to.phase);
 
-      expect(next.commit === null).toBe(!changed);
-      expect(next.timeline.sequence).toBe(changed ? 6 : 5);
+      expect(next.commit === null).toBe(!isChanged);
+      expect(next.timeline.sequence).toBe(isChanged ? 6 : 5);
       expect(next.timeline.state).toBe(to);
       expect(next.event?.type ?? null).toBe(edge);
 

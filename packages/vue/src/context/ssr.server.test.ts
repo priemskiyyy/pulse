@@ -1,7 +1,6 @@
+import { createView } from "src/context/view.fixture";
 import { expect, test } from "vitest";
 import { renderToString } from "vue/server-renderer";
-
-import { createView } from "src/context/view.fixture";
 
 const MARKUP = "<!--[--><span>unknown/unknown</span><!--]-->";
 

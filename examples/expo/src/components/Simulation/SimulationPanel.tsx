@@ -1,7 +1,4 @@
 import { useLifecycle } from "@priemskiyyy/pulse-react";
-import type React from "react";
-import { StyleSheet, View } from "react-native";
-
 import { formatState } from "example-shared/formatting/formatState";
 import {
   SIMULATED_STATE_OPTIONS,
@@ -10,6 +7,8 @@ import {
 import { getSimulatedStateId } from "example-shared/lab/getSimulatedStateId";
 import type { LifecycleLab } from "example-shared/lab/types/LifecycleLab";
 import { PHASE_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { Button } from "src/components/Button/Button";
 import { Fact } from "src/components/Fact/Fact";

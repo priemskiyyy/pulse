@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { createTestClock } from "src/testing/createTestClock";
+import { expect, test } from "vitest";
 
 test("the clock starts where it is told and moves only when asked", () => {
   const clock = createTestClock(1_000);

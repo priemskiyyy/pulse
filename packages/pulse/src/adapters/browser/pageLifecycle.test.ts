@@ -1,11 +1,10 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { browser } from "src/adapters/browser/browser";
 import { createPage } from "src/adapters/browser/browser.fixture";
 import { createTestClock } from "src/testing/createTestClock";
 import type { ForegroundEvent } from "src/types/ForegroundEvent";
 import { Pulse } from "src/utils/Pulse";
 import { recordDelivery } from "src/utils/Pulse.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.restoreAllMocks();

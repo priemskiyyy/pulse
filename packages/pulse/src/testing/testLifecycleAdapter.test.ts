@@ -1,11 +1,9 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/testing/createMockAdapter";
 import { testLifecycleAdapter } from "src/testing/testLifecycleAdapter";
 import type { AdapterConformanceHarness } from "src/testing/types/AdapterConformanceHarness";
 import type { LifecycleAdapter } from "src/types/LifecycleAdapter";
-import type { LifecycleObserver } from "src/types/LifecycleObserver";
 import type { LifecycleState } from "src/types/LifecycleState";
+import { expect, test, vi } from "vitest";
 
 const FOREGROUND: LifecycleState = {
   phase: "foreground",
@@ -67,11 +65,11 @@ const createCompliantAdapter = (
 ): LifecycleAdapter => ({
   name: "host",
   available: () => true,
-  observe: (observer: LifecycleObserver) => {
-    let closed = false;
+  observe: (observer) => {
+    let isClosed = false;
 
     const listener = (state: LifecycleState) => {
-      if (!closed) {
+      if (!isClosed) {
         observer.next(state);
       }
     };
@@ -80,7 +78,7 @@ const createCompliantAdapter = (
     observer.next(host.read());
 
     return () => {
-      closed = true;
+      isClosed = true;
       host.listeners.delete(listener);
     };
   },
@@ -173,7 +171,7 @@ test("a host that fails to dispose is reported with its check", async () => {
 });
 
 test("an adapter that subscribes before start fails the demand check", async () => {
-  const eager = (host: ReturnType<typeof createHost>): LifecycleAdapter => {
+  const eager = (host: ReturnType<typeof createHost>) => {
     host.listeners.add(() => {});
 
     return createCompliantAdapter(host);

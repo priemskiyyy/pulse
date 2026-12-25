@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { PulseError } from "src/utils/PulseError";
+import { expect, test } from "vitest";
 
 test("an error Pulse creates carries its code, and names itself", () => {
   const error = new PulseError({

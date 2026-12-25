@@ -27,6 +27,8 @@ pnpm check
 
 `pnpm check:release` adds `pnpm test:mutation`: it plants the mistakes of `scripts/mutants.mjs` one at a time, and the tests have to notice each. A mistake exists only in what Vitest loads, so no file changes, and `pnpm test:mutation browser` plants only those that name the browser. `pnpm test:browser` runs both labs in Chromium with Playwright.
 
+`pnpm lint:canon` runs the shared rules of Canon from a built checkout, named by `ASSAY_CANON`. It is not part of `pnpm check`, because Canon is private. Read what `--fix` did: two of its rewrites are switched off in `scripts/lint-canon.mjs`, because one would break older Hermes engines.
+
 TypeScript 7 lives in `tools/typescript-7`, beside the 6 that ESLint and the build need. It sees a `.svelte` file only through the content mapper that `packages/svelte/tsconfig.json` names.
 
 ## Layout

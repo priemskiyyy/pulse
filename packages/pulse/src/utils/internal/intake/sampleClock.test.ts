@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { sampleClock } from "src/utils/internal/intake/sampleClock";
+import { expect, test } from "vitest";
 
 test("a finite sample is kept as it was answered, including zero and negatives", () => {
   expect(sampleClock(() => 1_000)).toEqual({ timestamp: 1_000, error: null });

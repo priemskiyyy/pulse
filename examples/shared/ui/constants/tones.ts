@@ -1,5 +1,4 @@
 import type { InteractionState, LifecyclePhase } from "@priemskiyyy/pulse";
-
 import type { RefreshStatus } from "example-shared/lab/types/RefreshStatus";
 import type { TimelineSource } from "example-shared/lab/types/TimelineSource";
 import type { Tone } from "example-shared/ui/types/Tone";

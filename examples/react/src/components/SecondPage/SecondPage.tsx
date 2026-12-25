@@ -1,9 +1,8 @@
 import { ArrowLeft } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type React from "react";
 
 const handleBackPress = () => {
   window.history.back();

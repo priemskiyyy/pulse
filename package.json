@@ -13,6 +13,7 @@
     "lint:skills": "intent maintainer validate",
     "lint:typescript": "tsc --noEmit && tsc --noEmit -p examples && pnpm -r lint:typescript",
     "lint:eslint": "eslint .",
+    "lint:canon": "node scripts/lint-canon.mjs",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
     "check": "node scripts/check.mjs",

@@ -1,6 +1,5 @@
 import type { LifecycleSource } from "@priemskiyyy/pulse";
 import type { FocusManager } from "@tanstack/query-core";
-
 import { observeForegroundEligibility } from "example-shared/recipes/observeForegroundEligibility";
 
 /**

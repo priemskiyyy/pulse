@@ -1,9 +1,8 @@
-import type React from "react";
-import { StyleSheet, View } from "react-native";
-
 import { formatRefreshStatus } from "example-shared/formatting/formatRefreshStatus";
 import type { LifecycleLab } from "example-shared/lab/types/LifecycleLab";
 import { REFRESH_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, View } from "react-native";
 import { Button } from "src/components/Button/Button";
 import { Fact } from "src/components/Fact/Fact";
 import { Panel } from "src/components/Panel/Panel";

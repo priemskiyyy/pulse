@@ -76,6 +76,12 @@ const startPulse = (adapter: LifecycleAdapter) => {
   return { pulse, events, errors };
 };
 
+// One for each observation, as the core does: a host keeps a function that is added twice only once.
+const createDeafObserver = (): LifecycleObserver => ({
+  next: () => {},
+  error: () => {},
+});
+
 const expectNoErrors = (errors: string[]) => {
   assert(errors.length === 0, `The adapter reported: ${errors.join(" ")}`);
 };
@@ -241,9 +247,8 @@ const CHECKS: Check[] = [
     name: "cleans up idempotently",
     run: async (harness) => {
       const before = harness.subscriptionCount();
-      const observer: LifecycleObserver = { next: () => {}, error: () => {} };
-      const cleanup = harness.adapter.observe(observer);
-      const cleanupOther = harness.adapter.observe(observer);
+      const cleanup = harness.adapter.observe(createDeafObserver());
+      const cleanupOther = harness.adapter.observe(createDeafObserver());
 
       try {
         cleanup();

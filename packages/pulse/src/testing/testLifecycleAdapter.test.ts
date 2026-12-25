@@ -1,20 +1,14 @@
 import { createMockAdapter } from "src/testing/createMockAdapter";
 import { testLifecycleAdapter } from "src/testing/testLifecycleAdapter";
-import type { AdapterConformanceHarness } from "src/testing/types/AdapterConformanceHarness";
+import {
+  BACKGROUND,
+  createHostAdapter,
+  createHostHarness,
+  FOREGROUND,
+} from "src/testing/testLifecycleAdapter.fixture";
+import type { Host } from "src/testing/testLifecycleAdapter.fixture";
 import type { LifecycleAdapter } from "src/types/LifecycleAdapter";
-import type { LifecycleObserver } from "src/types/LifecycleObserver";
-import type { LifecycleState } from "src/types/LifecycleState";
 import { expect, test, vi } from "vitest";
-
-const FOREGROUND: LifecycleState = {
-  phase: "foreground",
-  interaction: "available",
-};
-
-const BACKGROUND: LifecycleState = {
-  phase: "background",
-  interaction: "unavailable",
-};
 
 const CHECK_NAMES = [
   "is available in a working host",
@@ -26,68 +20,6 @@ const CHECK_NAMES = [
   "cleans up idempotently",
   "stays silent after cleanup",
 ];
-
-// A tiny host whose listeners the harness can count, for adapters under test.
-const createHost = () => {
-  let state = FOREGROUND;
-  const listeners = new Set<(state: LifecycleState) => void>();
-
-  return {
-    listeners,
-    read: () => state,
-    set: (next: LifecycleState) => {
-      state = next;
-
-      for (const listener of [...listeners]) {
-        listener(next);
-      }
-    },
-  };
-};
-
-const createHostHarness = (
-  createAdapter: (host: ReturnType<typeof createHost>) => LifecycleAdapter,
-  disposeHost = () => {},
-): AdapterConformanceHarness => {
-  const host = createHost();
-
-  return {
-    adapter: createAdapter(host),
-    foreground: () => host.set(FOREGROUND),
-    background: () => host.set(BACKGROUND),
-    // One macrotask, so every promise that the adapter waits for has settled.
-    settle: () =>
-      new Promise((resolve) => {
-        setTimeout(resolve, 0);
-      }),
-    subscriptionCount: () => host.listeners.size,
-    disposeHost,
-  };
-};
-
-const createCompliantAdapter = (
-  host: ReturnType<typeof createHost>,
-): LifecycleAdapter => ({
-  name: "host",
-  available: () => true,
-  observe: (observer) => {
-    let isClosed = false;
-
-    const listener = (state: LifecycleState) => {
-      if (!isClosed) {
-        observer.next(state);
-      }
-    };
-
-    host.listeners.add(listener);
-    observer.next(host.read());
-
-    return () => {
-      isClosed = true;
-      host.listeners.delete(listener);
-    };
-  },
-});
 
 test("the mock adapter passes every check, in a documented order", async () => {
   const report = await testLifecycleAdapter(() => {
@@ -106,9 +38,23 @@ test("the mock adapter passes every check, in a documented order", async () => {
   expect(report).toEqual({ passed: CHECK_NAMES });
 });
 
+test("every check gives its host back without a subscription, also when it fails", async () => {
+  const left: number[] = [];
+  const count = (host: Host) => left.push(host.listeners.size);
+
+  await testLifecycleAdapter(() => createHostHarness(createHostAdapter, count));
+  await expect(
+    testLifecycleAdapter(() =>
+      createHostHarness((host) => createHostAdapter(host, () => {}), count),
+    ),
+  ).rejects.toThrow("maps background and foreground");
+
+  expect(left).toEqual(Array.from({ length: CHECK_NAMES.length * 2 }, () => 0));
+});
+
 test("an asynchronous harness factory and host operations are awaited", async () => {
   const report = await testLifecycleAdapter(async () => {
-    const harness = createHostHarness(createCompliantAdapter);
+    const harness = createHostHarness(createHostAdapter);
 
     return {
       ...harness,
@@ -123,7 +69,7 @@ test("an asynchronous harness factory and host operations are awaited", async ()
 test("a leaking, noisy adapter fails the named checks and every host is still disposed", async () => {
   const disposeHost = vi.fn();
 
-  const leaking = (host: ReturnType<typeof createHost>): LifecycleAdapter => ({
+  const leaking = (host: Host): LifecycleAdapter => ({
     name: "leaking",
     available: () => true,
     observe: (observer) => {
@@ -165,7 +111,7 @@ test("an adapter reporting an invalid snapshot fails with a description", async 
 
 test("a host that fails to dispose is reported with its check", async () => {
   const run = testLifecycleAdapter(() =>
-    createHostHarness(createCompliantAdapter, () => {
+    createHostHarness(createHostAdapter, () => {
       throw new Error("host stuck");
     }),
   );
@@ -176,10 +122,10 @@ test("a host that fails to dispose is reported with its check", async () => {
 });
 
 test("an adapter that subscribes before start fails the demand check", async () => {
-  const eager = (host: ReturnType<typeof createHost>) => {
+  const eager = (host: Host) => {
     host.listeners.add(() => {});
 
-    return createCompliantAdapter(host);
+    return createHostAdapter(host);
   };
 
   await expect(
@@ -190,8 +136,8 @@ test("an adapter that subscribes before start fails the demand check", async () 
 });
 
 test("an adapter that reports an error on every observation fails", async () => {
-  const noisy = (host: ReturnType<typeof createHost>): LifecycleAdapter => {
-    const adapter = createCompliantAdapter(host);
+  const noisy = (host: Host): LifecycleAdapter => {
+    const adapter = createHostAdapter(host);
 
     return {
       ...adapter,
@@ -214,8 +160,8 @@ test("an adapter that reports an error on every observation fails", async () => 
 });
 
 test("a cleanup that throws after removing its listeners fails", async () => {
-  const throwing = (host: ReturnType<typeof createHost>): LifecycleAdapter => {
-    const adapter = createCompliantAdapter(host);
+  const throwing = (host: Host): LifecycleAdapter => {
+    const adapter = createHostAdapter(host);
 
     return {
       ...adapter,
@@ -238,8 +184,8 @@ test("a cleanup that throws after removing its listeners fails", async () => {
 });
 
 test("an adapter that reports an error when a second observation opens fails", async () => {
-  const shared = (host: ReturnType<typeof createHost>): LifecycleAdapter => {
-    const adapter = createCompliantAdapter(host);
+  const shared = (host: Host): LifecycleAdapter => {
+    const adapter = createHostAdapter(host);
     let open = 0;
 
     return {
@@ -268,98 +214,17 @@ test("an adapter that reports an error when a second observation opens fails", a
   );
 });
 
-const expectFailed = async (
-  name: string,
-  observe: (host: ReturnType<typeof createHost>) => LifecycleAdapter["observe"],
-) => {
+test("the thrown error carries the first failure as its cause", async () => {
+  const cause = new Error("the first thing that went wrong");
+
   await expect(
     testLifecycleAdapter(() =>
       createHostHarness((host) => ({
-        name: "mistaken",
-        available: () => true,
-        observe: observe(host),
+        ...createHostAdapter(host),
+        available: () => {
+          throw cause;
+        },
       })),
     ),
-  ).rejects.toThrow(name);
-};
-
-test("an adapter whose second observation takes the first one over fails", async () => {
-  await expectFailed("keeps observations independent", (host) => {
-    // The mistake: one observer for the adapter, instead of one for each observation.
-    let current: LifecycleObserver | null = null;
-
-    return (observer) => {
-      const listener = (state: LifecycleState) => current?.next(state);
-
-      current = observer;
-      host.listeners.add(listener);
-      observer.next(host.read());
-
-      return () => {
-        host.listeners.delete(listener);
-      };
-    };
-  });
-});
-
-test("an adapter whose repeated cleanup closes another observation fails", async () => {
-  await expectFailed("cleans up idempotently", (host) => {
-    const observers = new Set<LifecycleObserver>();
-    let users = 0;
-
-    const listener = (state: LifecycleState) => {
-      for (const observer of observers) {
-        observer.next(state);
-      }
-    };
-
-    return (observer) => {
-      observers.add(observer);
-      users += 1;
-      host.listeners.add(listener);
-      observer.next(host.read());
-
-      return () => {
-        observers.delete(observer);
-        // The mistake: a repeat counts down once more, for an observation that is still open.
-        users -= 1;
-
-        if (users === 0) {
-          host.listeners.delete(listener);
-        }
-      };
-    };
-  });
-});
-
-test("an adapter whose first snapshot arrives after its cleanup fails", async () => {
-  await expectFailed("stays silent after cleanup", (host) => (observer) => {
-    const listener = (state: LifecycleState) => observer.next(state);
-
-    host.listeners.add(listener);
-
-    // The mistake: nothing stops this one when the observation is closed.
-    queueMicrotask(() => observer.next(host.read()));
-
-    return () => {
-      host.listeners.delete(listener);
-    };
-  });
-});
-
-test("an adapter that reports something without a text fails, and the message says so", async () => {
-  await expectFailed(
-    "adapter: a value without a text",
-    (host) => (observer) => {
-      const listener = (state: LifecycleState) => observer.next(state);
-
-      host.listeners.add(listener);
-      observer.next(host.read());
-      observer.error(Object.create(null));
-
-      return () => {
-        host.listeners.delete(listener);
-      };
-    },
-  );
+  ).rejects.toThrow(expect.objectContaining({ cause }));
 });

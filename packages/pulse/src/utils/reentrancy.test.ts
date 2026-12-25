@@ -122,3 +122,51 @@ test("what the source says while the clock is read waits behind the observation 
     "foreground #3",
   ]);
 });
+
+test("a dispose from inside a start that then fails stays the end of the Pulse", () => {
+  const fail = () => {
+    pulse.dispose();
+
+    throw new Error("no host");
+  };
+
+  const adapters: LifecycleAdapter[] = [
+    { name: "probe", available: fail, observe: () => () => {} },
+    { name: "setup", available: () => true, observe: fail },
+  ];
+
+  let pulse = new Pulse({ adapter: createCapturingAdapter().adapter });
+
+  for (const adapter of adapters) {
+    pulse = new Pulse({ adapter });
+
+    expect(() => pulse.start()).toThrow(
+      expect.objectContaining({ code: "START_FAILED" }),
+    );
+    expect(() => pulse.start()).toThrow(
+      expect.objectContaining({ code: "DISPOSED" }),
+    );
+  }
+});
+
+test("what the source says while `started` is told waits until everybody has heard it", () => {
+  const { adapter, getObserver } = createCapturingAdapter();
+  const told: string[] = [];
+
+  const pulse = new Pulse({
+    adapter,
+    onDiagnostic: ({ type }) => {
+      if (type !== "started") {
+        return;
+      }
+
+      getObserver().next(FOREGROUND);
+      told.push(`started, and still ${pulse.state.get().phase}`);
+    },
+  });
+
+  pulse.state.subscribe(() => told.push(pulse.state.get().phase));
+  pulse.start();
+
+  expect(told).toEqual(["started, and still unknown", "foreground"]);
+});

@@ -146,3 +146,31 @@ test("R-021 the provider starts nothing and disposes nothing", () => {
   expect(pulse.state.get().phase).toBe("foreground");
   expect(mock.stats().activeObservations).toBe(1);
 });
+
+test("a source that wakes up with its first listener is read after that", () => {
+  const { pulse } = createPulse();
+  let lifecycle: ReadableValue<LifecycleState> | undefined;
+
+  const source: LifecycleSource = {
+    state: {
+      get: pulse.state.get,
+      subscribe: (listener) => {
+        pulse.start();
+
+        return pulse.state.subscribe(listener);
+      },
+    },
+  };
+
+  const { unmount } = render(View, {
+    read: () => {
+      lifecycle = useLifecycle(source);
+    },
+  });
+
+  flushSync();
+
+  expect(lifecycle?.current.phase).toBe("foreground");
+
+  unmount();
+});

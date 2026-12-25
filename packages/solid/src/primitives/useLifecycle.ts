@@ -39,8 +39,9 @@ export const useLifecycle = (
   createEffect(() => {
     const current = resolve();
 
-    setState(current.state.get());
+    // Subscribed first, so nothing that changes in between is lost.
     onCleanup(current.state.subscribe(() => setState(current.state.get())));
+    setState(current.state.get());
   });
 
   return state;

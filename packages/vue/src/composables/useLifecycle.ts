@@ -47,12 +47,13 @@ export const useLifecycle = (
     watch(
       resolve,
       (current) => {
-        state.value = current.state.get();
+        // Subscribed first, so nothing that changes in between is lost.
         onWatcherCleanup(
           current.state.subscribe(() => {
             state.value = current.state.get();
           }),
         );
+        state.value = current.state.get();
       },
       { immediate: true, flush: "sync" },
     );

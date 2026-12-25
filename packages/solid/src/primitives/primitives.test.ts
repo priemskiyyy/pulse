@@ -181,3 +181,26 @@ test("the accessor follows the live state as soon as the component is mounted, s
     interaction: "available",
   });
 });
+
+test("a source that wakes up with its first listener is read after that", () => {
+  const { pulse } = createPulse();
+
+  const source: LifecycleSource = {
+    state: {
+      get: pulse.state.get,
+      subscribe: (listener) => {
+        pulse.start();
+
+        return pulse.state.subscribe(listener);
+      },
+    },
+  };
+
+  const { state, dispose } = createRoot((disposeRoot) => ({
+    state: useLifecycle(source),
+    dispose: disposeRoot,
+  }));
+
+  expect(state().phase).toBe("foreground");
+  dispose();
+});

@@ -14,6 +14,15 @@
 ## @priemskiyyy/pulse-solid - Unreleased
 
 - `useLifecycle` follows the source as soon as the component is mounted, so its `onMount` reads the live state. It used to read unknown there.
+- `useLifecycle` subscribes before it reads, so a change in between is not lost.
+
+## @priemskiyyy/pulse-vue - Unreleased
+
+- `useLifecycle` subscribes before it reads, so a change in between is not lost.
+
+## @priemskiyyy/pulse-svelte - Unreleased
+
+- `useLifecycle` subscribes before it reads, so a change in between is not lost.
 
 ## @priemskiyyy/pulse 0.1.1 - 2026-12-14
 

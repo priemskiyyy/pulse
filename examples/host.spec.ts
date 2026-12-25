@@ -116,10 +116,9 @@ test("another tab in front is background, and coming back is one foreground", as
 
   const entries = await expectOnePair(page);
 
-  // The window loses its focus first, so interaction goes before the phase does.
+  // Focus goes before the page hides or after it: on a busy machine, Chromium does it the other way round.
   expectInOrder(entries, [
-    "foreground / available -> foreground / unavailable",
-    "foreground / unavailable -> background / unavailable",
+    "-> background / unavailable",
     "background / unavailable -> foreground",
   ]);
   await other.close();

@@ -492,3 +492,34 @@ test("an adapter that hands the function of its observer straight to the host pa
 
   expect(report.passed).toHaveLength(8);
 });
+
+test("an adapter that allows one observation at a time fails, and its host is left without a listener", async () => {
+  const left: number[] = [];
+
+  const run = testLifecycleAdapter(() =>
+    createHostHarness(
+      (host) => {
+        const adapter = createHostAdapter(host);
+
+        return {
+          ...adapter,
+          observe: (observer) => {
+            if (host.listeners.size > 0) {
+              throw new Error("The host is taken.");
+            }
+
+            return adapter.observe(observer);
+          },
+        };
+      },
+      ({ listeners }) => {
+        left.push(listeners.size);
+      },
+    ),
+  );
+
+  await expect(run).rejects.toThrow(
+    "\n- keeps observations independent: The host adapter threw while starting.\n- cleans up idempotently: The host is taken.",
+  );
+  expect(left).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+});

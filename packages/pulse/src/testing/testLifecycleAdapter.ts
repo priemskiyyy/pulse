@@ -82,6 +82,22 @@ const createDeafObserver = (): LifecycleObserver => ({
   error: () => {},
 });
 
+/** Two at once. When the second cannot open, the first is closed, so a failed check leaves nothing in the host. */
+const openTwo = <Observation>(
+  open: () => Observation,
+  close: (observation: Observation) => void,
+) => {
+  const first = open();
+
+  try {
+    return { first, second: open() };
+  } catch (error) {
+    close(first);
+
+    throw error;
+  }
+};
+
 const expectNoErrors = (errors: string[]) => {
   assert(errors.length === 0, `The adapter reported: ${errors.join(" ")}`);
 };
@@ -211,8 +227,11 @@ const CHECKS: Check[] = [
     run: async (harness) => {
       const before = harness.subscriptionCount();
       const { adapter, invalid } = inspect(harness.adapter);
-      const first = startPulse(adapter);
-      const second = startPulse(adapter);
+
+      const { first, second } = openTwo(
+        () => startPulse(adapter),
+        ({ pulse }) => pulse.dispose(),
+      );
 
       try {
         await harness.settle();
@@ -247,8 +266,11 @@ const CHECKS: Check[] = [
     name: "cleans up idempotently",
     run: async (harness) => {
       const before = harness.subscriptionCount();
-      const cleanup = harness.adapter.observe(createDeafObserver());
-      const cleanupOther = harness.adapter.observe(createDeafObserver());
+
+      const { first: cleanup, second: cleanupOther } = openTwo(
+        () => harness.adapter.observe(createDeafObserver()),
+        (close) => close(),
+      );
 
       try {
         cleanup();

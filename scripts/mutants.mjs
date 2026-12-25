@@ -375,6 +375,12 @@ export const mutants = [
     describes: "a first snapshot after the cleanup passing the suite",
   },
   {
+    file: `${source}/testing/testLifecycleAdapter.ts`,
+    find: "    close(first);\n",
+    replace: "",
+    describes: "the first of two observations staying open in a failed check",
+  },
+  {
     file: "packages/react/src/hooks/useLifecycle.ts",
     find: "(listener: () => void) => state.subscribe(listener)",
     replace: "state.subscribe",

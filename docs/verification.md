@@ -4,7 +4,7 @@ description: "What the automated tests prove about Pulse, what they cannot, and 
 
 # Verification
 
-A green test run proves the core's rules and the adapters' mappings against fakes. It does not prove what a real browser or device delivers.
+A green test run proves the core's rules, the adapters' mappings against fakes, and what one version of Chromium really does. It does not prove what another browser or a device delivers.
 
 ## Evidence tiers
 
@@ -21,19 +21,22 @@ A green test run proves the core's rules and the adapters' mappings against fake
 | Packed tarball consumer     | automated              | Exports, declarations without DOM or Node types, platform isolation, Node smoke run |
 | Browser lab in Chromium     | automated              | A real page load, ordinary back navigation, disposal, the Expo web build            |
 | Expo native bundles         | automated              | Metro resolves the React Native entry for iOS and Android                           |
-| Tab switch and window focus | not yet verified       | Visibility and focus changes in a real browser; Playwright keeps pages visible      |
-| Real back/forward cache     | not yet verified       | Persisted restoration with the same document and live listeners                     |
-| Real freeze and discard     | not yet verified       | Engine behavior of `freeze`, `resume` and discarding                                |
+| Tab switch and minimizing   | automated, Chromium    | Visibility and focus as the browser changes them, one pair of events for each trip  |
+| Back/forward cache          | automated, Chromium    | A persisted restore: the same document and Pulse, live listeners, one foreground    |
+| Freeze and resume           | automated, Chromium    | In the cache, and in a hidden tab through the DevTools protocol                     |
+| Another window in front     | run once, by script    | Chrome 159 with a window, on Linux: interaction goes and comes back, phase stays    |
+| Discarding a tab            | not yet verified       | That a discarded page starts over with a new Pulse                                  |
+| Firefox and Safari          | not yet verified       | Every row above that says Chromium                                                  |
 | Physical iOS and Android    | not yet verified       | AppState and focus order on real devices, interruptions, multi-window               |
 
-An unverified tier is unverified, never a passing mock test. Playwright documents that it does not support back/forward cache testing, so a `page.goBack()` test is not restoration evidence: that exercise needs a browser where `pageshow.persisted` is true and the original document survives.
+An unverified tier is unverified, never a passing mock test. Playwright keeps every page visible and switches the back/forward cache off, so `examples/host.spec.ts` starts a Chromium with the cache on and only connects to it. It counts as a restore only because `pageshow.persisted` is true and the document token is the same; a `page.goBack()` that loads the page again is no evidence.
 
 ## Scenario catalog
 
 The specification names 200 scenarios. The tests carry their IDs:
 
 - `C-001` to `C-072`, the core: `src/utils/*.test.ts` and `src/utils/internal/**`.
-- `B-001` to `B-046`, the browser adapter: `src/adapters/browser/**`. `B-047`, a real back/forward cache restore, is a host exercise.
+- `B-001` to `B-046`, the browser adapter: `src/adapters/browser/**`. `B-047`, a real back/forward cache restore, is in `examples/host.spec.ts`.
 - `N-001` to `N-030`, the native adapter: `src/adapters/react-native/**`. `N-031`, device multi-window and credential picker traces, is a host exercise.
 - `R-001` to `R-021`, the framework bindings: `packages/{react,solid,vue,svelte}/src/**`, each rendered on the server and hydrated.
 - `I-001` to `I-011` and `I-017`, integrations: `examples/shared/recipes/**`.

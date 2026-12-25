@@ -117,6 +117,7 @@ export const followFocus = (apply: (focused: boolean | null) => void) => {
 - A visible window that loses focus to another window, the devtools or a native dialog stays `foreground` with `interaction: "unavailable"`.
 - That is a commit, not a transition: `state.subscribe` hears it, `on` does not.
 - Focus moving between controls, or into an iframe, never changes interaction. Only the window's own focus and blur events resample.
+- While something inside an iframe has the focus, the browser tells the page nothing when the user leaves for another window and comes back, so `interaction` can be old there. `phase` stays right. Do not gate anything on `interaction` in a page whose main content is an iframe.
 
 ### Observe another window's document
 
@@ -142,6 +143,7 @@ export const observeFrame = (frame: HTMLIFrameElement) => {
 ```
 
 - `browser({ target })` observes that window's own document, never a parent's.
+- It can start before the frame has loaded. The empty document that every frame begins with leaves then, which is a `background` followed by a `foreground`.
 - The owner of this Pulse disposes it when it removes the frame.
 - The frame must be same-origin: reading a cross-origin frame's document throws, and `start()` turns that into `START_FAILED`.
 

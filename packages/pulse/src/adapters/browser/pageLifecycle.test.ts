@@ -217,7 +217,7 @@ test("B-040 prerender activation enters foreground from a background baseline, w
   expect(entries[0]?.observedAway).toBeNull();
 });
 
-// A new frame starts with an empty document. Its window, and the listeners on it, stay when it loads the real one. Seen in Chromium 159.
+// A new frame starts with an empty document. Its window, and the listeners on it, stay when it loads the real one. The order is the one of Chromium 159.
 const createLoadingFrame = () => {
   const blank = createPage({ focused: false });
   const loaded = createPage({ focused: false });
@@ -234,9 +234,10 @@ const createLoadingFrame = () => {
     blank,
     loaded,
     frame,
+    // The empty document leaves like any other, and hides. `pageshow` belongs to the new one.
     load: () => {
-      // A document without a window is hidden.
-      blank.page.visibility = "hidden";
+      frame.dispatchEvent(new Event("pagehide"));
+      blank.hide();
       frame.document = loaded.document;
       frame.dispatchEvent(new Event("pageshow"));
     },
@@ -251,18 +252,20 @@ test("a frame that is observed before it has loaded is followed into its real do
   pulse.start();
   load();
 
-  expect(log).toEqual(["state foreground/unavailable"]);
-  expect(blank.registrations).toEqual([]);
-
-  loaded.hide();
-  loaded.show();
-
   expect(log).toEqual([
     "state foreground/unavailable",
     "state background/unavailable",
     "background #2",
     "state foreground/unavailable",
     "foreground #3",
+  ]);
+  expect(blank.registrations).toEqual([]);
+
+  loaded.hide();
+
+  expect(log.slice(5)).toEqual([
+    "state background/unavailable",
+    "background #4",
   ]);
 
   pulse.dispose();

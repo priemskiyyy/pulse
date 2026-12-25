@@ -16,8 +16,7 @@ Framework bindings are their own packages: add `@priemskiyyy/pulse-react`,
 `@priemskiyyy/pulse-solid`, `@priemskiyyy/pulse-vue` or
 `@priemskiyyy/pulse-svelte` beside it.
 
-Physical-device behavior and several real
-browser lifecycle scenarios remain unverified. Read the
+Physical devices, Firefox and Safari remain unverified. Read the
 [verification matrix](https://priemskiyyy.github.io/pulse/verification) before
 choosing the platforms your application relies on.
 

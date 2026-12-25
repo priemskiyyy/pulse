@@ -2,10 +2,10 @@ import { defineConfig, devices } from "@playwright/test";
 
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
 
-// Real Chromium against the built examples. Visibility, freeze and the back/forward cache stay manual exercises.
+// Real Chromium against the built examples. `host.spec.ts` brings a browser of its own, where pages really hide, freeze and come back.
 export default defineConfig({
   testDir: ".",
-  testMatch: ["lab.spec.ts", "expo.spec.ts"],
+  testMatch: ["lab.spec.ts", "expo.spec.ts", "host.spec.ts"],
   outputDir: "../.artifacts/example-results",
   fullyParallel: false,
   workers: 1,

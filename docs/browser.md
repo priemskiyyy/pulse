@@ -41,4 +41,4 @@ A `pagehide` never disposes the Pulse: the same document can come back from the 
 
 ## Limits
 
-The adapter reports what the browser reports. Occlusion, the operating system, developer tools and embedding change that. Page visibility says nothing about CSS visibility inside the page. There is no worker, service worker, cross-tab or parent-frame observation. The browser can terminate a page without any final event.
+The adapter reports what the browser reports. Occlusion, the operating system, developer tools and embedding change that. Page visibility says nothing about CSS visibility inside the page. While something inside an iframe has the focus, the window of the page gets no focus event, so after a trip to another window `interaction` can keep its old value until the page's own focus moves or its visibility changes. `phase` is not affected. There is no worker, service worker, cross-tab or parent-frame observation. The browser can terminate a page without any final event.

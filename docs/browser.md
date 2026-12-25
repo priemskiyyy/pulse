@@ -27,7 +27,7 @@ A getter that throws is reported through `onError` after the state it left unkno
 
 ## Listeners
 
-The adapter registers capture-phase listeners for `visibilitychange`, `freeze`, `resume` and `prerenderingchange` on the document, and `focus`, `blur`, `pagehide` and `pageshow` on the window. `pagehide` and `pageshow` set and clear a hold, below; every other event only resamples the document. Focus moving between controls, or into an iframe, never changes interaction: only the window's own focus events resample. It registers no `unload`, `beforeunload`, activity, router or timer listener, and never sets an `on*` handler property. Cleanup removes exactly its own listeners, all of them even when one removal throws, and a setup that throws removes the ones it had added.
+The adapter registers capture-phase listeners for `visibilitychange`, `freeze`, `resume` and `prerenderingchange` on the document, and `focus`, `blur`, `pagehide` and `pageshow` on the window. `pagehide` and `pageshow` set and clear a hold, below; every other event only resamples the document. Focus moving between controls, or into an iframe, never changes interaction: only the window's own focus events resample. It registers no `unload`, `beforeunload`, activity, router or timer listener, and never sets an `on*` handler property. A frame that is observed before it has loaded gets another document later, and the listeners follow it. Cleanup removes exactly its own listeners, all of them even when one removal throws, and a setup that throws removes the ones it had added.
 
 ## pagehide and pageshow
 

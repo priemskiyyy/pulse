@@ -31,16 +31,20 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
   },
   observe: (observer) => {
     const targetWindow = target ?? globalThis.window;
-    const targetDocument = targetWindow.document;
+    let targetDocument = targetWindow.document;
 
     let isClosed = false;
     let isLatched = false;
     let generation = 0;
-    const removals: (() => void)[] = [];
+    let removals: (() => void)[] = [];
 
     const publish = () => {
       if (isClosed) {
         return;
+      }
+
+      if (!isLatched && targetWindow.document !== targetDocument) {
+        moveToDocument(targetWindow.document);
       }
 
       generation += 1;
@@ -106,7 +110,7 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
       removals.push(() => eventTarget.removeEventListener(type, handler, true));
     };
 
-    try {
+    const listenToAll = () => {
       listen(targetDocument, "visibilitychange", publish);
       listen(targetWindow, "focus", handleFocusChange);
       listen(targetWindow, "blur", handleFocusChange);
@@ -115,6 +119,20 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
       listen(targetDocument, "freeze", publish);
       listen(targetDocument, "resume", publish);
       listen(targetDocument, "prerenderingchange", publish);
+    };
+
+    // A new frame starts with an empty document, and keeps its window when it loads the real one.
+    const moveToDocument = (nextDocument: Document) => {
+      const previous = removals;
+
+      removals = [];
+      removeAll(previous);
+      targetDocument = nextDocument;
+      listenToAll();
+    };
+
+    try {
+      listenToAll();
       publish();
     } catch (error) {
       isClosed = true;

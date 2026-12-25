@@ -79,6 +79,9 @@ jobs:
 
       - name: Labs in Firefox and WebKitGTK
         run: xvfb-run -a sh -c "openbox & pnpm test:engines"
+        env:
+          # The bus of the runner has nobody who answers, and WebKitGTK waits for it 25 seconds each time.
+          DBUS_SESSION_BUS_ADDRESS: "disabled:"
 
       - name: Upload results
         uses: actions/upload-artifact@v4

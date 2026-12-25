@@ -25,6 +25,9 @@ import { expect, test, vi } from "vitest";
  */
 const DEPTH = Number.parseInt(process.env.PULSE_DEPTH ?? "4", 10);
 
+/** The orders of the night take a minute each, and longer on a slow machine. */
+const PATIENCE = { timeout: 600_000 };
+
 const expectLaws = (
   history: History,
   findBroken: (life: ReturnType<typeof runHistory>) => string | null,
@@ -36,24 +39,34 @@ const expectLaws = (
   }
 };
 
-test("every order of the nine snapshots keeps the edges and the snapshots", () => {
-  for (const steps of listOrders(EVERY_SNAPSHOT, DEPTH)) {
-    expectLaws(
-      createLife({ steps }),
-      (life) =>
-        findWrongEdge(life) ??
-        findMissedEdge(life) ??
-        findWrongSnapshot(life, life.said) ??
-        findWrongTurn(life),
-    );
-  }
-});
+test(
+  "every order of the nine snapshots keeps the edges and the snapshots",
+  PATIENCE,
+  () => {
+    for (const steps of listOrders(EVERY_SNAPSHOT, DEPTH)) {
+      expectLaws(
+        createLife({ steps }),
+        (life) =>
+          findWrongEdge(life) ??
+          findMissedEdge(life) ??
+          findWrongSnapshot(life, life.said) ??
+          findWrongTurn(life),
+      );
+    }
+  },
+);
 
-test("every order of phases and times gives an away time that is right or null", () => {
-  for (const steps of listOrders(EVERY_MOMENT, DEPTH)) {
-    expectLaws(createLife({ steps }), (life) => findWrongAway(life, life.said));
-  }
-});
+test(
+  "every order of phases and times gives an away time that is right or null",
+  PATIENCE,
+  () => {
+    for (const steps of listOrders(EVERY_MOMENT, DEPTH)) {
+      expectLaws(createLife({ steps }), (life) =>
+        findWrongAway(life, life.said),
+      );
+    }
+  },
+);
 
 const STORIES = [
   ...listOrders([say("foreground"), say("background"), say("unknown")], 3),

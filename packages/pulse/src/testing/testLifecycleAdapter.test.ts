@@ -2,6 +2,7 @@ import { createMockAdapter } from "src/testing/createMockAdapter";
 import { testLifecycleAdapter } from "src/testing/testLifecycleAdapter";
 import type { AdapterConformanceHarness } from "src/testing/types/AdapterConformanceHarness";
 import type { LifecycleAdapter } from "src/types/LifecycleAdapter";
+import type { LifecycleObserver } from "src/types/LifecycleObserver";
 import type { LifecycleState } from "src/types/LifecycleState";
 import { expect, test, vi } from "vitest";
 
@@ -54,7 +55,11 @@ const createHostHarness = (
     adapter: createAdapter(host),
     foreground: () => host.set(FOREGROUND),
     background: () => host.set(BACKGROUND),
-    settle: async () => {},
+    // One macrotask, so every promise that the adapter waits for has settled.
+    settle: () =>
+      new Promise((resolve) => {
+        setTimeout(resolve, 0);
+      }),
     subscriptionCount: () => host.listeners.size,
     disposeHost,
   };
@@ -260,5 +265,101 @@ test("an adapter that reports an error when a second observation opens fails", a
     testLifecycleAdapter(() => createHostHarness(shared)),
   ).rejects.toThrow(
     /keeps observations independent: The adapter reported: adapter: already observed/,
+  );
+});
+
+const expectFailed = async (
+  name: string,
+  observe: (host: ReturnType<typeof createHost>) => LifecycleAdapter["observe"],
+) => {
+  await expect(
+    testLifecycleAdapter(() =>
+      createHostHarness((host) => ({
+        name: "mistaken",
+        available: () => true,
+        observe: observe(host),
+      })),
+    ),
+  ).rejects.toThrow(name);
+};
+
+test("an adapter whose second observation takes the first one over fails", async () => {
+  await expectFailed("keeps observations independent", (host) => {
+    // The mistake: one observer for the adapter, instead of one for each observation.
+    let current: LifecycleObserver | null = null;
+
+    return (observer) => {
+      const listener = (state: LifecycleState) => current?.next(state);
+
+      current = observer;
+      host.listeners.add(listener);
+      observer.next(host.read());
+
+      return () => {
+        host.listeners.delete(listener);
+      };
+    };
+  });
+});
+
+test("an adapter whose repeated cleanup closes another observation fails", async () => {
+  await expectFailed("cleans up idempotently", (host) => {
+    const observers = new Set<LifecycleObserver>();
+    let users = 0;
+
+    const listener = (state: LifecycleState) => {
+      for (const observer of observers) {
+        observer.next(state);
+      }
+    };
+
+    return (observer) => {
+      observers.add(observer);
+      users += 1;
+      host.listeners.add(listener);
+      observer.next(host.read());
+
+      return () => {
+        observers.delete(observer);
+        // The mistake: a repeat counts down once more, for an observation that is still open.
+        users -= 1;
+
+        if (users === 0) {
+          host.listeners.delete(listener);
+        }
+      };
+    };
+  });
+});
+
+test("an adapter whose first snapshot arrives after its cleanup fails", async () => {
+  await expectFailed("stays silent after cleanup", (host) => (observer) => {
+    const listener = (state: LifecycleState) => observer.next(state);
+
+    host.listeners.add(listener);
+
+    // The mistake: nothing stops this one when the observation is closed.
+    queueMicrotask(() => observer.next(host.read()));
+
+    return () => {
+      host.listeners.delete(listener);
+    };
+  });
+});
+
+test("an adapter that reports something without a text fails, and the message says so", async () => {
+  await expectFailed(
+    "adapter: a value without a text",
+    (host) => (observer) => {
+      const listener = (state: LifecycleState) => observer.next(state);
+
+      host.listeners.add(listener);
+      observer.next(host.read());
+      observer.error(Object.create(null));
+
+      return () => {
+        host.listeners.delete(listener);
+      };
+    },
   );
 });

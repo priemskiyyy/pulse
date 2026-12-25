@@ -19,6 +19,19 @@ const assert = (isMet: boolean, message: string) => {
   }
 };
 
+// An adapter can report anything, also a value that has no text.
+const describeError = (error: unknown) => {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  try {
+    return String(error);
+  } catch {
+    return "a value without a text";
+  }
+};
+
 // Every snapshot the adapter reports is checked on its way to the core.
 const inspect = (adapter: LifecycleAdapter) => {
   const invalid: string[] = [];
@@ -51,9 +64,7 @@ const startPulse = (adapter: LifecycleAdapter) => {
   const pulse = new Pulse({
     adapter,
     onError: (error, { origin }) =>
-      errors.push(
-        `${origin}: ${error instanceof Error ? error.message : String(error)}`,
-      ),
+      errors.push(`${origin}: ${describeError(error)}`),
   });
 
   const events: (ForegroundEvent | BackgroundEvent)[] = [];
@@ -199,6 +210,12 @@ const CHECKS: Check[] = [
 
       try {
         await harness.settle();
+        await harness.background();
+        await harness.settle();
+        expectPhase(first.pulse, "background", "a second observation opened");
+        expectPhase(second.pulse, "background", "the host entered background");
+        await harness.foreground();
+        await harness.settle();
         first.pulse.dispose();
         assert(
           harness.subscriptionCount() > before,
@@ -224,14 +241,22 @@ const CHECKS: Check[] = [
     name: "cleans up idempotently",
     run: async (harness) => {
       const before = harness.subscriptionCount();
+      const observer: LifecycleObserver = { next: () => {}, error: () => {} };
+      const cleanup = harness.adapter.observe(observer);
+      const cleanupOther = harness.adapter.observe(observer);
 
-      const cleanup = harness.adapter.observe({
-        next: () => {},
-        error: () => {},
-      });
+      try {
+        cleanup();
+        cleanup();
+        await harness.settle();
+        assert(
+          harness.subscriptionCount() > before,
+          "A repeated cleanup removed the subscriptions of another observation.",
+        );
+      } finally {
+        cleanupOther();
+      }
 
-      cleanup();
-      cleanup();
       await harness.settle();
       assert(
         harness.subscriptionCount() === before,
@@ -255,6 +280,17 @@ const CHECKS: Check[] = [
         next: handleCall,
         error: handleCall,
       };
+
+      // Closed at once, so whatever it still had to deliver comes too late.
+      harness.adapter.observe(observer)();
+      isClosed = true;
+      await harness.settle();
+      assert(
+        lateCalls === 0,
+        "The adapter delivered a pending snapshot after cleanup.",
+      );
+
+      isClosed = false;
 
       const cleanup = harness.adapter.observe(observer);
 
@@ -314,8 +350,7 @@ export const testLifecycleAdapter = async (
 
   if (failures.length > 0) {
     const details = failures.map(
-      ({ name, error }) =>
-        `- ${name}: ${error instanceof Error ? error.message : String(error)}`,
+      ({ name, error }) => `- ${name}: ${describeError(error)}`,
     );
 
     throw new Error(

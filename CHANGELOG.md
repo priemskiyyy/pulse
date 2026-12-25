@@ -7,6 +7,7 @@
 - `dispose()` from inside `now` drops the observation that the time was for. It used to change the last snapshot when a callback was running.
 - What the source says while `now` runs waits behind the observation that the time is for. It used to come first, so an older state could stay.
 - `browser({ target })` follows a frame that is observed before it has loaded into its real document. It used to stay on the empty first one, and told background for good.
+- `testLifecycleAdapter` notices what its checks say: an observation that another one takes over, a repeated cleanup that closes another observation, a first snapshot that comes after the cleanup, and an error without a text. An adapter with one of these mistakes passed before and fails now.
 
 ## @priemskiyyy/pulse-react - Unreleased
 

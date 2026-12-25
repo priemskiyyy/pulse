@@ -77,6 +77,17 @@ const readTimeline = async (page: Page) => {
   return entries.reverse().join("\n");
 };
 
+const expectInOrder = (entries: string, parts: string[]) => {
+  let from = 0;
+
+  for (const part of parts) {
+    const at = entries.indexOf(part, from);
+
+    expect(at, `${part}, in its place in\n${entries}`).not.toBe(-1);
+    from = at + part.length;
+  }
+};
+
 const expectOnePair = async (page: Page) => {
   await expect(timeline(page)).toContainText("Foreground, away about");
   await expect(page.getByLabel("Interaction", { exact: true })).toHaveText(
@@ -106,9 +117,11 @@ test("another tab in front is background, and coming back is one foreground", as
   const entries = await expectOnePair(page);
 
   // The window loses its focus first, so interaction goes before the phase does.
-  expect(entries).toMatch(
-    /foreground \/ available -> foreground \/ unavailable[^]*foreground \/ unavailable -> background \/ unavailable[^]*background \/ unavailable -> foreground/,
-  );
+  expectInOrder(entries, [
+    "foreground / available -> foreground / unavailable",
+    "foreground / unavailable -> background / unavailable",
+    "background / unavailable -> foreground",
+  ]);
   await other.close();
 });
 
@@ -136,16 +149,25 @@ test("a page that comes back from the back/forward cache is the same Pulse and o
   await page.getByRole("link", { name: "Open the second page" }).click();
   await page.waitForURL("**/second.html");
   // A page out of the cache never loads again, so `goBack()` would wait for ever.
-  await page.evaluate(() => history.back()).catch(() => {});
+  await page
+    .evaluate(() => history.back())
+    .catch(() => {
+      // The page is gone before it can answer.
+    });
   await expect(timeline(page)).toContainText("pageshow persisted=true");
 
   const entries = await expectOnePair(page);
 
   expect(await page.getByLabel("Document token").textContent()).toBe(token);
   // The page was frozen in there. Nothing between `pagehide` and `pageshow` may bring it back early.
-  expect(entries).toMatch(
-    /pagehide persisted=true[^]*TransitionBackground[^]*freeze[^]*resume[^]*pageshow persisted=true[^]*TransitionForeground/,
-  );
+  expectInOrder(entries, [
+    "pagehide persisted=true",
+    "TransitionBackground",
+    "freeze",
+    "resume",
+    "pageshow persisted=true",
+    "TransitionForeground",
+  ]);
 });
 
 test("a tab that is frozen in the background and thawed there stays background", async ({

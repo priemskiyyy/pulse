@@ -1,13 +1,33 @@
 # Contributing
 
-Use Node 22.18 or later and the pnpm version pinned in `package.json`.
+Use Node 22.18, 24.11 or 26, or a later one of these lines, and the pnpm version pinned in `package.json`.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm check
 ```
 
-`pnpm check` builds the package, type checks it (the core also without DOM or Node types), lints it, proves the lint rules with probes, checks formatting, validates the skills, compiles every documentation and skill snippet and runs the unit tests. `pnpm check:release` adds the docs site build, the docs checks, the packed-package check, the size budgets, the release metadata and the mutation run. `pnpm test:browser` runs both labs in Chromium with Playwright.
+`pnpm check` runs these side by side, prints one line for each and ends with one that counts them. After `pnpm build`, each also runs alone.
+
+| Command                | Fails when                                                                                                              |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `pnpm lint:typescript` | something does not compile on TypeScript 6 or 7, the core also without DOM or Node types                                |
+| `pnpm lint:eslint`     | a rule of [AGENTS.md](AGENTS.md) is broken                                                                              |
+| `pnpm test:lint`       | a lint rule stopped working                                                                                             |
+| `pnpm test:any`        | a name, a written type or the answer of a function is `any`, also when nobody wrote it                                  |
+| `pnpm test:unit`       | a test fails                                                                                                            |
+| `pnpm verify:snippets` | an example in the documentation or in a skill does not compile                                                          |
+| `pnpm lint:prettier`   | a file is not formatted; `pnpm format` does it                                                                          |
+| `pnpm lint:skills`     | a skill is not valid                                                                                                    |
+| `pnpm test:package`    | a package cannot be packed, installed and used, or an entry reaches another platform. It installs from the npm registry |
+| `pnpm test:size`       | an entry is over its budget                                                                                             |
+| `pnpm build:docs`      | a link inside the documentation leads nowhere                                                                           |
+| `pnpm verify:docs`     | a page breaks a rule of the prose, or a link in any page leads nowhere                                                  |
+| `pnpm verify:release`  | a version, a peer range or the changelog does not fit the release                                                       |
+
+`pnpm check:release` adds `pnpm test:mutation`: it plants the mistakes of `scripts/mutants.mjs` one at a time, and the tests have to notice each. A mistake exists only in what Vitest loads, so no file changes, and `pnpm test:mutation browser` plants only those that name the browser. `pnpm test:browser` runs both labs in Chromium with Playwright.
+
+TypeScript 7 lives in `tools/typescript-7`, beside the 6 that ESLint and the build need. It sees a `.svelte` file only through the content mapper that `packages/svelte/tsconfig.json` names.
 
 ## Layout
 

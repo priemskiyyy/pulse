@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
@@ -12,6 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 
 const workspace = fileURLToPath(new URL("..", import.meta.url));
 const directory = path.join(workspace, "packages/pulse");
@@ -28,6 +29,17 @@ const rootManifest = JSON.parse(
 const manifest = JSON.parse(
   readFileSync(path.join(directory, "package.json"), "utf8"),
 );
+
+const secondCompiler = JSON.parse(
+  readFileSync(path.join(workspace, "tools/typescript-7/package.json"), "utf8"),
+);
+
+// Whoever uses Pulse may still have the last TypeScript 5 that it was built with, or already 7.
+const COMPILERS = {
+  "typescript-5": "5.8.3",
+  "typescript-6": rootManifest.devDependencies.typescript,
+  "typescript-7": secondCompiler.devDependencies.typescript,
+};
 
 const run = (command, args, cwd = consumer) => {
   const result = spawnSync(command, args, {
@@ -286,7 +298,7 @@ try {
 
   write(
     "package.json",
-    `${JSON.stringify({ name: "pulse-consumer", private: true, type: "module", dependencies: pick(["react", "react-dom", "@types/react", "solid-js", "vue", "svelte", "typescript"]) }, null, 2)}\n`,
+    `${JSON.stringify({ name: "pulse-consumer", private: true, type: "module", dependencies: { ...pick(["react", "react-dom", "@types/react", "solid-js", "vue", "svelte"]), ...Object.fromEntries(Object.entries(COMPILERS).map(([name, version]) => [name, `npm:typescript@${version}`])) } }, null, 2)}\n`,
   );
   run("npm", [
     "install",
@@ -382,7 +394,7 @@ try {
     ].join("\n"),
   );
 
-  const compile = (name, file, options) => {
+  const compile = async (name, file, options) => {
     write(
       name,
       `${JSON.stringify(
@@ -401,20 +413,34 @@ try {
         2,
       )}\n`,
     );
-    run("npx", ["tsc", "-p", name]);
+
+    await Promise.all(
+      Object.keys(COMPILERS).map((compiler) =>
+        promisify(execFile)(
+          "node",
+          [`node_modules/${compiler}/bin/tsc`, "-p", name],
+          { cwd: consumer },
+        ).catch((error) => {
+          throw new Error(
+            `${name} does not compile on ${compiler}:\n${error.stdout}`,
+            { cause: error },
+          );
+        }),
+      ),
+    );
   };
 
   for (const [module, moduleResolution] of [
     ["ESNext", "Bundler"],
     ["NodeNext", "NodeNext"],
   ]) {
-    compile("tsconfig.neutral.json", "neutral.ts", {
+    await compile(`tsconfig.neutral.${module}.json`, "neutral.ts", {
       module,
       moduleResolution,
       lib: ["ES2022"],
       types: [],
     });
-    compile("tsconfig.platforms.json", "platforms.tsx", {
+    await compile(`tsconfig.platforms.${module}.json`, "platforms.tsx", {
       module,
       moduleResolution,
       lib: ["ES2022", "DOM"],

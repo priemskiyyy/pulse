@@ -32,8 +32,9 @@ export default defineConfig({
       timeout: 120_000,
     },
     {
+      // Both labs are served from example-react, and Vite allows one preview for each project unless told otherwise.
       command:
-        "pnpm --filter example-expo build && pnpm --filter example-react exec vite preview --outDir ../expo/dist --host 127.0.0.1 --port 4491 --strictPort",
+        "pnpm --filter example-expo build && pnpm --filter example-react exec vite preview --bypass-lock --outDir ../expo/dist --host 127.0.0.1 --port 4491 --strictPort",
       cwd: "..",
       url: "http://127.0.0.1:4491",
       reuseExistingServer: process.env.CI === undefined,

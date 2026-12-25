@@ -61,6 +61,9 @@ jobs:
       - name: Build packages
         run: pnpm build
 
+      - name: Skills
+        run: pnpm lint:skills
+
       # Every copyable fence compiles against the built declarations.
       - name: Snippets
         run: pnpm verify:snippets

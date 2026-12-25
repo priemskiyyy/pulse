@@ -25,7 +25,7 @@ export const UNKNOWN: LifecycleState = {
 
 // A hostile adapter keeps its observer so a test can call it at any time.
 export const createCapturingAdapter = (
-  setup: (observer: LifecycleObserver) => unknown = () => () => {},
+  setup: (observer: LifecycleObserver) => void | (() => void) = () => () => {},
 ) => {
   const observers: LifecycleObserver[] = [];
 
@@ -37,7 +37,7 @@ export const createCapturingAdapter = (
 
       const cleanup = setup(observer);
 
-      return typeof cleanup === "function" ? () => cleanup() : () => {};
+      return typeof cleanup === "function" ? cleanup : () => {};
     },
   };
 

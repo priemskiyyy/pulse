@@ -12,6 +12,7 @@ coverage/
 .artifacts/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+docs/.vitepress/.temp/
 test-results/
 playwright-report/
 

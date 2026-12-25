@@ -75,7 +75,7 @@ test("R-019 usePulse returns the provider's Pulse", () => {
 test("R-020 without a provider, usePulse and a sourceless useLifecycle throw INVALID_CONFIGURATION", () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
 
-  const invalid = expect.objectContaining({
+  const invalid: unknown = expect.objectContaining({
     name: "PulseError",
     code: "INVALID_CONFIGURATION",
   });

@@ -15,7 +15,7 @@
     "./ui/types/*": "./ui/types/*.ts"
   },
   "scripts": {
-    "lint:typescript": "tsc --noEmit -p ."
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit"
   },
   "dependencies": {
     "@priemskiyyy/pulse": "workspace:*",

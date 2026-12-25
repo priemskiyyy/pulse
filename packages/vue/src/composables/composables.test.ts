@@ -136,7 +136,7 @@ test("R-019 a passed source wins over the provider's Pulse", () => {
 });
 
 test("R-020 without a provider, usePulse and a sourceless useLifecycle throw INVALID_CONFIGURATION", () => {
-  const invalid = expect.objectContaining({
+  const invalid: unknown = expect.objectContaining({
     name: "PulseError",
     code: "INVALID_CONFIGURATION",
   });

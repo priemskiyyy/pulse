@@ -5,6 +5,7 @@ import { createTestClock } from "src/testing/createTestClock";
 import type { BackgroundEvent } from "src/types/BackgroundEvent";
 import type { ForegroundEvent } from "src/types/ForegroundEvent";
 import type { LifecycleState } from "src/types/LifecycleState";
+import type { PulseDiagnostic } from "src/types/PulseDiagnostic";
 import { Pulse } from "src/utils/Pulse";
 import {
   BACKGROUND,
@@ -90,7 +91,7 @@ test("C-028 an observed departure and entry pair their times", () => {
 
 test("C-029 a duplicate snapshot notifies nothing and keeps identity and sequence", () => {
   const mock = createMockAdapter({ initial: FOREGROUND });
-  const onDiagnostic = vi.fn();
+  const onDiagnostic = vi.fn<(diagnostic: PulseDiagnostic) => void>();
   const pulse = new Pulse({ adapter: mock.adapter, onDiagnostic });
   const log = recordDelivery(pulse);
 

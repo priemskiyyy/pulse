@@ -187,6 +187,8 @@ export default tseslint.config(
       "**/node_modules/**",
       "**/.svelte-kit/**",
       ".artifacts/**",
+      // VitePress writes it during a build, and pnpm check lints at the same time.
+      "docs/.vitepress/.temp/**",
       "tasks/**",
     ],
   },

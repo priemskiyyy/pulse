@@ -1,5 +1,11 @@
 packages:
   - packages/*
+  - tools/*
   - examples/*
+
+# A release younger than a day is not installed, so a compromised publish has
+# time to be caught before it reaches this workspace.
+minimumReleaseAge: 1440
+
 allowBuilds:
   esbuild: true

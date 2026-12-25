@@ -38,7 +38,7 @@ jobs:
           - node: "22.18.0"
             react: "18.3.1"
           - node: "24"
-            react: "19.2.8"
+            react: "19.3.0"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,6 +65,9 @@ jobs:
 
       - name: Lint rule probes
         run: pnpm test:lint
+
+      - name: No inferred any
+        run: pnpm test:any
 
       # Every host is faked in process, so the whole suite runs here with no
       # browser, no device and no credentials.

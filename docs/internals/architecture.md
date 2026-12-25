@@ -36,13 +36,13 @@ The queue drains while running and not already draining, so an observation made 
 
 `packages/pulse/src/laws` checks the core and both adapters against what the documentation says, not against the code. Nothing in it ships.
 
-| Law                                                                                                                    | Checked by                      |
-| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| `foreground` and `background` come only between two known phases that differ, and each of these crossings is told once | `edges.oracle.property.test.ts` |
-| Unknown never becomes a known value by itself, and an absence is timed only when both ends of it were observed         | `away.oracle.property.test.ts`  |
-| What comes in while something is told waits for its turn: nothing is lost, nothing is told twice, and the order stays  | `turns.oracle.property.test.ts` |
-| After `dispose()` nothing is told, wherever it was called from, and the source is let go exactly once                  | `end.oracle.property.test.ts`   |
-| Two Pulses on one page or one phone both say what the host says, and an ended one leaves no listener and says nothing  | `page.tear.ts`, `phone.tear.ts` |
+| Law                                                                                                                                            | Checked by                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| `foreground` and `background` come only between two known phases that differ, and each of these crossings is told once                         | `edges.oracle.property.test.ts` |
+| Unknown never becomes a known value by itself, and an absence is timed only when both ends of it were observed                                 | `away.oracle.property.test.ts`  |
+| What comes in while something is told waits for its turn: nothing is lost, nothing is told twice, and the order stays                          | `turns.oracle.property.test.ts` |
+| After `dispose()` nothing is told, wherever it was called from, and the source is let go exactly once                                          | `end.oracle.property.test.ts`   |
+| Two Pulses on one page or one phone both say what the host says, and an ended one leaves no listener, says nothing and keeps its last snapshot | `page.tear.ts`, `phone.tear.ts` |
 
 The first four compare the real Pulse with `truth/foldHistory.ts`: a plain loop over the list of what the source said, written from the documentation, that uses no code of Pulse. It is short enough to be read at once, and it is the first place to look at when the two disagree: the checker can be wrong too. `orders.test.ts` needs no such fold. It plays every order of a few steps and checks the laws on what was told.
 

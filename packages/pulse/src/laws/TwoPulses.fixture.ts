@@ -11,7 +11,10 @@ import type { LifecycleAdapter } from "src/types/LifecycleAdapter";
 import { Pulse } from "src/utils/Pulse";
 import { PulseError } from "src/utils/PulseError";
 
-type Tenant = Pick<Seat, "life" | "round" | "startedAt" | "lastEvent"> & {
+type Tenant = Pick<
+  Seat,
+  "life" | "round" | "startedAt" | "lastEvent" | "lastState"
+> & {
   pulse: Pulse;
   commits: number;
 };
@@ -46,6 +49,7 @@ export class TwoPulses<TEvent> {
       round,
       startedAt: 0,
       lastEvent: null,
+      lastState: null,
       commits: 0,
       pulse: new Pulse({
         adapter: this.#adapter,
@@ -131,6 +135,12 @@ export class TwoPulses<TEvent> {
       const tenant = this.#tenants[who];
 
       tenant.life = "over";
+
+      // The first end counts, and a second one changes nothing.
+      if (tenant.lastState === null) {
+        tenant.lastState = tenant.pulse.state.get();
+      }
+
       tenant.pulse.dispose();
     },
     renew: (who) => {
@@ -178,7 +188,8 @@ export class TwoPulses<TEvent> {
   }
 
   #read(who: Who) {
-    const { life, round, startedAt, lastEvent, pulse } = this.#tenants[who];
+    const { life, round, startedAt, lastEvent, lastState, pulse } =
+      this.#tenants[who];
 
     const seat: Seat = {
       who,
@@ -186,6 +197,7 @@ export class TwoPulses<TEvent> {
       round,
       startedAt,
       lastEvent,
+      lastState,
       ...pulse.state.get(),
     };
 

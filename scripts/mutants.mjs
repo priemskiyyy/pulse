@@ -193,6 +193,13 @@ export const mutants = [
   },
   {
     file: `${source}/utils/Pulse.ts`,
+    find: '    this.#ownership = { state: "DISPOSED" };\n    this.#queue = [];',
+    replace:
+      '    this.#ownership = { state: "DISPOSED" };\n    this.#timeline = INITIAL_TIMELINE;\n    this.#queue = [];',
+    describes: "an end that forgets the last snapshot",
+  },
+  {
+    file: `${source}/utils/Pulse.ts`,
     find: '    this.#queue = [];\n    this.#clearListeners();\n\n    if (ownership.state !== "RUNNING") {',
     replace:
       '    this.#queue = [];\n\n    if (ownership.state !== "RUNNING") {',

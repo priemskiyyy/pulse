@@ -31,4 +31,6 @@ export type Seat = LifecycleState & {
   round: number;
   startedAt: number;
   lastEvent: Transition | null;
+  /** What it said when it ended, and null before that. */
+  lastState: LifecycleState | null;
 };

@@ -41,21 +41,22 @@ export const checkSeats = ({
   }
 
   for (const seat of seats) {
+    const { life, phase, interaction, lastState } = seat;
+
+    // One that ended from inside its own state listener has crossed, and tells it to nobody anymore.
+    if (life === "over") {
+      expect(lastState, "an-ended-one-stays-as-it-was").toEqual({
+        phase,
+        interaction,
+      });
+      continue;
+    }
+
     const past = before.find(
       ({ who, round }) => who === seat.who && round === seat.round,
     );
 
     if (past === undefined) {
-      continue;
-    }
-
-    if (past.life === "over") {
-      expect(seat, "an-ended-one-stays-as-it-was").toEqual(past);
-      continue;
-    }
-
-    // One that ended from inside its own state listener has crossed, and tells it to nobody anymore.
-    if (seat.life === "over") {
       continue;
     }
 

@@ -186,44 +186,15 @@ test("a tab that is frozen in the background and thawed there stays background",
   await other.close();
 });
 
-const FRAME_PAGE = `<!doctype html><title>frame</title>
-<script type="module">
-  import { Pulse } from "/pulse/index.js";
-  import { browser } from "/pulse/browser.js";
-
-  const frame = document.createElement("iframe");
-
-  frame.src = "/slow.html";
-  document.body.append(frame);
-
-  // Still the empty document that every frame starts with.
-  const pulse = new Pulse({ adapter: browser({ target: frame.contentWindow }) });
-
-  pulse.start();
-
-  let isLoaded = false;
-
-  const show = () => {
-    if (isLoaded) {
-      document.title = \`loaded: \${pulse.state.get().phase}\`;
-    }
-  };
-
-  // The frame gets its pageshow after this.
-  frame.addEventListener("load", () => {
-    isLoaded = true;
-    show();
-  });
-  pulse.state.subscribe(show);
-</script>`;
-
 test("a frame that is observed before it has loaded is foreground once it has", async ({
   host: { context },
 }) => {
   const page = await context.newPage();
 
   await page.route("**/frame.html", (route) =>
-    route.fulfill({ contentType: "text/html", body: FRAME_PAGE }),
+    route.fulfill({
+      path: fileURLToPath(new URL("pages/frame.html", import.meta.url)),
+    }),
   );
   await page.route("**/slow.html", async (route) => {
     await new Promise((resolve) => {

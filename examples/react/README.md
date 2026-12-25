@@ -21,7 +21,7 @@ The page walks through four sections, each with a "Try this" hint:
 
 ## Manual exercises
 
-`examples/host.spec.ts` does 1, 3, 4 and a freeze in Chromium. In any other browser they stay manual, and so does what a person sees. Export the trace after each one and record the browser, its version and the operating system.
+`examples/host.spec.ts` does 1, 3, 4 and a freeze in Chromium, and `examples/engines.spec.ts` does 1 to 4 in Firefox and WebKitGTK. In Safari they stay manual, and so does what a person sees. Export the trace after each one and record the browser, its version and the operating system.
 
 1. Switch to another tab and back: background, then foreground and one refresh.
 2. Focus another window while the page stays visible: interaction unavailable, phase foreground.

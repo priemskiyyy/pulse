@@ -58,3 +58,31 @@ jobs:
           name: example-results
           path: .artifacts/example-results
           retention-days: 7
+
+  engines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      # The runner brings Firefox and geckodriver. Without a window manager no window can be in front of another.
+      - name: Install WebKitGTK and a screen
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y webkit2gtk-driver openbox xdotool xvfb
+
+      - name: Labs in Firefox and WebKitGTK
+        run: xvfb-run -a sh -c "openbox & pnpm test:engines"
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: engine-results
+          path: .artifacts/engine-results
+          retention-days: 7

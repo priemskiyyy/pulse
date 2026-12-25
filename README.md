@@ -93,9 +93,9 @@ Every package is ESM only, side-effect free and typed. The core has no dependenc
 
 `0.1.0` is the first stable release.
 The automated checks cover the runtime, adapter mappings, framework bindings,
-package installation, native bundles, and tabs, freezing and the back/forward
-cache in a real Chromium. Physical iOS and Android devices, Firefox, Safari and
-discarded tabs still need platform verification. See the
+package installation, native bundles, and tabs, windows and the back/forward
+cache in a real Chromium, Firefox and WebKitGTK. Safari and physical iOS and
+Android devices still need platform verification. See the
 [verification matrix](https://priemskiyyy.github.io/pulse/verification) for the
 evidence and the remaining exercises.
 

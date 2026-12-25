@@ -32,7 +32,8 @@
     "verify:snippets": "node scripts/verify-snippets.mjs",
     "build:docs": "vitepress build docs && node scripts/build-demo.mjs",
     "dev:docs": "vitepress dev docs",
-    "test:browser": "pnpm build && playwright test -c examples/playwright.config.ts"
+    "test:browser": "pnpm build && playwright test -c examples/playwright.config.ts",
+    "test:engines": "pnpm build && pnpm --filter example-react build && playwright test -c examples/engines.config.ts"
   },
   "devDependencies": {
     "@anomaly/tear": "0.4.0",

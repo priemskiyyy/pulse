@@ -4,32 +4,36 @@ description: "What the automated tests prove about Pulse, what they cannot, and 
 
 # Verification
 
-A green test run proves the core's rules, the adapters' mappings against fakes, and what one version of Chromium really does. It does not prove what another browser or a device delivers.
+A green test run proves the core's rules, the adapters' mappings against fakes, and what Chromium, Firefox and WebKitGTK really do on Linux. It does not prove what Safari or a device delivers.
 
 ## Evidence tiers
 
-| Tier                        | Status                 | What it establishes                                                                 |
-| --------------------------- | ---------------------- | ----------------------------------------------------------------------------------- |
-| Core and model tests        | automated              | Snapshots, transitions, timing, ordering, reentrancy, ownership, error containment  |
-| Generated traces            | automated, fixed seeds | The runtime agrees with an independent oracle; metamorphic properties hold          |
-| The laws of the core        | automated, any seed    | Whole lives of a Pulse agree with a fold of what the source said, in every order    |
-| Two Pulses on one host      | automated, any seed    | Both agree with a page or a phone while each starts or ends inside the other        |
-| Mutation tests              | automated              | Every silent rule is defended by a test that goes red when it is weakened           |
-| Browser adapter on jsdom    | automated              | Mapping, listener registration and cleanup, the pagehide latch, sampling races      |
-| Native adapter on a fake    | automated              | iOS and Android mapping, Android focus evidence, baseline races, cleanup            |
-| React on jsdom and a server | automated              | Passive subscriptions, Strict Mode, source replacement, server render, hydration    |
-| Packed tarball consumer     | automated              | Exports, declarations without DOM or Node types, platform isolation, Node smoke run |
-| Browser lab in Chromium     | automated              | A real page load, ordinary back navigation, disposal, the Expo web build            |
-| Expo native bundles         | automated              | Metro resolves the React Native entry for iOS and Android                           |
-| Tab switch and minimizing   | automated, Chromium    | Visibility and focus as the browser changes them, one pair of events for each trip  |
-| Back/forward cache          | automated, Chromium    | A persisted restore: the same document and Pulse, live listeners, one foreground    |
-| Freeze and resume           | automated, Chromium    | In the cache, and in a hidden tab through the DevTools protocol                     |
-| Another window in front     | run once, by script    | Chrome 159 with a window, on Linux: interaction goes and comes back, phase stays    |
-| Discarding a tab            | not yet verified       | That a discarded page starts over with a new Pulse                                  |
-| Firefox and Safari          | not yet verified       | Every row above that says Chromium                                                  |
-| Physical iOS and Android    | not yet verified       | AppState and focus order on real devices, interruptions, multi-window               |
+| Tier                          | Status                           | What it establishes                                                                               |
+| ----------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Core and model tests          | automated                        | Snapshots, transitions, timing, ordering, reentrancy, ownership, error containment                |
+| Generated traces              | automated, fixed seeds           | The runtime agrees with an independent oracle; metamorphic properties hold                        |
+| The laws of the core          | automated, any seed              | Whole lives of a Pulse agree with a fold of what the source said, in every order                  |
+| Two Pulses on one host        | automated, any seed              | Both agree with a page or a phone while each starts or ends inside the other                      |
+| Mutation tests                | automated                        | Every silent rule is defended by a test that goes red when it is weakened                         |
+| Browser adapter on jsdom      | automated                        | Mapping, listener registration and cleanup, the pagehide latch, sampling races                    |
+| Native adapter on a fake      | automated                        | iOS and Android mapping, Android focus evidence, baseline races, cleanup                          |
+| React on jsdom and a server   | automated                        | Passive subscriptions, Strict Mode, source replacement, server render, hydration                  |
+| Packed tarball consumer       | automated                        | Exports, declarations without DOM or Node types, platform isolation, Node smoke run               |
+| Browser lab in Chromium       | automated                        | A real page load, ordinary back navigation, disposal, the Expo web build                          |
+| Expo native bundles           | automated                        | Metro resolves the React Native entry for iOS and Android                                         |
+| Tab switch                    | automated, all three             | Visibility and focus as the browser changes them, one pair of events for each trip                |
+| Minimizing a window           | automated, all three             | The same, for a window that goes down and comes back                                              |
+| Back/forward cache            | automated, all three             | A persisted restore: the same document and Pulse, live listeners, one foreground                  |
+| Freeze and resume             | automated, Chromium              | In the cache, and in a hidden tab through the DevTools protocol                                   |
+| Another window in front       | automated, Firefox and WebKitGTK | Interaction goes and comes back, phase stays, no event. Chromium 159 did the same once, by script |
+| A frame that is still loading | automated, all three             | The adapter follows the frame to its real document                                                |
+| Discarding a tab              | run once, by script              | Chromium 159: the page starts over with a new Pulse, foreground and without an event              |
+| Safari                        | not yet verified                 | Every row above that names a browser. WebKitGTK has its engine, not its windows                   |
+| Physical iOS and Android      | not yet verified                 | AppState and focus order on real devices, interruptions, multi-window                             |
 
 An unverified tier is unverified, never a passing mock test. Playwright keeps every page visible and switches the back/forward cache off, so `examples/host.spec.ts` starts a Chromium with the cache on and only connects to it. It counts as a restore only because `pageshow.persisted` is true and the document token is the same; a `page.goBack()` that loads the page again is no evidence.
+
+"All three" are Chromium, Firefox and WebKitGTK. `examples/engines.spec.ts` drives the last two through their own drivers, because the builds that Playwright brings keep every page visible too. The tabs and the windows change as they do for a person: by the keyboard and by the window manager.
 
 ## Scenario catalog
 

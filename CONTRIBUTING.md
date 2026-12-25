@@ -16,6 +16,7 @@ pnpm check
 | `pnpm test:lint`       | a lint rule stopped working                                                                                             |
 | `pnpm test:any`        | a name, a written type or the answer of a function is `any`, also when nobody wrote it                                  |
 | `pnpm test:unit`       | a test fails                                                                                                            |
+| `pnpm test:oracles`    | the core breaks one of the [laws](docs/internals/architecture.md#the-laws)                                              |
 | `pnpm verify:snippets` | an example in the documentation or in a skill does not compile                                                          |
 | `pnpm lint:prettier`   | a file is not formatted; `pnpm format` does it                                                                          |
 | `pnpm lint:skills`     | a skill is not valid                                                                                                    |
@@ -25,7 +26,7 @@ pnpm check
 | `pnpm verify:docs`     | a page breaks a rule of the prose, or a link in any page leads nowhere                                                  |
 | `pnpm verify:release`  | a version, a peer range or the changelog does not fit the release                                                       |
 
-`pnpm check:release` adds `pnpm test:mutation`: it plants the mistakes of `scripts/mutants.mjs` one at a time, and the tests have to notice each. A mistake exists only in what Vitest loads, so no file changes, and `pnpm test:mutation browser` plants only those that name the browser. `pnpm test:browser` runs both labs in Chromium with Playwright.
+`pnpm check:release` adds `pnpm test:mutation`: it plants the mistakes of `scripts/mutants.mjs` one at a time, and the tests have to notice each. A mistake exists only in what Vitest loads, so no file changes, and `pnpm test:mutation browser` plants only those that name the browser. `pnpm test:browser` runs both labs in Chromium with Playwright. `pnpm test:tear` plays stories of two Pulses on one page and on one phone, and needs [Bun](https://bun.sh). CI runs all of them, and the long versions at night.
 
 `pnpm lint:canon` runs the shared rules of Canon from a built checkout, named by `ASSAY_CANON`. It is not part of `pnpm check`, because Canon is private. Read what `--fix` did: two of its rewrites are switched off in `scripts/lint-canon.mjs`, because one would break older Hermes engines.
 
@@ -37,7 +38,7 @@ TypeScript 7 lives in `tools/typescript-7`, beside the 6 that ESLint and the bui
 - `src/types/` holds one public type per file; `src/types/internal/` the ones no entry exports.
 - `src/utils/` holds the core: `Pulse.ts`, `PulseError.ts`, `constants/` and `internal/` for the intake, the reducer and error reporting.
 - `src/adapters/<name>/` holds one adapter: its factory, its tests and fixture, and its own `types/`, `utils/` and `utils/constants/`.
-- `packages/react` is `@priemskiyyy/pulse-react` `packages/solid` is `@priemskiyyy/pulse-solid` and `packages/vue` is `@priemskiyyy/pulse-vue` and `packages/svelte` is `@priemskiyyy/pulse-svelte`: `context/` holds the provider, `hooks/`, `primitives/`, `composables/` or `utilities/` the rest. The Svelte binding imports by relative path, since `svelte-package` rewrites no aliases. `src/testing/` the mock adapter, the test clock and the conformance suite.
+- `packages/react` is `@priemskiyyy/pulse-react`, `packages/solid` is `@priemskiyyy/pulse-solid` and `packages/vue` is `@priemskiyyy/pulse-vue` and `packages/svelte` is `@priemskiyyy/pulse-svelte`: `context/` holds the provider, `hooks/`, `primitives/`, `composables/` or `utilities/` the rest. The Svelte binding imports by relative path, since `svelte-package` rewrites no aliases. `src/testing/` the mock adapter, the test clock and the conformance suite.
 - `*.contracts.ts` files are type checked and never run: they pin the public types, with `@ts-expect-error` negatives.
 - `examples/shared` holds the lab both example apps share and the compiled integration recipes; `examples/react` and `examples/expo` the apps for exercising real hosts.
 
@@ -52,6 +53,8 @@ An adapter is a plain `{ name, available, observe }` that never imports its plat
 ## Testing
 
 Tests sit beside the source as `<Source>.test.ts`, as flat `test()` calls named for the invariant, with the spec's scenario ID (`C-`, `B-`, `N-`, `R-`) when there is one. Watch a new test fail before trusting it: break the code on purpose. Interleavings are driven by reentrancy and a manual clock, never by sleeping.
+
+The laws live in `packages/pulse/src/laws`: what has to be true for every story, checked against a simple truth that is written from the documentation. A change of what Pulse tells changes the documentation first, then `truth/`, and the code last. Never make a law weaker to get a green run.
 
 ## Documentation
 

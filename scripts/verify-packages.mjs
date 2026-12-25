@@ -195,7 +195,7 @@ try {
     `Unexpected packed files: ${files.join(", ")}`,
   );
   assert(
-    !files.some((file) => /\.(?:test|fixture|contracts)\./.test(file)),
+    !files.some((file) => /\.(?:test|fixture|contracts|tear)\./.test(file)),
     "Test files were packed.",
   );
 
@@ -271,7 +271,7 @@ try {
       );
       assert(
         !bindingFiles.some((file) =>
-          /\.(?:test|fixture|contracts)\./.test(file),
+          /\.(?:test|fixture|contracts|tear)\./.test(file),
         ),
         `${bindingManifest.name} packed test files.`,
       );

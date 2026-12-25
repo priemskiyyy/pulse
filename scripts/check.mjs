@@ -6,6 +6,7 @@ import { workspace } from "./packages.mjs";
 // None reads what another one writes, so they can run at once. The longest ones start first.
 const CHECKS = [
   "test:unit",
+  "test:oracles",
   "test:package",
   "lint:typescript",
   "test:any",

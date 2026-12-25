@@ -1,5 +1,4 @@
 import { JSDOM } from "jsdom";
-import { vi } from "vitest";
 
 type Registration = {
   target: "window" | "document";
@@ -38,35 +37,37 @@ export const createPage = ({
     const add = target.addEventListener.bind(target);
     const remove = target.removeEventListener.bind(target);
 
-    vi.spyOn(target, "addEventListener").mockImplementation(
-      (type, listener, options) => {
-        registrations.push({
-          target: name,
-          type,
-          listener,
-          capture: options === true,
-        });
-        add(type, listener, options);
-      },
-    );
+    target.addEventListener = (
+      ...[type, listener, options]: Parameters<EventTarget["addEventListener"]>
+    ) => {
+      registrations.push({
+        target: name,
+        type,
+        listener,
+        capture: options === true,
+      });
+      add(type, listener, options);
+    };
 
-    vi.spyOn(target, "removeEventListener").mockImplementation(
-      (type, listener, options) => {
-        const index = registrations.findIndex(
-          (registration) =>
-            registration.target === name &&
-            registration.type === type &&
-            registration.listener === listener &&
-            registration.capture === (options === true),
-        );
+    target.removeEventListener = (
+      ...[type, listener, options]: Parameters<
+        EventTarget["removeEventListener"]
+      >
+    ) => {
+      const index = registrations.findIndex(
+        (registration) =>
+          registration.target === name &&
+          registration.type === type &&
+          registration.listener === listener &&
+          registration.capture === (options === true),
+      );
 
-        if (index >= 0) {
-          registrations.splice(index, 1);
-        }
+      if (index >= 0) {
+        registrations.splice(index, 1);
+      }
 
-        remove(type, listener, options);
-      },
-    );
+      remove(type, listener, options);
+    };
   };
 
   track("window", window);

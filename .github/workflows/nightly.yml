@@ -1,0 +1,43 @@
+name: nightly
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 2 * * *"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+jobs:
+  # What takes minutes, which is too long for every push.
+  laws:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Every order of events, two longer
+        run: pnpm test:orders
+        env:
+          PULSE_DEPTH: "6"
+
+      - name: More stories of two Pulses on one host
+        run: pnpm test:tear
+        env:
+          PULSE_RUNS: "5000"
+
+      - name: The mistakes that the tests have to notice
+        run: pnpm test:mutation

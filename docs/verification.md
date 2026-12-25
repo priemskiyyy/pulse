@@ -12,6 +12,8 @@ A green test run proves the core's rules and the adapters' mappings against fake
 | --------------------------- | ---------------------- | ----------------------------------------------------------------------------------- |
 | Core and model tests        | automated              | Snapshots, transitions, timing, ordering, reentrancy, ownership, error containment  |
 | Generated traces            | automated, fixed seeds | The runtime agrees with an independent oracle; metamorphic properties hold          |
+| The laws of the core        | automated, any seed    | Whole lives of a Pulse agree with a fold of what the source said, in every order    |
+| Two Pulses on one host      | automated, any seed    | Both agree with a page or a phone while each starts or ends inside the other        |
 | Mutation tests              | automated              | Every silent rule is defended by a test that goes red when it is weakened           |
 | Browser adapter on jsdom    | automated              | Mapping, listener registration and cleanup, the pagehide latch, sampling races      |
 | Native adapter on a fake    | automated              | iOS and Android mapping, Android focus evidence, baseline races, cleanup            |

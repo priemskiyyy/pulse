@@ -320,39 +320,39 @@
       ]
     },
     "source:scripts/verify-packages.mjs": {
-      "fingerprint": "bd524870498ff9af2c84d93d5fbdbaf9e3872e06bc6090cc4debcdcd59fb1e6c",
+      "fingerprint": "4aa4f0f17962cc79ffeaa4d116419c97ce27771a538479181999d1da7e82b1b7",
       "snapshot": {
-        "scripts/verify-packages.mjs": "89ff3e64d48b203f921300e7a3c0c2f9bab62c76cfd33909868ecb1b53879084"
+        "scripts/verify-packages.mjs": "29404e6e784864187052c7fcd9c3952a19faeef008de210f8c3cd08921801003"
       },
-      "head": "4855b4fe83dc76779292270d37324363d55cd9eb",
-      "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
       "evidence": [
-        "Changed: scripts/verify-packages.mjs at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: scripts/verify-packages.mjs at 7ace388c93c5ef88e69e3123c41caae25ea72259"
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "7d61a6985624a6264a0e61d9ff44af416b617b89b70c408418d2c013be232f8d",
+      "fingerprint": "3981cbfe36726017f4ee8077dab38d737cb59f9701aa781ea7beeac8ee55ac69",
       "snapshot": {
-        "CONTRIBUTING.md": "1cea6ad5fb32552aaa30c5783d6309002f88e3d78aab351a9e97a646652ca180"
+        "CONTRIBUTING.md": "45ed86a72acf0b4a96dc8b310162e6c5c61bf7182e6cb3152c52e07cb3d4d8d7"
       },
-      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
       "outcome": "no-change",
-      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+        "Changed: CONTRIBUTING.md at 7ace388c93c5ef88e69e3123c41caae25ea72259"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
-      "fingerprint": "9add05226ac7f2df2f26cd645286f18068eff76b379f10ee3ca95fda2afc02d7",
+      "fingerprint": "8c72c821bd6316041ed418c5ee726b622c7d14935f7bebd88a46f48879aced3f",
       "snapshot": {
-        ".github/workflows/docs.test.yml": "57faefc50b6306e74c0149bbf2ebe48a09322dfa8514f931061c323334923b60"
+        ".github/workflows/docs.test.yml": "1b56cb9dfbc8b5ccd789c6c8d9875889e7361ffbe95cca8b0087ff6495dd326a"
       },
-      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
       "outcome": "no-change",
-      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
       "evidence": [
-        "Changed: .github/workflows/docs.test.yml at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+        "Changed: .github/workflows/docs.test.yml at 7ace388c93c5ef88e69e3123c41caae25ea72259"
       ]
     },
     "source:scripts/snippets.components.d.ts": {
@@ -449,6 +449,318 @@
       "reason": "Release tooling: the tag parser strips only a whole version. No skill covers releasing.",
       "evidence": [
         "Changed: scripts/verify-release.mjs at f1fc4b69bbf49a463c2ff58a0f42e6550a4e127f"
+      ]
+    },
+    "source:.github/workflows/packages.test.yml": {
+      "fingerprint": "4faae1f093cb483a8921f984cda6a8cba9c3b65d97cfe6bbb2e6da7dfba43a1b",
+      "snapshot": {
+        ".github/workflows/packages.test.yml": "a2514935e1916897b11d7b3363bb3bdcd09f405face977b89c0570d93ef4fc2e"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: .github/workflows/packages.test.yml at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:.gitignore": {
+      "fingerprint": "c4094de3549b0b18a41dbadfd10bdeaa01a6ebca434ad7c5a212e40f717ef466",
+      "snapshot": {
+        ".gitignore": "d55062efa4f8d65aca079aa9c9d0502d2dbd411455a31411b57766d2ebb4e18c"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: .gitignore at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:.prettierignore": {
+      "fingerprint": "440c28f6badec7febad4b5dfa829d46720106f97700b4ec4d1b1936ed88ab4c9",
+      "snapshot": {
+        ".prettierignore": "3e85045e6b352eea0b7c0ec439a27f41f09e1c6fd91116dbe3839c313756a324"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: .prettierignore at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:eslint.config.js": {
+      "fingerprint": "6265700710805b7f4f9673be6995ca8cd463fbf1f76ea77d76d98be8f9cf21af",
+      "snapshot": {
+        "eslint.config.js": "cfdfec58b426820f2aa04797f0e8493b31bb5314e02ffcc077404783ec8b2ae8"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: eslint.config.js at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:examples/expo/tsconfig.json": {
+      "fingerprint": "b6f4cf6163d3c1865b9ab7c53e3c75b73d9c1fcc670704e7e7f714709b0af904",
+      "snapshot": {
+        "examples/expo/tsconfig.json": "9fdd13e67c7f4182d11bc719c491c01b44043e8018b23498cb99f573b0c6382d"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: examples/expo/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:examples/playwright.config.ts": {
+      "fingerprint": "2f8242d4701397018e5f0c3b5473efade481c05416b807b8f72147bec5e5a728",
+      "snapshot": {
+        "examples/playwright.config.ts": "aea0a2ac86ac1bbd829bff8c5c272c1501060adf744ca0cfeb28499855ff4a93"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: examples/playwright.config.ts at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:examples/react/tsconfig.json": {
+      "fingerprint": "5c31641b1c5163b7ba85eeadf6b9c1d1e150ec477933a84adcab9059fc3611df",
+      "snapshot": {
+        "examples/react/tsconfig.json": "4a0178a5affe06d8e6762da36e4f7086f077f2492ca1faae6cc881dbc86fa014"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: examples/react/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:examples/shared/tsconfig.json": {
+      "fingerprint": "f0f686d2b741ccceda7fb45e4188f3ff9e5ba37d891087d79d39a1add8e1af16",
+      "snapshot": {
+        "examples/shared/tsconfig.json": "1faabcfa3a016d79e90a9945d5bfaade38a1654fbeb9c1f1633fe36a536518b8"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: examples/shared/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/pulse/src/utils/Pulse.fixture.ts": {
+      "fingerprint": "8ab3cc982b63a75b7daf7897e7e37d2b8e063022da365e5e4dc9417f2a0c7dba",
+      "snapshot": {
+        "packages/pulse/src/utils/Pulse.fixture.ts": "e9cdef471965d7e486958dfe703d4b404a6973f25aba8dda3bf1cf6959792a94"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/Pulse.fixture.ts at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/pulse/src/utils/transitions.test.ts": {
+      "fingerprint": "8ddb8255b0db671e129a6092e43089d37990c56c0286de4ae0c2b0c4e05a450c",
+      "snapshot": {
+        "packages/pulse/src/utils/transitions.test.ts": "c1529b928f020f57006cb2a2230b853185a441523522af860af69d189352231c"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/transitions.test.ts at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/pulse/tsconfig.json": {
+      "fingerprint": "63108e29ceb9d526ca575ca823cb5287b92e7fe8079ac49b6e37d473bf4ea904",
+      "snapshot": {
+        "packages/pulse/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/pulse/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/react/src/context/PulseProvider.test.tsx": {
+      "fingerprint": "ae73072c91b421d30c71acfda7431165c391f2632891422df0bae4d384a8835a",
+      "snapshot": {
+        "packages/react/src/context/PulseProvider.test.tsx": "e1cb207371dede6459935b592865ac623d30609ed87163a0d74eead9b69cb053"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/react/src/context/PulseProvider.test.tsx at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/react/tsconfig.json": {
+      "fingerprint": "56a4df9f342e3c1a0efd5f05167a66725e0e70d3e1dd80419233e1610d49c0e2",
+      "snapshot": {
+        "packages/react/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/react/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/solid/src/primitives/primitives.test.ts": {
+      "fingerprint": "238589296f81aa75d3971a5bb4ae498ea01ee11117a99b399d65f932157bf5e5",
+      "snapshot": {
+        "packages/solid/src/primitives/primitives.test.ts": "59b9444ed6c933ecddfdc5e4ceafe91e7a65457c00ec763c96ceee3dbe82ef99"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/solid/src/primitives/primitives.test.ts at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/solid/tsconfig.json": {
+      "fingerprint": "052c64c53c4d25144d58000863668217ca0eff38445397c5198f91e0ae85332a",
+      "snapshot": {
+        "packages/solid/tsconfig.json": "30e5000d650ddb49502efe174f5c4524ad569ba9074b85f75be47bb8fb5e0911"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/solid/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/svelte/src/utilities/utilities.test.ts": {
+      "fingerprint": "78154a7c7f0698f073c83903fbaf229d51e2e3448474e3214b92513337cc2665",
+      "snapshot": {
+        "packages/svelte/src/utilities/utilities.test.ts": "31382ee02382e26e5558ecd14a9ef3beefff4343dcf37ca539749350488d3da1"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/utilities.test.ts at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/svelte/tsconfig.json": {
+      "fingerprint": "496313d6f80e62628bbc621a5bde4854e39cdb43a8fa3b2cecc1540b874e359b",
+      "snapshot": {
+        "packages/svelte/tsconfig.json": "67af1ef541bc27e83ee507f3b89cda0860f3d19e463372c4e80fc3a1ddbdf0a0"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/svelte/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/vue/src/composables/composables.test.ts": {
+      "fingerprint": "53da2d981d76717836502a893a5786d0f18a4b6f657fd4d0c6f856430337e235",
+      "snapshot": {
+        "packages/vue/src/composables/composables.test.ts": "32483b9bf883613b97e927d0da13078f15cd4f615c8fe06f0d49b93607c99795"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/vue/src/composables/composables.test.ts at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/vue/tsconfig.json": {
+      "fingerprint": "8ab398663b91618615beb797f2c9ed016799ab22bcb7c7d3cbefe0de430adc89",
+      "snapshot": {
+        "packages/vue/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/vue/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:pnpm-workspace.yaml": {
+      "fingerprint": "0a96beb1610e00318e5b7fb50fee87d16e11e20cd4223c139284e44a923d1a07",
+      "snapshot": {
+        "pnpm-workspace.yaml": "630783634acddb98e2fecf1111022ad4618cc13a6d4184a3b16e5b6efd5262ad"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: pnpm-workspace.yaml at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "172d27bd498925764d4b2337aabc64758e508ecee9cd06f03acec2ae78c856da",
+      "snapshot": {
+        "scripts/check.mjs": "dd0578e425f55e2c28841ad36171cda179a8615eda5c5bd89bde3576361a8e5f"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: scripts/check.mjs at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "a8803cc8f9007f47638b0f5a0e81f7d6d06dad078f2d01256789a13a2c42b4e4",
+      "snapshot": {
+        "scripts/mutants.mjs": "1a1c75205110020ebb002cc41068fecac2ba30df62b79c864ceff99032010fa2"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:scripts/mutate.config.mjs": {
+      "fingerprint": "ee41cb3395417e950098c8fcbc3044815fcb1709d9d5111ffeaa1cdeb27894b4",
+      "snapshot": {
+        "scripts/mutate.config.mjs": "6df8ac1a33c34099155403003c824ced4c80626b9d4c65bfb545ee2f26b649f6"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: scripts/mutate.config.mjs at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:scripts/mutate.mjs": {
+      "fingerprint": "ebbcf806c77a82206c308d9a53f7cbd5d052d6c30b3db3dbb1789d41661595d7",
+      "snapshot": {
+        "scripts/mutate.mjs": "4310ca13cefe6cfc35cbe7d04678022d9ea430488701eb04863e6467b4e7ca13"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: scripts/mutate.mjs at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:scripts/packages.mjs": {
+      "fingerprint": "e38262f9f5d82ef86d5494d3eee7ed369a010fb08da3618723144640582e107c",
+      "snapshot": {
+        "scripts/packages.mjs": "5b0a2b1b55835817bc5de159fa0b15ea0576d7be54296e2cd9bef281f1dee215"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: scripts/packages.mjs at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:scripts/verify-no-any.mjs": {
+      "fingerprint": "c37ec14acf5241a5ac4eafe07065f9cc670d01f23127115524185488221b9e7c",
+      "snapshot": {
+        "scripts/verify-no-any.mjs": "9985ec4d449d133825c2c65f662c5c389fed61937d3fab6d8c2af10ea508e653"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: scripts/verify-no-any.mjs at 7ace388c93c5ef88e69e3123c41caae25ea72259"
       ]
     }
   }

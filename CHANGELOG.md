@@ -7,6 +7,10 @@
 - `dispose()` from inside `now` drops the observation that the time was for. It used to change the last snapshot when a callback was running.
 - What the source says while `now` runs waits behind the observation that the time is for. It used to come first, so an older state could stay.
 
+## @priemskiyyy/pulse-react - Unreleased
+
+- `useLifecycle(source)` calls `get` and `subscribe` on the readable, so an instance of a class can be a source. It used to lose its `this` and throw.
+
 ## @priemskiyyy/pulse 0.1.1 - 2026-12-14
 
 Physical-device behavior, real back/forward-cache restoration and freeze/discard

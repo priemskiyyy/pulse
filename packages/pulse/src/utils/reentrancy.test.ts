@@ -1,6 +1,11 @@
 import type { LifecycleAdapter } from "src/types/LifecycleAdapter";
 import type { PulseDiagnostic } from "src/types/PulseDiagnostic";
 import { Pulse } from "src/utils/Pulse";
+import {
+  BACKGROUND,
+  createCapturingAdapter,
+  FOREGROUND,
+} from "src/utils/Pulse.fixture";
 import { expect, test, vi } from "vitest";
 
 test("a dispose from the availability probe is final: nothing is observed and nothing is told", () => {
@@ -47,4 +52,40 @@ test("a start from the availability probe is a repeat, so the host is probed and
 
   expect(available).toHaveBeenCalledTimes(1);
   expect(observe).toHaveBeenCalledTimes(1);
+});
+
+test("a dispose from the clock drops the observation being sampled", () => {
+  const { adapter, getObserver } = createCapturingAdapter();
+  const told: string[] = [];
+  let isDisposing = false;
+
+  const pulse = new Pulse({
+    adapter,
+    now: () => {
+      if (isDisposing) {
+        pulse.dispose();
+      }
+
+      return 0;
+    },
+    onDiagnostic: ({ type }) => told.push(type),
+  });
+
+  pulse.start();
+
+  const observer = getObserver();
+
+  pulse.on("background", () => {});
+  pulse.state.subscribe(() => {
+    if (pulse.state.get().phase !== "foreground") {
+      return;
+    }
+
+    isDisposing = true;
+    observer.next(BACKGROUND);
+  });
+  observer.next(FOREGROUND);
+
+  expect(pulse.state.get()).toEqual(FOREGROUND);
+  expect(told).toEqual(["started"]);
 });

@@ -339,6 +339,12 @@ export class Pulse {
 
     const observation = readObservation(state);
     const sample = sampleClock(ownership.host.now);
+
+    // The clock is the application's own function, and a dispose from inside it is final too.
+    if (this.#getLiveOwnership(token) === null) {
+      return;
+    }
+
     const reports: Report[] = [];
 
     if (sample.error !== null) {

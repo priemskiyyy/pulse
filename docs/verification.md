@@ -48,6 +48,22 @@ Malformed snapshots and options are ruled out by the types and the `*.contracts.
 
 The [browser lab](https://github.com/priemskiyyy/pulse/tree/main/examples/react) and the [Expo lab](https://github.com/priemskiyyy/pulse/tree/main/examples/expo) list their manual exercises and record the raw host signals next to the Pulse commits. The browser lab exports both as JSON.
 
+## Ten minutes with a phone
+
+Nobody has done this yet. Start the Expo lab with `pnpm --filter example-expo dev`, open it on the phone, and compare its timeline with this list, once on iOS and once on Android. Each line says all that may happen: one event more or less is a finding.
+
+| Do this                                                 | iOS                                                                     | Android                                                           |
+| ------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 1. Open the lab                                         | Foreground, and no event                                                | Foreground, and no event; interaction may be unknown              |
+| 2. Pull the notifications down, and push them up again  | Interaction is unavailable, then available; no event                    | The same, from `blur` and `focus`                                 |
+| 3. Open the app switcher, and go back to the lab        | One of two: only interaction changes, or one background, one foreground | The same choice; write down which one                             |
+| 4. Go to the home screen, count to ten, and come back   | One background, one foreground, away about ten seconds                  | The same; interaction is unknown until the next `focus` or `blur` |
+| 5. Lock the phone, count to ten, and unlock it          | One background, one foreground, away about ten seconds                  | The same                                                          |
+| 6. Close the lab in the app switcher, and open it again | It starts at unknown; nothing is told about the time before             | The same                                                          |
+| 7. Put two apps side by side, and touch the other one   | Only on an iPad; write down what the lab says                           | Write down what the lab says; the phase should stay foreground    |
+
+Then change the row "Physical iOS and Android" above to what really ran, with the device, the version of its system, and whether it was a development or a release build. A simulator does not count for this row.
+
 ## Reporting a platform exercise
 
 Record the package revision, the exact browser or device and runtime versions, the build and launch configuration, the scenario IDs exercised, the raw signals next to the Pulse commits, the result, and any discrepancy. Label simulator evidence as simulator evidence.

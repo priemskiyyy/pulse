@@ -18,7 +18,7 @@ The platform files choose the adapter, never a runtime check: `src/lab/startLab.
 4. Lock and unlock the device.
 5. Quit and relaunch: a fresh start begins at unknown, with no transition from the last run.
 
-Record the runtime line, the device, the build mode (development or release) and the timeline for each check.
+Record the runtime line, the device, the build mode (development or release) and the timeline for each check. [Ten minutes with a phone](../../docs/verification.md#ten-minutes-with-a-phone) says what each step has to show.
 
 ## Automated tests
 

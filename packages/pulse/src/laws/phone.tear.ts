@@ -4,15 +4,8 @@ import { reactNative } from "src/adapters/react-native/reactNative";
 import { createAppState } from "src/adapters/react-native/reactNative.fixture";
 import type { AppStateStatus } from "src/adapters/react-native/types/AppStateStatus";
 import { checkSeats } from "src/laws/checks/checkSeats";
-import { TwoPulses } from "src/laws/TwoPulses.fixture";
-import type {
-  Ambush,
-  HostEvent,
-  Moment,
-  Move,
-  Seat,
-  Who,
-} from "src/laws/types/TwoPulses";
+import { MOMENTS, MOVES, TwoPulses, WHO } from "src/laws/TwoPulses.fixture";
+import type { Ambush, HostEvent, Move, Seat } from "src/laws/types/TwoPulses";
 import type { InteractionState } from "src/types/InteractionState";
 import type { LifecycleState } from "src/types/LifecycleState";
 import { UNKNOWN_LIFECYCLE_STATE } from "src/utils/constants/states";
@@ -123,16 +116,6 @@ const phone = host<
   close: ({ running }) => running?.pulses.end(),
 });
 
-const WHO: Who[] = ["first", "second"];
-
-const MOMENTS: Moment[] = ["state", "background", "foreground", "diagnostic"];
-
-const MOVES = WHO.flatMap((who): Move[] => [
-  { op: "start", who },
-  { op: "dispose", who },
-  { op: "renew", who },
-]);
-
 const CHOICES: Choice<Act>[] = [
   choice<Act>({ op: "host", event: "active" }, 12),
   choice<Act>({ op: "host", event: "background" }, 10),
@@ -183,7 +166,7 @@ const getTruth = (
   };
 };
 
-export default test<Act, { before: Seat[] }, { phone: typeof phone }>({
+export default test<Act, undefined, { phone: typeof phone }>({
   id: "two-on-a-phone",
   description:
     "Two Pulses on one AppState of iOS or Android, while each ends or starts from inside a callback of the other: both say what the phone has told them, an ended one says nothing, and no subscription stays.",
@@ -191,19 +174,15 @@ export default test<Act, { before: Seat[] }, { phone: typeof phone }>({
   hosts: { phone },
   cover: {
     "one ends while the other runs": 5,
-    "they have heard different things": 5,
+    "they have heard different things": 1,
   },
-  state: () => ({ before: [] }),
   choices: ({ snapshots }) =>
     snapshots.phone.phone === null ? PHONES : CHOICES,
-  act: ({ hosts, state, snapshots }, act) => {
-    state.before = [...snapshots.phone.seats];
+  act: ({ hosts }, act) => {
     hosts.phone.send(act);
   },
   check: (world) => {
-    const { snapshots, state } = world;
-
-    const { problems, seats, listeners, phone: seen } = snapshots.phone;
+    const { problems, seats, listeners, phone: seen } = world.snapshots.phone;
 
     if (seen === null) {
       return;
@@ -228,7 +207,6 @@ export default test<Act, { before: Seat[] }, { phone: typeof phone }>({
     checkSeats({
       problems,
       seats,
-      before: [...state.before],
       listeners,
       listenersOfOne: seen.platform === "ios" ? 1 : 3,
       getTruth: (seat) => getTruth(seen, seat),

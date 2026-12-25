@@ -11,10 +11,7 @@ import type { LifecycleAdapter } from "src/types/LifecycleAdapter";
 import { Pulse } from "src/utils/Pulse";
 import { PulseError } from "src/utils/PulseError";
 
-type Tenant = Pick<
-  Seat,
-  "life" | "round" | "startedAt" | "lastEvent" | "lastState"
-> & {
+type Tenant = Pick<Seat, "life" | "startedAt" | "toldPhase" | "lastState"> & {
   pulse: Pulse;
   commits: number;
 };
@@ -23,6 +20,21 @@ const describe = (error: unknown) =>
   error instanceof Error ? error.message : "something that is no error";
 
 const TRANSITIONS: Transition[] = ["background", "foreground"];
+
+export const WHO: Who[] = ["first", "second"];
+
+export const MOMENTS: Moment[] = [
+  "state",
+  "background",
+  "foreground",
+  "diagnostic",
+];
+
+export const MOVES = WHO.flatMap((who): Move[] => [
+  { op: "start", who },
+  { op: "dispose", who },
+  { op: "renew", who },
+]);
 
 /** Two Pulses on one adapter, and so on one host. It writes down whatever may never happen, no matter what the host does. */
 export class TwoPulses<TEvent> {
@@ -38,17 +50,16 @@ export class TwoPulses<TEvent> {
     this.#adapter = adapter;
     this.#happen = happen;
     this.#tenants = {
-      first: this.#open("first", 1),
-      second: this.#open("second", 1),
+      first: this.#open("first"),
+      second: this.#open("second"),
     };
   }
 
-  #open(who: Who, round: number) {
+  #open(who: Who) {
     const tenant: Tenant = {
       life: "new",
-      round,
       startedAt: 0,
-      lastEvent: null,
+      toldPhase: "unknown",
       lastState: null,
       commits: 0,
       pulse: new Pulse({
@@ -71,9 +82,10 @@ export class TwoPulses<TEvent> {
     };
 
     tenant.pulse.state.subscribe(() => {
-      // Nothing is told out of unknown, so the events before it say nothing about what comes after.
-      if (tenant.pulse.state.get().phase === "unknown") {
-        tenant.lastEvent = null;
+      const { phase } = tenant.pulse.state.get();
+
+      if (phase === "unknown" || tenant.toldPhase === "unknown") {
+        tenant.toldPhase = phase;
       }
 
       this.#hear(tenant, who, "state");
@@ -81,15 +93,17 @@ export class TwoPulses<TEvent> {
 
     for (const transition of TRANSITIONS) {
       tenant.pulse.on(transition, ({ to }) => {
-        if (tenant.lastEvent === transition) {
-          this.problems.push(`${who}: ${transition} came twice in a row`);
+        if (tenant.toldPhase === transition) {
+          this.problems.push(
+            `${who}: ${transition} came although it was there already`,
+          );
         }
 
         if (to !== tenant.pulse.state.get()) {
           this.problems.push(`${who}: ${transition} and the state disagree`);
         }
 
-        tenant.lastEvent = transition;
+        tenant.toldPhase = transition;
         this.#hear(tenant, who, transition);
       });
     }
@@ -143,10 +157,8 @@ export class TwoPulses<TEvent> {
       tenant.pulse.dispose();
     },
     renew: (who) => {
-      const { life, round } = this.#tenants[who];
-
-      if (life === "over") {
-        this.#tenants[who] = this.#open(who, round + 1);
+      if (this.#tenants[who].life === "over") {
+        this.#tenants[who] = this.#open(who);
       }
     },
   };
@@ -187,15 +199,12 @@ export class TwoPulses<TEvent> {
   }
 
   #read(who: Who) {
-    const { life, round, startedAt, lastEvent, lastState, pulse } =
-      this.#tenants[who];
+    const { life, startedAt, toldPhase, lastState, pulse } = this.#tenants[who];
 
     const seat: Seat = {
-      who,
       life,
-      round,
       startedAt,
-      lastEvent,
+      toldPhase,
       lastState,
       ...pulse.state.get(),
     };

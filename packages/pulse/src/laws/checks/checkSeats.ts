@@ -5,7 +5,6 @@ import type { LifecycleState } from "src/types/LifecycleState";
 type Rest = {
   problems: string[];
   seats: Seat[];
-  before: Seat[];
   listeners: number;
   listenersOfOne: number;
   getTruth: (seat: Seat) => LifecycleState;
@@ -15,7 +14,6 @@ type Rest = {
 export const checkSeats = ({
   problems,
   seats,
-  before,
   listeners,
   listenersOfOne,
   getTruth,
@@ -29,43 +27,21 @@ export const checkSeats = ({
   );
 
   for (const seat of running) {
-    const { phase, interaction, lastEvent } = seat;
+    const { phase, interaction, toldPhase } = seat;
 
     expect({ phase, interaction }, "says-what-the-host-says").toEqual(
       getTruth(seat),
     );
 
-    if (phase !== "unknown" && lastEvent !== null) {
-      expect(lastEvent, "the-last-event-is-the-phase").toEqual(phase);
-    }
+    expect(toldPhase, "a-crossing-is-told").toEqual(phase);
   }
 
-  for (const seat of seats) {
-    const { life, phase, interaction, lastState } = seat;
-
-    // One that ended from inside its own state listener has crossed, and tells it to nobody anymore.
+  for (const { life, phase, interaction, lastState } of seats) {
     if (life === "over") {
       expect(lastState, "an-ended-one-stays-as-it-was").toEqual({
         phase,
         interaction,
       });
-      continue;
-    }
-
-    const past = before.find(
-      ({ who, round }) => who === seat.who && round === seat.round,
-    );
-
-    if (past === undefined) {
-      continue;
-    }
-
-    if (past.phase === "unknown" || seat.phase === "unknown") {
-      continue;
-    }
-
-    if (past.phase !== seat.phase) {
-      expect(seat.lastEvent, "a-crossing-is-told").toEqual(seat.phase);
     }
   }
 };

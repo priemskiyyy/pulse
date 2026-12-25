@@ -5,7 +5,7 @@ import { compareRest } from "src/laws/checks/compareRest";
 import { compareTold } from "src/laws/checks/compareTold";
 import { observeLife } from "src/laws/checks/observeLife";
 import { observeArbitrary } from "src/laws/histories/actions";
-import { createLife } from "src/laws/histories/createLife";
+import { createLife, say } from "src/laws/histories/createLife";
 import { foldHistory } from "src/laws/truth/foldHistory";
 import type { ObserveAction } from "src/laws/types/Action";
 
@@ -34,11 +34,6 @@ const LAWS = {
   snapshot: "every change is told once, and a repeat is not told",
   end: "the last snapshot is the last thing the source said",
 };
-
-const create = (
-  phase: ObserveAction["phase"],
-  interaction: ObserveAction["interaction"] = "unavailable",
-): ObserveAction => ({ kind: "observe", phase, interaction, clock: 0 });
 
 const isRefused = ({ phase, interaction }: ObserveAction) =>
   phase === "background" && interaction !== "unavailable";
@@ -104,9 +99,9 @@ oracleProperty({
         name: "there and back",
         enters: ["foreground to background", "background to foreground"],
         build: append(
-          create("foreground"),
-          create("background"),
-          create("foreground", "available"),
+          say("foreground"),
+          say("background"),
+          say("foreground", { interaction: "available" }),
         ),
       },
       {
@@ -118,26 +113,29 @@ oracleProperty({
           "unknown to foreground",
         ],
         build: append(
-          create("foreground"),
-          create("unknown"),
-          create("background"),
-          create("unknown", "unknown"),
-          create("foreground"),
+          say("foreground"),
+          say("unknown"),
+          say("background"),
+          say("unknown", { interaction: "unknown" }),
+          say("foreground"),
         ),
       },
       {
         name: "said twice",
         enters: ["a repeat", "only the interaction"],
         build: append(
-          create("foreground"),
-          create("foreground"),
-          create("foreground", "available"),
+          say("foreground"),
+          say("foreground"),
+          say("foreground", { interaction: "available" }),
         ),
       },
       {
         name: "a background that cannot be",
         enters: ["a background that claims an interaction"],
-        build: append(create("foreground"), create("background", "available")),
+        build: append(
+          say("foreground"),
+          say("background", { interaction: "available" }),
+        ),
       },
     ],
   },

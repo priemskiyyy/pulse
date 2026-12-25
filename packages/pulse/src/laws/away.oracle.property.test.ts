@@ -4,7 +4,7 @@ import { changeTold } from "src/laws/checks/changeTold";
 import { compareTold } from "src/laws/checks/compareTold";
 import { observeLife } from "src/laws/checks/observeLife";
 import { timedObserveArbitrary } from "src/laws/histories/actions";
-import { createLife } from "src/laws/histories/createLife";
+import { createLife, say } from "src/laws/histories/createLife";
 import { foldHistory } from "src/laws/truth/foldHistory";
 import type { ObserveAction } from "src/laws/types/Action";
 
@@ -33,16 +33,6 @@ const LAWS = {
   away: "the away time is entry minus departure, or null when a sample between them cannot be trusted",
   report: "each bad sample is reported once, and never stops an event",
 };
-
-const create = (
-  phase: ObserveAction["phase"],
-  clock: ObserveAction["clock"],
-): ObserveAction => ({
-  kind: "observe",
-  phase,
-  interaction: "unavailable",
-  clock,
-});
 
 const HISTORY_LENGTH = 24;
 
@@ -79,56 +69,56 @@ oracleProperty({
         name: "an ordinary absence",
         enters: ["a time"],
         build: append(
-          create("foreground", 1),
-          create("background", 2),
-          create("foreground", 5),
+          say("foreground", { clock: 1 }),
+          say("background", { clock: 2 }),
+          say("foreground", { clock: 5 }),
         ),
       },
       {
         name: "back in the same millisecond",
         enters: ["zero"],
         build: append(
-          create("foreground", 1),
-          create("background", 2),
-          create("foreground", 2),
+          say("foreground", { clock: 1 }),
+          say("background", { clock: 2 }),
+          say("foreground", { clock: 2 }),
         ),
       },
       {
         name: "found in the background",
         enters: ["no time"],
         build: append(
-          create("unknown", 1),
-          create("background", 2),
-          create("foreground", 5),
+          say("unknown", { clock: 1 }),
+          say("background", { clock: 2 }),
+          say("foreground", { clock: 5 }),
         ),
       },
       {
         name: "the clock goes back while away",
         enters: ["no time", "a bad sample"],
         build: append(
-          create("foreground", 1),
-          create("background", 5),
-          create("background", 3),
-          create("foreground", 9),
+          say("foreground", { clock: 1 }),
+          say("background", { clock: 5 }),
+          say("background", { clock: 3 }),
+          say("foreground", { clock: 9 }),
         ),
       },
       {
         name: "the clock fails while away",
         enters: ["no time", "a bad sample"],
         build: append(
-          create("foreground", 1),
-          create("background", 2),
-          create("background", "throws"),
-          create("foreground", 5),
+          say("foreground", { clock: 1 }),
+          say("background", { clock: 2 }),
+          say("background", { clock: "throws" }),
+          say("foreground", { clock: 5 }),
         ),
       },
       {
         name: "the departure goes back",
         enters: ["no time", "a bad sample"],
         build: append(
-          create("foreground", 7),
-          create("background", 5),
-          create("foreground", 9),
+          say("foreground", { clock: 7 }),
+          say("background", { clock: 5 }),
+          say("foreground", { clock: 9 }),
         ),
       },
     ],

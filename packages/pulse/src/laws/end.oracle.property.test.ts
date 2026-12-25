@@ -6,7 +6,7 @@ import { compareTold } from "src/laws/checks/compareTold";
 import { listMoments } from "src/laws/checks/listMoments";
 import { observeLife } from "src/laws/checks/observeLife";
 import { actionArbitrary, createReactions } from "src/laws/histories/actions";
-import { LISTENERS } from "src/laws/histories/createLife";
+import { LISTENERS, MOMENTS, say, STORY } from "src/laws/histories/createLife";
 import { foldHistory } from "src/laws/truth/foldHistory";
 import type { Action } from "src/laws/types/Action";
 import type { History } from "src/laws/types/History";
@@ -41,39 +41,17 @@ const LAWS = {
 
 const STEPS_LENGTH = 14;
 
-const say = (phase: "foreground" | "background" | "unknown"): Action => ({
-  kind: "observe",
-  phase,
-  interaction: "unavailable",
-  clock: 1,
-});
-
-/** The same callbacks as in turns.oracle.property.test.ts: 1 is a state listener, 3 the diagnostic of a commit, 6 `background`, 10 `foreground` and 12 `onError`. */
-const STORY: Action[] = [
-  { kind: "start" },
-  say("foreground"),
-  say("background"),
-  say("foreground"),
-  { kind: "report" },
-];
+const STEPS: Action[] = [{ kind: "start" }, ...STORY];
 
 const createStory =
   (change: Partial<History>) =>
   (generated: History): History => ({
     probe: { actions: [], answer: true },
     setup: { actions: [], answer: "cleanup" },
-    steps: [...STORY, ...generated.steps.slice(0, STEPS_LENGTH - STORY.length)],
+    steps: [...STEPS, ...generated.steps.slice(0, STEPS_LENGTH - STEPS.length)],
     reactions: [],
     ...change,
   });
-
-const MOMENTS = [
-  { at: 1, who: "state" },
-  { at: 6, who: "background" },
-  { at: 10, who: "foreground" },
-  { at: 12, who: "error" },
-  { at: 3, who: "diagnostic" },
-];
 
 const DISPOSE: Action = { kind: "dispose" };
 
@@ -166,24 +144,11 @@ oracleProperty({
             reactions: [
               {
                 at: 1,
-                action: {
-                  kind: "observe",
-                  phase: "background",
-                  interaction: "unavailable",
-                  clock: "disposes",
-                },
+                action: say("background", { clock: "disposes" }),
               },
             ],
           })(generated),
-          steps: [
-            ...STORY,
-            {
-              kind: "observe",
-              phase: "background",
-              interaction: "unavailable",
-              clock: "disposes",
-            },
-          ],
+          steps: [...STEPS, say("background", { clock: "disposes" })],
         }),
       },
       {
@@ -199,7 +164,7 @@ oracleProperty({
         build: createStory({
           setup: { actions: [say("foreground")], answer: "throws" },
           steps: [
-            ...STORY,
+            ...STEPS,
             { kind: "start" },
             { kind: "join", group: "state" },
           ],
@@ -237,18 +202,7 @@ oracleProperty({
   ],
   driver: observeLife,
   check: (_life, trace, expected) =>
-    compareTold(trace, expected.told, {
-      law: LAWS.silence,
-      who: [
-        "state",
-        "background",
-        "foreground",
-        "error",
-        "diagnostic",
-        "after",
-        "refused",
-      ],
-    }) ??
+    compareTold(trace, expected.told, { law: LAWS.silence }) ??
     compareRest(trace, expected, LAWS.release) ??
     pass,
   calibrations: [

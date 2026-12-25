@@ -4,8 +4,8 @@ import type { Told } from "src/laws/types/Told";
 
 type CompareOptions = {
   law: string;
-  /** The entries this law speaks about. The others belong to another law. */
-  who: Told["who"][];
+  /** The entries this law speaks about, when the others belong to another law. */
+  who?: Told["who"][];
 };
 
 export const compareTold = (
@@ -13,7 +13,7 @@ export const compareTold = (
   expected: Told[],
   { law, who }: CompareOptions,
 ) => {
-  const isMeant = (entry: Told) => who.includes(entry.who);
+  const isMeant = (entry: Told) => who === undefined || who.includes(entry.who);
 
   const actual = [...trace]
     .map(({ value }) => value)

@@ -1,4 +1,5 @@
 import type { LifecycleEvents } from "src/types/LifecycleEvents";
+import type { LifecyclePhase } from "src/types/LifecyclePhase";
 import type { LifecycleState } from "src/types/LifecycleState";
 
 /** Which of the two Pulses that share a host. */
@@ -25,12 +26,11 @@ export type Ambush<TInside> = {
 
 /** What one of the two says while nothing is happening. */
 export type Seat = LifecycleState & {
-  who: Who;
   life: "new" | "running" | "over";
-  /** Which Pulse in this place it is, and when it started to observe. */
-  round: number;
+  /** When it started to observe. */
   startedAt: number;
-  lastEvent: Transition | null;
+  /** Where the events have put it. No event tells the way into unknown or out of it, so there it is what the snapshot said. */
+  toldPhase: LifecyclePhase;
   /** What it said when it ended, and null before that. */
   lastState: LifecycleState | null;
 };

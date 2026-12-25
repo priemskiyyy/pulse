@@ -1,3 +1,4 @@
+import { say } from "src/laws/histories/createLife";
 import type { Action, ObserveAction } from "src/laws/types/Action";
 import type { Life } from "src/laws/types/Life";
 import type { Told } from "src/laws/types/Told";
@@ -20,14 +21,6 @@ export function* listOrders<TValue>(
     }
   }
 }
-
-export const say = (
-  phase: ObserveAction["phase"],
-  {
-    interaction = "unavailable",
-    clock = 0,
-  }: Partial<Pick<ObserveAction, "interaction" | "clock">> = {},
-): ObserveAction => ({ kind: "observe", phase, interaction, clock });
 
 const PHASES: ObserveAction["phase"][] = [
   "foreground",

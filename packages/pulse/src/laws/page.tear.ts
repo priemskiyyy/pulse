@@ -3,15 +3,8 @@ import type { Choice } from "@anomaly/tear/mbt";
 import { browser } from "src/adapters/browser/browser";
 import { createPage } from "src/adapters/browser/browser.fixture";
 import { checkSeats } from "src/laws/checks/checkSeats";
-import { TwoPulses } from "src/laws/TwoPulses.fixture";
-import type {
-  Ambush,
-  HostEvent,
-  Moment,
-  Move,
-  Seat,
-  Who,
-} from "src/laws/types/TwoPulses";
+import { MOMENTS, MOVES, TwoPulses, WHO } from "src/laws/TwoPulses.fixture";
+import type { Ambush, HostEvent, Move, Seat } from "src/laws/types/TwoPulses";
 import type { LifecycleState } from "src/types/LifecycleState";
 
 type PageEvent =
@@ -110,16 +103,6 @@ const page = host<
   },
 });
 
-const WHO: Who[] = ["first", "second"];
-
-const MOMENTS: Moment[] = ["state", "background", "foreground", "diagnostic"];
-
-const MOVES = WHO.flatMap((who): Move[] => [
-  { op: "start", who },
-  { op: "dispose", who },
-  { op: "renew", who },
-]);
-
 const INSIDE: Inside[] = [
   { op: "host", event: "hide" },
   { op: "host", event: "show" },
@@ -152,24 +135,20 @@ const BACKGROUND: LifecycleState = {
   interaction: "unavailable",
 };
 
-export default test<Act, { before: Seat[] }, { page: typeof page }>({
+export default test<Act, undefined, { page: typeof page }>({
   id: "two-on-a-page",
   description:
     "Two Pulses on one page, while it hides, leaves, freezes and comes back, and while each ends or starts from inside a callback of the other: both say what the page says, an ended one says nothing, and no listener stays.",
   maxSteps: 40,
   hosts: { page },
   cover: { "one ends while the other runs": 5, "both hold after a leave": 1 },
-  state: () => ({ before: [] }),
   choices: () => CHOICES,
-  act: ({ hosts, state, snapshots }, act) => {
-    state.before = [...snapshots.page.seats];
+  act: ({ hosts }, act) => {
     hosts.page.send(act);
   },
   check: (world) => {
-    const { snapshots, state } = world;
-
     const { problems, seats, listeners, isVisible, isFocused, leftAt } =
-      snapshots.page;
+      world.snapshots.page;
 
     const isHeld = ({ startedAt }: Seat) =>
       leftAt !== null && startedAt < leftAt;
@@ -187,7 +166,6 @@ export default test<Act, { before: Seat[] }, { page: typeof page }>({
     checkSeats({
       problems,
       seats,
-      before: [...state.before],
       listeners,
       listenersOfOne: LISTENERS,
       getTruth: (seat) => {

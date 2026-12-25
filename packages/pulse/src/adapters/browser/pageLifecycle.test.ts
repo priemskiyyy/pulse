@@ -272,3 +272,17 @@ test("a frame that is observed before it has loaded is followed into its real do
 
   expect(loaded.registrations).toEqual([]);
 });
+
+test("a page that has left is not read before it is back, since its document can belong to another origin by then", () => {
+  const { frame, blank } = createLoadingFrame();
+  const readDocument = vi.fn(() => blank.document);
+  const pulse = new Pulse({ adapter: browser({ target: frame }) });
+
+  pulse.start();
+  frame.dispatchEvent(new Event("pagehide"));
+  Object.defineProperty(frame, "document", { get: readDocument });
+  frame.dispatchEvent(new Event("blur"));
+
+  expect(readDocument).not.toHaveBeenCalled();
+  expect(pulse.state.get().phase).toBe("background");
+});

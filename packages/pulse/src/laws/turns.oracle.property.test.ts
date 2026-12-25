@@ -6,9 +6,9 @@ import { compareTold } from "src/laws/checks/compareTold";
 import { listMoments } from "src/laws/checks/listMoments";
 import { observeLife } from "src/laws/checks/observeLife";
 import { createReactions, livingArbitrary } from "src/laws/histories/actions";
-import { createLife } from "src/laws/histories/createLife";
+import { createLife, MOMENTS, say, STORY } from "src/laws/histories/createLife";
 import { foldHistory } from "src/laws/truth/foldHistory";
-import type { Action, ObserveAction } from "src/laws/types/Action";
+import type { Action } from "src/laws/types/Action";
 import type { History } from "src/laws/types/History";
 import { beforeEach, vi } from "vitest";
 
@@ -46,21 +46,6 @@ type Living = Pick<History, "setup" | "steps" | "reactions">;
 
 const STEPS_LENGTH = 14;
 
-const say = (phase: ObserveAction["phase"]): ObserveAction => ({
-  kind: "observe",
-  phase,
-  interaction: "unavailable",
-  clock: 1,
-});
-
-/** With the four listeners, callback 0 is `started`. Then follow 1 and 2 (state) and 3 (commit), 4 and 5 (state), 6 (background) and 7 (commit), 8 and 9 (state), 10 (foreground) and 11 (commit), and 12 (error). */
-const STORY: Action[] = [
-  say("foreground"),
-  say("background"),
-  say("foreground"),
-  { kind: "report" },
-];
-
 const during =
   (at: number, action: Action) =>
   (generated: Living): Living => ({
@@ -69,17 +54,8 @@ const during =
     reactions: [{ at, action }],
   });
 
-const MOMENTS = [
-  { name: "the source speaks inside a state listener", at: 1, who: "state" },
-  { name: "the source speaks inside `background`", at: 6, who: "background" },
-  { name: "the source speaks inside `foreground`", at: 10, who: "foreground" },
-  { name: "the source speaks inside `onError`", at: 12, who: "error" },
-  { name: "the source speaks inside `onDiagnostic`", at: 3, who: "diagnostic" },
-  { name: "the source speaks inside `started`", at: 0, who: "diagnostic" },
-];
-
 const STATES = [
-  ...new Set(MOMENTS.map(({ who }) => `observe inside ${who}`)),
+  ...MOMENTS.map(({ who }) => `observe inside ${who}`),
   "observe inside the setup",
   "observe inside the clock",
   "join inside state",
@@ -119,11 +95,16 @@ oracleProperty({
     fixedSeeds: [20_261_225],
     states: STATES,
     constructed: [
-      ...MOMENTS.map(({ name, at, who }) => ({
-        name,
+      ...MOMENTS.map(({ at, who }) => ({
+        name: `the source speaks inside ${who}`,
         enters: [`observe inside ${who}`],
         build: during(at, say("unknown")),
       })),
+      {
+        name: "the source speaks inside `started`",
+        enters: ["observe inside diagnostic"],
+        build: during(0, say("unknown")),
+      },
       {
         name: "the source speaks during the setup",
         enters: ["observe inside the setup"],
@@ -139,11 +120,11 @@ oracleProperty({
         name: "the source speaks inside `now()`",
         enters: ["observe inside the clock"],
         build: (generated) => ({
-          ...during(1, { ...say("background"), clock: "speaks" })(generated),
+          ...during(1, say("background", { clock: "speaks" }))(generated),
           steps: [
             say("foreground"),
-            { ...say("background"), clock: "speaks" },
-            say("unknown"),
+            say("background", { clock: "speaks" }),
+            say("unknown", { clock: 1 }),
           ],
         }),
       },
@@ -184,25 +165,14 @@ oracleProperty({
   reached: (life, _trace, expected) => listMoments(STATES, life, expected),
   driver: observeLife,
   check: (_life, trace, expected) =>
-    compareTold(trace, expected.told, {
-      law: LAWS.turn,
-      who: [
-        "state",
-        "background",
-        "foreground",
-        "error",
-        "diagnostic",
-        "after",
-        "refused",
-      ],
-    }) ??
+    compareTold(trace, expected.told, { law: LAWS.turn }) ??
     compareRest(trace, expected, LAWS.rest) ??
     pass,
   calibrations: [
     {
       name: "the second listener reads the next commit",
       law: LAWS.turn,
-      history: { constructed: "the source speaks inside a state listener" },
+      history: { constructed: "the source speaks inside state" },
       corrupt: (trace) =>
         changeTold(trace, (entry) =>
           entry.who === "state" && entry.registration === 1
@@ -218,7 +188,7 @@ oracleProperty({
     {
       name: "a diagnostic comes twice",
       law: LAWS.turn,
-      history: { constructed: "the source speaks inside `onDiagnostic`" },
+      history: { constructed: "the source speaks inside diagnostic" },
       corrupt: (trace) =>
         changeTold(trace, (entry) =>
           entry.who === "diagnostic" ? [entry, entry] : null,

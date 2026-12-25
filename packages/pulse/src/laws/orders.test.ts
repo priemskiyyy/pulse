@@ -1,4 +1,4 @@
-import { createLife } from "src/laws/histories/createLife";
+import { createLife, say } from "src/laws/histories/createLife";
 import {
   EVERY_ACTION,
   EVERY_MOMENT,
@@ -11,7 +11,6 @@ import {
   findWrongTurn,
   listDiagnostics,
   listOrders,
-  say,
 } from "src/laws/orders.fixture";
 import { runHistory } from "src/laws/runHistory";
 import type { Action } from "src/laws/types/Action";

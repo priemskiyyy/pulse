@@ -4,6 +4,7 @@ import type { AppStateStatus } from "src/adapters/react-native/types/AppStateSta
 import { createTestClock } from "src/testing/createTestClock";
 import { testLifecycleAdapter } from "src/testing/testLifecycleAdapter";
 import type { ForegroundEvent } from "src/types/ForegroundEvent";
+import type { LifecycleState } from "src/types/LifecycleState";
 import { UNKNOWN_LIFECYCLE_STATE } from "src/utils/constants/states";
 import { Pulse } from "src/utils/Pulse";
 import { recordDelivery } from "src/utils/Pulse.fixture";
@@ -13,10 +14,9 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const startOn = (
-  host: ReturnType<typeof createAppState>,
-  platform: "ios" | "android",
-) => {
+type Host = ReturnType<typeof createAppState>;
+
+const startOn = (host: Host, platform: "ios" | "android") => {
   const clock = createTestClock(1_000);
 
   const pulse = new Pulse({
@@ -364,6 +364,35 @@ test("N-027 N-028 N-029 observations of one adapter are independent, and a close
   expect(host.subscriptionCount()).toBe(0);
 });
 
+// React Native copies its listeners before it calls the first one, so it still calls one that was removed in between.
+test.each<["change" | "focus" | "blur", (host: Host) => void]>([
+  ["change", ({ change }) => change("background")],
+  ["focus", ({ focus }) => focus()],
+  ["blur", ({ blur }) => blur()],
+])(
+  "an observation that another one closes during the same %s stays silent",
+  (_type, happen) => {
+    const host = createAppState("active");
+
+    const adapter = reactNative({
+      appState: host.appState,
+      platform: "android",
+    });
+
+    const next = vi.fn<(state: LifecycleState) => void>();
+
+    let close = () => {};
+
+    adapter.observe({ next: () => close(), error: () => {} });
+    close = adapter.observe({ next, error: () => {} });
+    next.mockClear();
+    happen(host);
+
+    expect(next).not.toHaveBeenCalled();
+    expect(host.subscriptionCount()).toBe(3);
+  },
+);
+
 test("N-030 creating the adapter, as a headless task would, subscribes to nothing", () => {
   const host = createAppState("active");
   const addEventListener = vi.spyOn(host.appState, "addEventListener");
@@ -415,6 +444,35 @@ test("N-025 a subscription that throws removes the ones already acquired", () =>
     expect.objectContaining({ code: "START_FAILED", cause: failure }),
   );
   expect(host.subscriptionCount()).toBe(0);
+});
+
+test("an observation that could not be set up stays silent even if AppState keeps a listener of it", () => {
+  const host = createAppState("active");
+  const next = vi.fn<(state: LifecycleState) => void>();
+  const kept: ((status: AppStateStatus) => void)[] = [];
+
+  host.appState.addEventListener = (type, listener) => {
+    if (type === "blur") {
+      throw new Error("blur subscription threw");
+    }
+
+    kept.push(listener);
+
+    return { remove: () => {} };
+  };
+
+  const adapter = reactNative({ appState: host.appState, platform: "android" });
+
+  expect(() => adapter.observe({ next, error: () => {} })).toThrow(
+    "blur subscription threw",
+  );
+
+  for (const listener of kept) {
+    listener("background");
+  }
+
+  expect(kept).toHaveLength(2);
+  expect(next).not.toHaveBeenCalled();
 });
 
 test("N-026 a removal that throws does not stop the others, and cleanup is not retried", () => {

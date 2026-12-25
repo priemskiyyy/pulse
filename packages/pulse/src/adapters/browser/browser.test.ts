@@ -276,8 +276,9 @@ test("B-045 B-046 only Pulse's own capture listeners come and go, and no handler
   expect(scheduled.every((spy) => spy.mock.calls.length === 0)).toBe(true);
 });
 
-test("a closed observation stays silent even if the host keeps its listener", () => {
+test("a closed observation stays silent, and reads nothing, even if the host keeps its listener", () => {
   const page = createPage();
+  const readVisibility = vi.spyOn(page.document, "visibilityState", "get");
   const next = vi.fn<(state: LifecycleState) => void>();
   const observer: LifecycleObserver = { next, error: () => {} };
 
@@ -287,12 +288,56 @@ test("a closed observation stays silent even if the host keeps its listener", ()
   const cleanup = browser({ target: page.window }).observe(observer);
 
   next.mockClear();
+  readVisibility.mockClear();
   cleanup();
   cleanup();
-  page.hide();
+  page.fire(page.document, "visibilitychange");
   page.pageHide(true);
 
   expect(next).not.toHaveBeenCalled();
+  expect(readVisibility).not.toHaveBeenCalled();
+});
+
+test("an observation that is closed while the page is read says nothing about that reading", () => {
+  const page = createPage();
+  const next = vi.fn<(state: LifecycleState) => void>();
+
+  const cleanup = browser({ target: page.window }).observe({
+    next,
+    error: () => {},
+  });
+
+  next.mockClear();
+  vi.spyOn(page.document, "hasFocus").mockImplementation(() => {
+    cleanup();
+
+    return false;
+  });
+  page.fire(page.window, "blur");
+
+  expect(next).not.toHaveBeenCalled();
+});
+
+test("an observation that is closed by its own snapshot does not report the getter that failed for it", () => {
+  const page = createPage();
+  const error = vi.fn<(error: unknown) => void>();
+
+  const cleanup = browser({ target: page.window }).observe({
+    next: ({ interaction }) => {
+      if (interaction === "unknown") {
+        cleanup();
+      }
+    },
+    error,
+  });
+
+  vi.spyOn(page.document, "hasFocus").mockImplementation(() => {
+    throw new Error("hasFocus threw");
+  });
+  page.fire(page.window, "blur");
+
+  expect(page.registrations).toEqual([]);
+  expect(error).not.toHaveBeenCalled();
 });
 
 test("the browser adapter passes the conformance suite on a real document", async () => {
@@ -385,6 +430,24 @@ test("B-043 a listener registration that throws removes the ones already install
     "adding pagehide threw",
   );
   expect(page.registrations).toEqual([]);
+});
+
+test("an observation that could not be set up stays silent even if the host keeps a listener of it", () => {
+  const page = createPage();
+  const next = vi.fn<(state: LifecycleState) => void>();
+
+  vi.spyOn(page.document, "removeEventListener").mockImplementation(() => {});
+
+  const adapter = browser({
+    target: createFailingTarget(page, { add: "pagehide" }),
+  });
+
+  expect(() => adapter.observe({ next, error: () => {} })).toThrow(
+    "adding pagehide threw",
+  );
+  page.hide();
+
+  expect(next).not.toHaveBeenCalled();
 });
 
 test("B-044 a removal that throws does not stop the others", () => {

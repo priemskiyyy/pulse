@@ -60,7 +60,8 @@ jobs:
           retention-days: 7
 
   engines:
-    runs-on: ubuntu-latest
+    # The newer Ubuntu has the driver of WebKitGTK under another name, and the stories have not been tried there.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

@@ -213,8 +213,8 @@ test("the host adapter conforms", async () => {
 1. Availability.
 2. No host subscription before `start()`.
 3. A valid foreground baseline with no transition.
-4. The background and foreground mapping.
-5. Cleanup that removes every subscription.
+4. The background and foreground mapping: twice in a row, in the background right after the start, and with a start in the background.
+5. Cleanup that removes every subscription, and an adapter that can be started again after it.
 6. Independent observations: two at once both hear the host, and closing one leaves the other.
 7. Idempotent cleanup: a second call removes nothing that belongs to another observation.
 8. Silence after cleanup, also for a first snapshot that was still on its way.

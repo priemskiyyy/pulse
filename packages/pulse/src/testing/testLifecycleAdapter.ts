@@ -1,3 +1,4 @@
+import { describeError } from "src/testing/describeError";
 import type { AdapterConformanceHarness } from "src/testing/types/AdapterConformanceHarness";
 import type { AdapterConformanceReport } from "src/testing/types/AdapterConformanceReport";
 import type { BackgroundEvent } from "src/types/BackgroundEvent";
@@ -16,19 +17,6 @@ type Check = {
 const assert = (isMet: boolean, message: string) => {
   if (!isMet) {
     throw new Error(message);
-  }
-};
-
-// An adapter can report anything, also a value that has no text.
-const describeError = (error: unknown) => {
-  if (error instanceof Error) {
-    return error.message;
-  }
-
-  try {
-    return String(error);
-  } catch {
-    return "a value without a text";
   }
 };
 
@@ -111,6 +99,38 @@ const expectPhase = (pulse: Pulse, expected: LifecyclePhase, when: string) => {
   );
 };
 
+const expectTransitions = (events: { type: string }[], expected: string[]) => {
+  const told = events.map(({ type }) => type).join(", ");
+
+  if (expected.length === 0) {
+    assert(told === "", "The baseline produced a transition.");
+
+    return;
+  }
+
+  assert(
+    told === expected.join(", "),
+    `The transitions were [${told}] instead of [${expected.join(", ")}].`,
+  );
+};
+
+/** One Pulse on the adapter for as long as `use` takes. No snapshot may be invalid, and no error may be reported. */
+const withPulse = async (
+  harness: AdapterConformanceHarness,
+  use: (started: ReturnType<typeof startPulse>) => Promise<void>,
+) => {
+  const { adapter, invalid } = inspect(harness.adapter);
+  const started = startPulse(adapter);
+
+  try {
+    await use(started);
+    assert(invalid.length === 0, `Invalid snapshot: ${invalid.join(" ")}`);
+    expectNoErrors(started.errors);
+  } finally {
+    started.pulse.dispose();
+  }
+};
+
 const CHECKS: Check[] = [
   {
     name: "is available in a working host",
@@ -158,28 +178,17 @@ const CHECKS: Check[] = [
   },
   {
     name: "reports a valid foreground baseline",
-    run: async (harness) => {
-      const { adapter, invalid } = inspect(harness.adapter);
-      const { pulse, events, errors } = startPulse(adapter);
-
-      try {
+    run: (harness) =>
+      withPulse(harness, async ({ pulse, events }) => {
         await harness.settle();
         expectPhase(pulse, "foreground", "start in a foreground host");
-        assert(events.length === 0, "The baseline produced a transition.");
-        assert(invalid.length === 0, `Invalid snapshot: ${invalid.join(" ")}`);
-        expectNoErrors(errors);
-      } finally {
-        pulse.dispose();
-      }
-    },
+        expectTransitions(events, []);
+      }),
   },
   {
     name: "maps background and foreground",
     run: async (harness) => {
-      const { adapter, invalid } = inspect(harness.adapter);
-      const { pulse, events, errors } = startPulse(adapter);
-
-      try {
+      await withPulse(harness, async ({ pulse, events }) => {
         await harness.settle();
         await harness.background();
         await harness.settle();
@@ -187,39 +196,63 @@ const CHECKS: Check[] = [
         await harness.foreground();
         await harness.settle();
         expectPhase(pulse, "foreground", "the host returned to foreground");
-        assert(
-          events.map((event) => event.type).join(",") ===
-            "background,foreground",
-          `The transitions were [${events.map((event) => event.type).join(", ")}] instead of [background, foreground].`,
+        expectTransitions(events, ["background", "foreground"]);
+
+        await harness.background();
+        await harness.settle();
+        expectPhase(pulse, "background", "the host entered background again");
+        await harness.foreground();
+        await harness.settle();
+        expectPhase(
+          pulse,
+          "foreground",
+          "the host returned to foreground again",
         );
-        assert(invalid.length === 0, `Invalid snapshot: ${invalid.join(" ")}`);
-        expectNoErrors(errors);
-      } finally {
-        pulse.dispose();
-      }
+      });
+
+      // What the adapter has read at the start is old by the time it can deliver it later.
+      await withPulse(harness, async ({ pulse }) => {
+        await harness.background();
+        await harness.settle();
+        expectPhase(
+          pulse,
+          "background",
+          "the host entered background right after the start",
+        );
+      });
+
+      // A push or a new tab starts an application that nobody looks at yet.
+      await withPulse(harness, async ({ pulse, events }) => {
+        await harness.settle();
+        expectPhase(pulse, "background", "start in a background host");
+        expectTransitions(events, []);
+      });
     },
   },
   {
     name: "removes every subscription when cleanup returns",
     run: async (harness) => {
       const before = harness.subscriptionCount();
-      const { pulse, errors } = startPulse(harness.adapter);
 
-      try {
-        await harness.settle();
+      for (const start of ["Starting", "Starting again"]) {
+        const { pulse, errors } = startPulse(harness.adapter);
+
+        try {
+          await harness.settle();
+          assert(
+            harness.subscriptionCount() > before,
+            `${start} installed no host subscription the harness can count.`,
+          );
+        } finally {
+          pulse.dispose();
+        }
+
         assert(
-          harness.subscriptionCount() > before,
-          "Starting installed no host subscription the harness can count.",
+          harness.subscriptionCount() === before,
+          "A host subscription remained once cleanup returned.",
         );
-      } finally {
-        pulse.dispose();
+        expectNoErrors(errors);
       }
-
-      assert(
-        harness.subscriptionCount() === before,
-        "A host subscription remained once cleanup returned.",
-      );
-      expectNoErrors(errors);
     },
   },
   {

@@ -16,7 +16,7 @@ import type { LifecycleState } from "src/types/LifecycleState";
  */
 export type MockLifecycleAdapter = {
   adapter: LifecycleAdapter;
-  /** Sets the source snapshot and reports it to every open observation. */
+  /** Sets the source snapshot and reports it to every open observation. From inside a callback, it comes after what is still being reported. */
   emit: (state: LifecycleState) => void;
   /** Reports an error to every open observation, without changing the snapshot. */
   error: (error: unknown) => void;

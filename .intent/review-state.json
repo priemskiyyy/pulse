@@ -460,15 +460,15 @@
       ]
     },
     "source:.github/workflows/packages.test.yml": {
-      "fingerprint": "f36b93479560a967283c2b1081b145cb661bb14162b0a788814486a454b21975",
+      "fingerprint": "552e80b0f963e08dd7b234233f861c599bafd31ea104970dffd1f37820d93e3b",
       "snapshot": {
-        ".github/workflows/packages.test.yml": "2a445a0887967f3e7467957f69efbc9171eb6fb12b2b0f2410f1d8bc639e9796"
+        ".github/workflows/packages.test.yml": "4de17c1754c15d789b2af8ffd44cb44a3f92e5097d2695ba7a6aeaf8516d1b27"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "1121cf263eb1c6a408c69c8ed6a9748ff869e197",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "reason": "CI runs the night in small; no skill speaks about CI",
       "evidence": [
-        "Changed: .github/workflows/packages.test.yml at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: .github/workflows/packages.test.yml at 1121cf263eb1c6a408c69c8ed6a9748ff869e197"
       ]
     },
     "source:.gitignore": {
@@ -736,15 +736,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "18195fba06b499be143c8016ac22a4b4f1f558afc2a5bb72e14dd1afdc955899",
+      "fingerprint": "dbd69dd4ec196d9b08d0e0042ddebe8d8df1771dd3c4ed423ee3acf86e43916d",
       "snapshot": {
-        "scripts/mutate.mjs": "6c278c5bdb8c9706acd8c81b4874f4e98659eeec2ce1a9a3dfddd621ca7a39ac"
+        "scripts/mutate.mjs": "d94f0a29532c191f2d60988703f3e1005051f23251c95bdcacde052b7ac364e6"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "1121cf263eb1c6a408c69c8ed6a9748ff869e197",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "reason": "Names the red tests in its error; a command of the repository only",
       "evidence": [
-        "Changed: scripts/mutate.mjs at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: scripts/mutate.mjs at 1121cf263eb1c6a408c69c8ed6a9748ff869e197"
       ]
     },
     "source:scripts/packages.mjs": {
@@ -2680,15 +2680,15 @@
       ]
     },
     "source:scripts/attack.mjs": {
-      "fingerprint": "dcb92906b5b1fc4d2a1c3ea27a20881c5a6e0725596715581d2e59867bbfe72c",
+      "fingerprint": "5de4677e26f04ff83ad00e79ae9318216fb2d47d080fea80212f7529a3ba456f",
       "snapshot": {
-        "scripts/attack.mjs": "e02f22bbb5636dd41b4e83f25bf2656a13e7108f7b985101f02081d2bef6e664"
+        "scripts/attack.mjs": "bcd75cfcc3aec17a4ab6669921d785536b1d49b36341f115fd497a2b6643a66e"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "head": "1121cf263eb1c6a408c69c8ed6a9748ff869e197",
       "outcome": "no-change",
-      "reason": "A command of the repository only",
+      "reason": "Builds before it attacks; a command of the repository only",
       "evidence": [
-        "Changed: scripts/attack.mjs at 620b48c9728d599a6d8377b32c56c81e90773e39"
+        "Changed: scripts/attack.mjs at 1121cf263eb1c6a408c69c8ed6a9748ff869e197"
       ]
     }
   }

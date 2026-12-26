@@ -111,9 +111,15 @@ const baselines = await Promise.all(
   projects.map((project) => run(project, undefined)),
 );
 
-if (baselines.some(({ code, failures }) => code !== 0 || failures !== 0)) {
+const red = projects.filter((_, index) => {
+  const { code, failures } = baselines[index];
+
+  return code !== 0 || failures !== 0;
+});
+
+if (red.length > 0) {
   console.error(
-    "The baseline is not green; a mutation run against it proves nothing.",
+    `These tests are red before any mistake is planted: ${red.join(", ")}. A mutation run against them proves nothing. Without \`pnpm build\` the bindings are always red.`,
   );
   process.exit(1);
 }

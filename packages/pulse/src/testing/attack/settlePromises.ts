@@ -1,4 +1,4 @@
-/** More than any chain of awaits between two requests. */
+/** More turns than a usual chain of promises needs. */
 const TURNS = 50;
 
 /** Lets every promise go on that does not wait for a timer. */

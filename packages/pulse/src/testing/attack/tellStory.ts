@@ -70,7 +70,7 @@ export const tellStory = async <App>(
     clock: world.clock,
     answer: () =>
       new Promise((resolve, reject) => {
-        // Nobody is there any more to let the check wait.
+        // Only `check` can ask now, and no step comes any more that could answer it.
         if (isOver) {
           resolve();
 
@@ -182,7 +182,7 @@ export const tellStory = async <App>(
 
     return next;
   } catch (error) {
-    // It has its story already.
+    // The error of a failed request carries its story already.
     if (failures.includes(error)) {
       throw error;
     }

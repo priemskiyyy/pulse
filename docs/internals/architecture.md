@@ -46,7 +46,7 @@ The queue drains while running and not already draining, so an observation made 
 
 The first four compare the real Pulse with `truth/foldHistory.ts`: a plain loop over the list of what the source said, written from the documentation, that uses no code of Pulse. It is short enough to be read at once, and it is the first place to look at when the two disagree: the checker can be wrong too. `orders.test.ts` needs no such fold. It plays every order of a few steps and checks the laws on what was told.
 
-`pnpm test:oracles` runs the four, `pnpm test:orders` every order of four steps, and `PULSE_DEPTH=6 pnpm test:orders` every order of six. `pnpm test:tear` runs the two models, which need Bun; `PULSE_RUNS` says how many stories. A failure prints the shortest story it found and how to play it again. The long versions run at night.
+`pnpm test:oracles` runs the four, `pnpm test:orders` every order of four steps, and `PULSE_DEPTH=6 pnpm test:orders` every order of six. `pnpm test:tear` runs the two models, which need Bun; `PULSE_RUNS` says how many stories. A failure prints the shortest story it found and how to play it again. `pnpm attack` runs the long versions one after the other, and so does CI at night.
 
 ## Invariants and their tests
 

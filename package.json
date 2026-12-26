@@ -21,6 +21,7 @@
     "test:evals": "node evals/run.mjs prove",
     "test:unit:watch": "vitest",
     "check": "node scripts/check.mjs",
+    "attack": "node scripts/attack.mjs",
     "test:lint": "node scripts/verify-lint-rules.mjs",
     "test:any": "node scripts/verify-no-any.mjs",
     "test:package": "node scripts/verify-packages.mjs",

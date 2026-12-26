@@ -12,8 +12,8 @@ env:
   TZ: UTC
 
 jobs:
-  # What takes minutes, which is too long for every push.
-  laws:
+  # What takes minutes, which is too long for every push. The same command runs on your machine.
+  attack:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -29,18 +29,5 @@ jobs:
         with:
           bun-version: "1.4.5"
 
-      - name: Every order of events, two longer
-        run: pnpm test:orders
-        env:
-          PULSE_DEPTH: "6"
-
-      - name: More stories of two Pulses on one host
-        run: pnpm test:tear
-        env:
-          PULSE_RUNS: "5000"
-
-      - name: The mistakes that the tests have to notice
-        run: pnpm test:mutation
-
-      - name: The ticket of the eval can be solved
-        run: pnpm test:evals
+      - name: Attack Pulse
+        run: pnpm attack

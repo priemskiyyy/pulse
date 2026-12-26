@@ -67,4 +67,4 @@ and Trace, and it follows their conventions. Before changing code, read
   every `tsconfig.json`, since 7 no longer knows it. No type may be `any`, also
   when nobody wrote it: `pnpm test:any` finds what TypeScript inferred.
 - Verify with `pnpm check` and read the output. After a change of a rule in the
-  core or an adapter, run `pnpm test:mutation` and `pnpm test:tear` too.
+  core or an adapter, run `pnpm attack` too.

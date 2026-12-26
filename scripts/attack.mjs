@@ -51,6 +51,17 @@ const chosen = ATTACKS.filter(
   ({ name }) => wanted.length === 0 || wanted.includes(name),
 );
 
+// The bindings are tested against the built core, and an old build would answer for new code.
+const build = spawnSync("pnpm", ["--silent", "run", "build"], {
+  cwd: workspace,
+  encoding: "utf8",
+});
+
+if (build.status !== 0) {
+  console.error(`The build failed.\n${build.stdout}${build.stderr}`);
+  process.exit(1);
+}
+
 const failed = [];
 
 // One after the other: each of them already uses every core.

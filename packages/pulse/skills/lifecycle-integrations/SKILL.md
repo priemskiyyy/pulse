@@ -392,6 +392,7 @@ A background event can be the last JavaScript that runs, and work it starts may 
 
 - Every service that pauses or resumes work applies the current state when it attaches, then follows changes. If one only listens to `on()`, move it to `observeForegroundEligibility` or call its reaction once before subscribing.
 - Each service's policy for `unknown` and for interaction-only changes is explicit in code. If a check reads `phase !== "foreground"` without a stated policy, name the policy as in the table above.
+- Each service that keeps in step with the lifecycle holds against `attack` from `@priemskiyyy/pulse/testing`, with its policy as the `check`. The test-lifecycle skill shows how. If it fails, the numbered story in the error is the case that the service forgot.
 - Calling a service's stop function stops its subscription and the work it started: switching tabs afterwards triggers nothing. If work continues, return one function that stops both.
 - A search for `setEventListener` finds one call, at bootstrap. Move any call from a component or screen to the entry module.
 - A search for `observedAway` finds no authorization, session expiry or billing decision. Move such a decision to the server.

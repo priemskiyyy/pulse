@@ -97,24 +97,24 @@
       ]
     },
     "skill:packages/pulse/skills/test-lifecycle/SKILL.md": {
-      "fingerprint": "5ff4c7cb9f049329415aa99b5144ccaa77f0ea73a6ad09586b7a489a62c7a554",
+      "fingerprint": "acf8e33532b094c843b5771329c09552b9f0f7c19f671230317e9f8a60db9998",
       "snapshot": {
-        "docs/testing.md": "3b835764aa1351e3851e07986eeb345eefdc24973f51fa7acc992051353b3d13",
-        "packages/pulse/skills/test-lifecycle/SKILL.md": "73a4672076f0e97809cf8eb8b95387e1018d994a7f4c9e16af404fa427f4850b",
+        "docs/testing.md": "9e4dd1411f67e07e2eb4bd0680998d489d88c2b3d6c81c14db3dd7b86a845b68",
+        "packages/pulse/skills/test-lifecycle/SKILL.md": "89670cb48c6bfe6000844b346286e0bd42997e8221bc4b84815fffe363022387",
         "packages/pulse/skills/test-lifecycle/references/mock-adapter.md": "f4af5ccca40e6c49e886dee1f00945d279980028a3eb8d9386802177474f8356",
-        "packages/pulse/src/testing/attack.ts": "b93f4eba595b6b60bcb5a6117318b8c447b0e006cbb5cd4963bdcc88056f05d5",
+        "packages/pulse/src/testing/attack.ts": "db665b3b4e9df08c5dd2c9afabd30bb26c50939605300cfab643c61fdf5743a2",
         "packages/pulse/src/testing/createMockAdapter.ts": "aea90bc1f022d0c244b011ff01018d0b6ad640b65b237ef113eb223ec1fa6b06",
         "packages/pulse/src/testing/createTestClock.ts": "5979453b177f442537805ebdeb5eff80597be6d05d8c7343071288c2714d42aa",
-        "packages/pulse/src/testing/types/Attack.ts": "1cdb46f12e1310505ed07578c1d26408fe49444342027c88a90c8aa5ecbda3ba",
+        "packages/pulse/src/testing/types/Attack.ts": "79372866885237b7f086722971f817183d78e8db726b81ff214139dd7cb337b4",
         "packages/pulse/src/testing/types/AttackTools.ts": "9e0532725f16a5f8f5bfa55c6e41b09293daaa8fe1c763b7d2384c21e7b35f24",
         "packages/pulse/src/testing/types/MockLifecycleAdapter.ts": "23582bc58653beb3eeeb1d44315c6bf2c67f9069306cb528ea056063191d6f27",
         "packages/pulse/src/testing/types/TestClock.ts": "1537c371a86bfbeddae247982628aeb149f67a902c633e53f0f840af4692e51b"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "head": "476ae87f734b19251f16f31d48ed1ba29e6b8ea6",
       "outcome": "updated",
-      "reason": "Teaches attack with a service and its test, says what it cannot find, and moves the table of the mock adapter into a reference that names the order of calls from inside a callback",
+      "reason": "Says that a check may answer false as well as throw",
       "evidence": [
-        "Changed: docs/testing.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/pulse/skills/test-lifecycle/references/mock-adapter.md, packages/pulse/src/testing/attack.ts, packages/pulse/src/testing/createMockAdapter.ts, packages/pulse/src/testing/types/Attack.ts, packages/pulse/src/testing/types/AttackTools.ts, packages/pulse/src/testing/types/MockLifecycleAdapter.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+        "Changed: docs/testing.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/pulse/src/testing/attack.ts, packages/pulse/src/testing/types/Attack.ts at 476ae87f734b19251f16f31d48ed1ba29e6b8ea6"
       ]
     },
     "skill:packages/pulse/skills/write-adapter/SKILL.md": {
@@ -200,7 +200,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "387da653a2515112c61f377f681458c7758c6209cb4781a49b875d1196d74b5a",
+      "fingerprint": "6f2236d17ef3f6f092c066e3047b495d5b33ff1fde2bfb259e82a4748e09d519",
       "snapshot": {
         "README.md": "147c155412e14a7a89ae7c72844a94114c7ca3c1df9318b2930e298c874f9b27",
         "_artifacts/domain_map.yaml": "5bd02dc3b6fe06a3bafcdb76029ae22309e45378faa959d971cb253b6be7124b",
@@ -216,7 +216,7 @@
         "docs/solid.md": "4214e06ded01eb4acfc85cacf35d0913fc7dace42d0609499caecb84f808a497",
         "docs/states-and-transitions.md": "5d00f943cfd630c6e0c5f938813604b63d90aedae3dd7ca5ecd44fbfc615d4ee",
         "docs/svelte.md": "adf225553ba6cd58ddade0dcfb694e2270d281cf466f4e5724cb93f610756153",
-        "docs/testing.md": "3b835764aa1351e3851e07986eeb345eefdc24973f51fa7acc992051353b3d13",
+        "docs/testing.md": "9e4dd1411f67e07e2eb4bd0680998d489d88c2b3d6c81c14db3dd7b86a845b68",
         "docs/vue.md": "3d1cc2480268c779da22b2b07f22fd9fee5e912c913c4e9b3f49d5f0701c5a98",
         "examples/shared/recipes/installPulseQueryFocus.ts": "08ae3897ff4bf565dca0d7bb7281a013e72f0da510d333d59e01bdfaab446de0",
         "examples/shared/recipes/observeForegroundEligibility.ts": "71d907a5cfd22d782ab71e216bf151c5dbf02d644a164c05e5f435b631e5324b",
@@ -226,7 +226,7 @@
         "packages/pulse/skills/pulse-runtime/SKILL.md": "672d3e81df8f1fe4eadf4d46947fdbc83c18e9e84d9e77723377f8ab16b6e6f5",
         "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "d0594be52f2eb60b17503f20d184098e43215f82180c9924850c13a33b586fb2",
         "packages/pulse/skills/react-native-adapter/SKILL.md": "ba8f89b2c9007b6eb7e5a6c06a9e5e58d43a9eabfd5dec07048930b95f1494a6",
-        "packages/pulse/skills/test-lifecycle/SKILL.md": "73a4672076f0e97809cf8eb8b95387e1018d994a7f4c9e16af404fa427f4850b",
+        "packages/pulse/skills/test-lifecycle/SKILL.md": "89670cb48c6bfe6000844b346286e0bd42997e8221bc4b84815fffe363022387",
         "packages/pulse/skills/test-lifecycle/references/mock-adapter.md": "f4af5ccca40e6c49e886dee1f00945d279980028a3eb8d9386802177474f8356",
         "packages/pulse/skills/write-adapter/SKILL.md": "736525d3f3557c9770b2623abf1c8adf5b3adad80704eeae0157464a32894032",
         "packages/pulse/src/adapters/browser/browser.ts": "1949676857edcd2c7d8651c726de512328e74dd2a9a90680835f46809ea7a053",
@@ -236,12 +236,12 @@
         "packages/pulse/src/adapters/react-native/types/AppStateLike.ts": "f4b6441ea09e5f1f5c19698a629e3f163dbfd4f69a141e8da2bdb3d161e9fa64",
         "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "212b39342f5c1ba311f5bafbaa80b0b0ab9fc3734b0311cbc3af2000967a3f2d",
         "packages/pulse/src/adapters/react-native/utils/constants/states.ts": "e318d67cc4257049ec23736764b76d6c358bf2d6500ae9c1bd8b92edf20f3dcc",
-        "packages/pulse/src/testing/attack.ts": "b93f4eba595b6b60bcb5a6117318b8c447b0e006cbb5cd4963bdcc88056f05d5",
+        "packages/pulse/src/testing/attack.ts": "db665b3b4e9df08c5dd2c9afabd30bb26c50939605300cfab643c61fdf5743a2",
         "packages/pulse/src/testing/createMockAdapter.ts": "aea90bc1f022d0c244b011ff01018d0b6ad640b65b237ef113eb223ec1fa6b06",
         "packages/pulse/src/testing/createTestClock.ts": "5979453b177f442537805ebdeb5eff80597be6d05d8c7343071288c2714d42aa",
         "packages/pulse/src/testing/testLifecycleAdapter.ts": "c3503013a8d4c274f8380c4ab93f2ab6540b8faf4428d58dbd6fb0e16867fe01",
         "packages/pulse/src/testing/types/AdapterConformanceHarness.ts": "edf6236faa23ff46678579db6d66159348a413347f3e6d5fa6669402e14f56ca",
-        "packages/pulse/src/testing/types/Attack.ts": "1cdb46f12e1310505ed07578c1d26408fe49444342027c88a90c8aa5ecbda3ba",
+        "packages/pulse/src/testing/types/Attack.ts": "79372866885237b7f086722971f817183d78e8db726b81ff214139dd7cb337b4",
         "packages/pulse/src/testing/types/AttackTools.ts": "9e0532725f16a5f8f5bfa55c6e41b09293daaa8fe1c763b7d2384c21e7b35f24",
         "packages/pulse/src/testing/types/MockLifecycleAdapter.ts": "23582bc58653beb3eeeb1d44315c6bf2c67f9069306cb528ea056063191d6f27",
         "packages/pulse/src/testing/types/TestClock.ts": "1537c371a86bfbeddae247982628aeb149f67a902c633e53f0f840af4692e51b",
@@ -272,11 +272,11 @@
         "packages/vue/src/composables/usePulse.ts": "34592756833ff3653f8d1a19c2cdf13efac8fe24d8458d54fc76f512508ecac0",
         "packages/vue/src/context/PulseProvider.ts": "ba98dc1d545ef2e456b66044b59a269c3ae7670606b06b8de571064da0838571"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
-      "outcome": "updated",
-      "reason": "skill_tree.yaml names the new sources, the reference and the purpose of test-lifecycle, and skill_spec.md the attacks in its domain",
+      "head": "476ae87f734b19251f16f31d48ed1ba29e6b8ea6",
+      "outcome": "no-change",
+      "reason": "The skill tree and the spec name these files and purposes already",
       "evidence": [
-        "Changed: _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/custom-adapters.md, docs/states-and-transitions.md, docs/testing.md, packages/pulse/skills/lifecycle-integrations/SKILL.md, packages/pulse/skills/pulse-runtime/references/delivery-order.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/pulse/skills/test-lifecycle/references/mock-adapter.md, packages/pulse/skills/write-adapter/SKILL.md, packages/pulse/src/testing/attack.ts, packages/pulse/src/testing/createMockAdapter.ts, packages/pulse/src/testing/testLifecycleAdapter.ts, packages/pulse/src/testing/types/Attack.ts, packages/pulse/src/testing/types/AttackTools.ts, packages/pulse/src/testing/types/MockLifecycleAdapter.ts, packages/pulse/src/types/ObservableValue.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+        "Changed: docs/testing.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/pulse/src/testing/attack.ts, packages/pulse/src/testing/types/Attack.ts at 476ae87f734b19251f16f31d48ed1ba29e6b8ea6"
       ]
     },
     "source:packages/react/README.md": {
@@ -712,15 +712,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "7b1b96f0260dabfa2b4086296a741f68fc9b125bb87fc6b40db925e1a7b0dbf3",
+      "fingerprint": "46271ade56ffc587ee5c2b8ef908ed579a6c4f13e0802f578b6dde3a543c6539",
       "snapshot": {
-        "scripts/mutants.mjs": "99afa87c0aa05a51d8bbfb461a57a43fed6277bcef58e67851b66c4f272d3bac"
+        "scripts/mutants.mjs": "aba62c0d0489fd93a6c0f6113e18c7a7656963a50b11474e7cc31f00ebbf27ba"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "head": "476ae87f734b19251f16f31d48ed1ba29e6b8ea6",
       "outcome": "no-change",
       "reason": "More planted mistakes, for the tests of the repository only",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 620b48c9728d599a6d8377b32c56c81e90773e39"
+        "Changed: scripts/mutants.mjs at 476ae87f734b19251f16f31d48ed1ba29e6b8ea6"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -2572,15 +2572,15 @@
       ]
     },
     "source:packages/pulse/src/testing/attack.test.ts": {
-      "fingerprint": "e5561f1d35eae937ff8c5e7ddba439db9df4355b971be0d2a5397a1c7c5a455c",
+      "fingerprint": "c46416b24cc655947cafbf9067155c5987f7d713e027dac221bf3d13a8bd4eb2",
       "snapshot": {
-        "packages/pulse/src/testing/attack.test.ts": "5327f8f5b44f717ccbc4c2e6cc08670db0bc821fe9950b0e746fcef15fd3f55b"
+        "packages/pulse/src/testing/attack.test.ts": "6a361c2d6e6dc0a4f624eb81818c7cb007785234e1cd5958153c089a5f0c2700"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "head": "476ae87f734b19251f16f31d48ed1ba29e6b8ea6",
       "outcome": "no-change",
       "reason": "A test of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: packages/pulse/src/testing/attack.test.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+        "Changed: packages/pulse/src/testing/attack.test.ts at 476ae87f734b19251f16f31d48ed1ba29e6b8ea6"
       ]
     },
     "source:packages/pulse/src/testing/attack/constants/states.ts": {
@@ -2608,27 +2608,27 @@
       ]
     },
     "source:packages/pulse/src/testing/attack/settlePromises.ts": {
-      "fingerprint": "98c2dac1c01644dfe96679bf8f0b69ae1ff89a5c995903724eb0313d13642ad8",
+      "fingerprint": "bc307ab59ba9d362b6eb6d126c62964bbb40e620d8dbbd2316442e8a763d6f4c",
       "snapshot": {
-        "packages/pulse/src/testing/attack/settlePromises.ts": "c6ade279b048be7ac1e59f7d6a6369c80346c861adfb2b4b916f768408c7f904"
+        "packages/pulse/src/testing/attack/settlePromises.ts": "3c935a41d48175372eeed5ca73bd56316966ca0eeb308f7ec90a03e3743e3a7f"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "head": "476ae87f734b19251f16f31d48ed1ba29e6b8ea6",
       "outcome": "no-change",
       "reason": "A part of attack that is not exported; test-lifecycle teaches what can be seen of it",
       "evidence": [
-        "Changed: packages/pulse/src/testing/attack/settlePromises.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+        "Changed: packages/pulse/src/testing/attack/settlePromises.ts at 476ae87f734b19251f16f31d48ed1ba29e6b8ea6"
       ]
     },
     "source:packages/pulse/src/testing/attack/tellStory.ts": {
-      "fingerprint": "ff0a83eebc5cfe9449726fc5ef0b3477fdf6bd0d57d7dd9f0cf66e19ad0b2f7c",
+      "fingerprint": "6ce72bcb784d31e9d631b5cc20bd613a96f701457b812707df2e35f57ad65ccf",
       "snapshot": {
-        "packages/pulse/src/testing/attack/tellStory.ts": "ec64f45c982ffaa38ffb50ada50b5fe24fb88b371b4fcdcd24ab4b9daba19a21"
+        "packages/pulse/src/testing/attack/tellStory.ts": "017f777fc4744ff30d8eb87e163f8b1d0d19fe8e8d7861d219097807a55a0b9d"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "head": "476ae87f734b19251f16f31d48ed1ba29e6b8ea6",
       "outcome": "no-change",
       "reason": "A part of attack that is not exported; test-lifecycle teaches what can be seen of it",
       "evidence": [
-        "Changed: packages/pulse/src/testing/attack/tellStory.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+        "Changed: packages/pulse/src/testing/attack/tellStory.ts at 476ae87f734b19251f16f31d48ed1ba29e6b8ea6"
       ]
     },
     "source:packages/pulse/src/testing/attack/types/AttackBeginning.ts": {
@@ -2644,15 +2644,15 @@
       ]
     },
     "source:packages/pulse/src/testing/attack/types/AttackStep.ts": {
-      "fingerprint": "49038fc461758c325d58282f012956bad3a92da5c2413ba4d21efe69aee18c34",
+      "fingerprint": "da1188463d4bf84584fcaac2ad6365db72663913568209324aa26ce3c2dc4bb6",
       "snapshot": {
-        "packages/pulse/src/testing/attack/types/AttackStep.ts": "0a4a25fd66f424c8d9743cacdf075339adc6a773964aac457b554b748c121829"
+        "packages/pulse/src/testing/attack/types/AttackStep.ts": "8e25cfa96a7827f76ba8f9c1e525f97f0d81959c050334e99f5459d100ae8a7b"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "head": "476ae87f734b19251f16f31d48ed1ba29e6b8ea6",
       "outcome": "no-change",
       "reason": "A part of attack that is not exported; test-lifecycle teaches what can be seen of it",
       "evidence": [
-        "Changed: packages/pulse/src/testing/attack/types/AttackStep.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+        "Changed: packages/pulse/src/testing/attack/types/AttackStep.ts at 476ae87f734b19251f16f31d48ed1ba29e6b8ea6"
       ]
     },
     "source:packages/pulse/src/testing/attack/types/AttackWorld.ts": {

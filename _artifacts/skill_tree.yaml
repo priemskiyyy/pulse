@@ -116,20 +116,26 @@ skills:
     domain: testing
     package: packages/pulse
     path: skills/test-lifecycle/SKILL.md
-    description: "Use when testing app code that follows the lifecycle with @priemskiyyy/pulse/testing: scripting foreground and background changes, testing how long the user was away, testing a late first state or an adapter error, and checking that the code unsubscribes and never starts or disposes the Pulse. Not for proving a custom adapter (write-adapter)."
+    description: "Use when testing app code that follows the lifecycle with @priemskiyyy/pulse/testing: attacking it with every short story of a lifecycle, scripting foreground and background changes, testing how long the user was away, testing a late first state or an adapter error, and checking that the code unsubscribes and never starts or disposes the Pulse. Not for proving a custom adapter (write-adapter)."
     sources:
+      - src/testing/attack.ts
       - src/testing/createMockAdapter.ts
       - src/testing/createTestClock.ts
+      - src/testing/types/Attack.ts
+      - src/testing/types/AttackTools.ts
       - src/testing/types/MockLifecycleAdapter.ts
       - src/testing/types/TestClock.ts
       - priemskiyyy/pulse:docs/testing.md
+    references:
+      - references/mock-adapter.md
     requires:
       - pulse-runtime
     purpose:
       "Teach tests that drive a real Pulse over the scriptable mock adapter and
       a manual clock: no faked document visibility, no sleeping, no fake timers,
-      one Pulse per test, and assertions on what the code under test subscribed
-      to and cleaned up."
+      one Pulse per test, an attack for code that has to keep in step with the
+      lifecycle, and assertions on what the code under test subscribed to and
+      cleaned up."
   - name: migrate-to-pulse
     slug: migrate-to-pulse
     domain: adoption

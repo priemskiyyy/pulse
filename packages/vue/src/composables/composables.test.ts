@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { Pulse, UNKNOWN_LIFECYCLE_STATE } from "@priemskiyyy/pulse";
 import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
-import { createMockAdapter } from "@priemskiyyy/pulse/testing";
+import { attack, createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { useLifecycle } from "src/composables/useLifecycle";
 import { usePulse } from "src/composables/usePulse";
 import { PulseProvider } from "src/context/PulseProvider";
@@ -205,4 +205,15 @@ test("a source that wakes up with its first listener is read after that", () => 
   expect(value?.value.phase).toBe("foreground");
 
   unmount();
+});
+
+test("whatever the host does, useLifecycle has what Pulse says", async () => {
+  await attack({
+    steps: 2,
+    create: ({ pulse }) => mount(() => useLifecycle(pulse)),
+    check: ({ app: { value, unmount }, pulse }) => {
+      expect(value?.value).toEqual(pulse.state.get());
+      unmount();
+    },
+  });
 });

@@ -1,6 +1,6 @@
 import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
 import { Pulse } from "@priemskiyyy/pulse";
-import { createMockAdapter } from "@priemskiyyy/pulse/testing";
+import { attack, createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { expect, test, vi } from "vitest";
 import { observeForegroundEligibility } from "example-shared/recipes/observeForegroundEligibility";
 
@@ -95,4 +95,23 @@ test("I-017 stopping the service removes only its subscription and starts or dis
   stop();
   expect(count()).toBe(0);
   pulse.dispose();
+});
+
+test("whatever the host does, eligible means foreground, and nothing is told twice", async () => {
+  await attack({
+    steps: 3,
+    create: ({ pulse }) => {
+      const told: boolean[] = [];
+
+      observeForegroundEligibility(pulse, (eligible) => told.push(eligible));
+
+      return told;
+    },
+    check: ({ app: told, pulse }) => {
+      expect(told.at(-1)).toBe(pulse.state.get().phase === "foreground");
+      expect(told.filter((eligible, at) => eligible === told[at - 1])).toEqual(
+        [],
+      );
+    },
+  });
 });

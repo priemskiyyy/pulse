@@ -1,14 +1,17 @@
 ---
 name: test-lifecycle
-description: "Use when testing app code that follows the lifecycle with @priemskiyyy/pulse/testing: scripting foreground and background changes, testing how long the user was away, testing a late first state or an adapter error, and checking that the code unsubscribes and never starts or disposes the Pulse. Not for proving a custom adapter (write-adapter)."
+description: "Use when testing app code that follows the lifecycle with @priemskiyyy/pulse/testing: attacking it with every short story of a lifecycle, scripting foreground and background changes, testing how long the user was away, testing a late first state or an adapter error, and checking that the code unsubscribes and never starts or disposes the Pulse. Not for proving a custom adapter (write-adapter)."
 metadata:
-  purpose: "Teach tests that drive a real Pulse over the scriptable mock adapter and a manual clock: no faked document visibility, no sleeping, no fake timers, one Pulse per test, and assertions on what the code under test subscribed to and cleaned up."
+  purpose: "Teach tests that drive a real Pulse over the scriptable mock adapter and a manual clock: no faked document visibility, no sleeping, no fake timers, one Pulse per test, an attack for code that has to keep in step with the lifecycle, and assertions on what the code under test subscribed to and cleaned up."
   type: core
   library: "@priemskiyyy/pulse"
   library_version: "0.1.1"
 sources:
+  - src/testing/attack.ts
   - src/testing/createMockAdapter.ts
   - src/testing/createTestClock.ts
+  - src/testing/types/Attack.ts
+  - src/testing/types/AttackTools.ts
   - src/testing/types/MockLifecycleAdapter.ts
   - src/testing/types/TestClock.ts
   - priemskiyyy/pulse:docs/testing.md
@@ -27,6 +30,7 @@ This skill builds on pulse-runtime; read it first for snapshots, transitions and
 - Start from a known baseline and script transitions with `emit`; the baseline is never an event (see Setup).
 - Move away times with `createTestClock`, never with sleeps or fake timers (see Move the clock).
 - Pass `onError` and assert what it receives, instead of relying on the console (see Test errors through onError).
+- Attack code that has to keep in step with the lifecycle, after its first ordinary test (see Attack the app with every short story).
 
 ## Setup
 
@@ -119,6 +123,80 @@ test("pauses on background and stops listening when stopped", () => {
 - The last assertion proves the service stopped only its own subscription and left the observation running.
 - To prove a service never starts the Pulse, hand it an unstarted one and assert `mock.stats().observationsStarted` stays `0`.
 
+### Attack the app with every short story
+
+Use this for code that keeps something in step with the lifecycle, such as a socket, a poller or a refresh on return. It finds the stories that nobody thinks of: an app that is created before Pulse starts, a host that loses track, a clock that is set back, and answers that come late, come swapped or fail.
+
+```ts
+// src/keepInboxFresh.ts
+import type { Pulse } from "@priemskiyyy/pulse";
+
+export const keepInboxFresh = (
+  pulse: Pick<Pulse, "on">,
+  load: () => Promise<string[]>,
+  show: (messages: string[]) => void,
+) => {
+  let isLoading = false;
+
+  return pulse.on("foreground", () => {
+    if (isLoading) {
+      return;
+    }
+
+    isLoading = true;
+    load()
+      .then(show)
+      .catch((error: unknown) => console.warn("The old messages stay", error))
+      .finally(() => {
+        isLoading = false;
+      });
+  });
+};
+```
+
+```ts
+import { attack } from "@priemskiyyy/pulse/testing";
+import { expect, test, vi } from "vitest";
+
+import { keepInboxFresh } from "src/keepInboxFresh";
+
+test("the inbox is never loaded twice at once", async () => {
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+
+  await attack({
+    create: ({ pulse, answer }) => {
+      const server = { open: 0, mostAtOnce: 0 };
+
+      const load = async () => {
+        server.open += 1;
+        server.mostAtOnce = Math.max(server.mostAtOnce, server.open);
+
+        try {
+          await answer();
+
+          return ["a message"];
+        } finally {
+          server.open -= 1;
+        }
+      };
+
+      keepInboxFresh(pulse, load, () => {});
+
+      return server;
+    },
+    check: ({ app }) => expect(app.mostAtOnce).toBeLessThan(2),
+  });
+});
+```
+
+- `create` builds the app anew for each story, from `{ pulse, adapter, clock, answer }`. `check` runs at the end of each story and throws when something is wrong. Say there what always has to be true, not what one story does.
+- A fake request waits for `answer()`. The attack decides when it ends, in which order and whether it fails. At the end every request has its answer.
+- It fails with the shortest story that breaks the app, in numbered lines. Make that story an ordinary test when you fix it.
+- `steps` is 4 by default, about 20,000 stories in a second. Take 2 for code that renders. Pass `settle: () => act(async () => {})` for React, and set `wait` to the threshold of the app.
+- An app that makes a Pulse of its own takes `adapter` and `clock.now`, and needs an `onError`.
+- A failed request that nobody catches shows up as an unhandled rejection of the test runner, once for each story. Read the first one: its message is the story.
+- It cannot find what `check` does not say or what needs a longer story, and it proves nothing about a real device.
+
 ### Script the source
 
 Use this when a test needs a duplicate snapshot, an error or a late baseline from the host.
@@ -145,19 +223,8 @@ test("a duplicate snapshot commits nothing", () => {
 });
 ```
 
-| Member                     | What it does                                                                           |
-| -------------------------- | -------------------------------------------------------------------------------------- |
-| `adapter`                  | The `LifecycleAdapter` to pass to `new Pulse`                                          |
-| `emit(state)`              | Sets the source snapshot and reports it to every open observation, duplicates included |
-| `error(error)`             | Reports an error to every open observation; the state does not change                  |
-| `resolveInitial()`         | With `deferInitial: true`, reports each held baseline that no later `emit` replaced    |
-| `stats()`                  | A frozen copy of the observations started, closed and active                           |
-| `unsafe.emitAfterCleanup`  | Calls the latest observation after its cleanup, for hostile tests                      |
-| `unsafe.errorAfterCleanup` | Reports an error to the latest observation after its cleanup, for hostile tests        |
-
 - `emit` before `start()` changes the snapshot that `start()` will report as its baseline.
-- A duplicate `emit` reaches Pulse, which commits nothing: no notification and no new sequence.
-- `stats()` answers `{ observationsStarted, observationsClosed, activeObservations }`.
+- [Mock adapter](references/mock-adapter.md) lists every member, and what each of them does from inside a callback.
 
 ### Test a baseline that arrives late
 
@@ -422,6 +489,7 @@ A Pulse cannot restart after `dispose()`, and a started one carries its snapshot
 
 ## Completion
 
+- Code that keeps something in step with the lifecycle is attacked, and `check` says the rule. If the attack passes at once, break the code on purpose and see it fail.
 - Each test creates its own mock adapter, clock and Pulse, and disposes the Pulse. If a test imports `src/lifecycle`, pass a per-test Pulse into the code under test instead.
 - Transitions are scripted from a known baseline with `emit`, and away times come from `advance`. If an expected event never arrives, check that the test started in foreground before the departure.
 - Tests assert cleanup through `mock.stats()` or by emitting after the code under test stopped. If neither appears, add the `activeObservations` assertion.

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { Pulse, UNKNOWN_LIFECYCLE_STATE } from "@priemskiyyy/pulse";
 import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
-import { createMockAdapter } from "@priemskiyyy/pulse/testing";
+import { attack, createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { act, cleanup, render } from "@testing-library/react";
 import { StrictMode, useLayoutEffect } from "react";
 import { useLifecycle } from "src/hooks/useLifecycle";
@@ -302,4 +302,23 @@ test("a source whose state is an instance of a class is read like any other one,
   view.unmount();
 
   expect(state.listeners.size).toBe(0);
+});
+
+test("whatever the host does, the screen shows what Pulse says", async () => {
+  await attack({
+    steps: 2,
+    settle: () => act(async () => {}),
+    create: ({ pulse }) =>
+      render(
+        <StrictMode>
+          <Label source={pulse} />
+        </StrictMode>,
+      ),
+    check: ({ app: { container, unmount }, pulse }) => {
+      const { phase, interaction } = pulse.state.get();
+
+      expect(container.textContent).toBe(`${phase}/${interaction}`);
+      unmount();
+    },
+  });
 });

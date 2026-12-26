@@ -1,6 +1,6 @@
 import { Pulse, UNKNOWN_LIFECYCLE_STATE } from "@priemskiyyy/pulse";
 import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
-import { createMockAdapter } from "@priemskiyyy/pulse/testing";
+import { attack, createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { cleanup, render } from "@testing-library/svelte";
 import { flushSync } from "svelte";
 import { afterEach, expect, test } from "vitest";
@@ -173,4 +173,26 @@ test("a source that wakes up with its first listener is read after that", () => 
   expect(lifecycle?.current.phase).toBe("foreground");
 
   unmount();
+});
+
+test("whatever the host does, useLifecycle has what Pulse says", async () => {
+  await attack({
+    steps: 2,
+    settle: () => flushSync(),
+    create: ({ pulse }) => {
+      let lifecycle: ReadableValue<LifecycleState> | undefined;
+
+      const { unmount } = render(View, {
+        read: () => {
+          lifecycle = useLifecycle(pulse);
+        },
+      });
+
+      return { unmount, read: () => lifecycle?.current };
+    },
+    check: ({ app: { read, unmount }, pulse }) => {
+      expect(read()).toEqual(pulse.state.get());
+      unmount();
+    },
+  });
 });

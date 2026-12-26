@@ -1,6 +1,6 @@
 import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
 import { Pulse } from "@priemskiyyy/pulse";
-import { createMockAdapter } from "@priemskiyyy/pulse/testing";
+import { attack, createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { focusManager } from "@tanstack/query-core";
 import { afterEach, expect, test } from "vitest";
 import { installPulseQueryFocus } from "example-shared/recipes/installPulseQueryFocus";
@@ -116,4 +116,21 @@ test("I-009 installing never starts Pulse, and the manager's own resubscription 
 
   expect(mock.stats().observationsStarted).toBe(1);
   expect(focusManager.isFocused()).toBe(true);
+});
+
+test("whatever the host does, Query is focused in the foreground and nowhere else", async () => {
+  await attack({
+    steps: 3,
+    create: ({ pulse }) => {
+      installPulseQueryFocus(pulse, focusManager);
+
+      return recordFocus();
+    },
+    check: ({ app: { stop }, pulse }) => {
+      const isFocused = focusManager.isFocused();
+
+      stop();
+      expect(isFocused).toBe(pulse.state.get().phase === "foreground");
+    },
+  });
 });

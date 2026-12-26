@@ -35,8 +35,30 @@ export const createMockAdapter = ({
   let started = 0;
   let closed = 0;
   let latest: LifecycleObserver | null = null;
-  let emissions = 0;
+  let waiting: (() => void)[] = [];
   const open = new Set<Observation>();
+
+  // A call from inside a callback first finishes what the outer one still has to deliver, so everybody hears everything in order.
+  const deliver = (tell: (observation: Observation) => void) => {
+    const deliveries = [...open].map((observation) => () => {
+      // A cleanup from an earlier callback closes that observation.
+      if (open.has(observation)) {
+        tell(observation);
+      }
+    });
+
+    waiting.push(...deliveries);
+
+    try {
+      for (let next = waiting.shift(); next; next = waiting.shift()) {
+        next();
+      }
+    } catch (error) {
+      waiting = [];
+
+      throw error;
+    }
+  };
 
   const getLatest = () => {
     if (latest === null) {
@@ -75,56 +97,31 @@ export const createMockAdapter = ({
     }),
     emit: (state: LifecycleState) => {
       current = state;
-      emissions += 1;
 
-      const emission = emissions;
-      const observations = [...open];
-
-      // Every pending baseline is stale now, even for a reentrant resolveInitial().
-      for (const observation of observations) {
+      // Every held baseline is stale now.
+      for (const observation of open) {
         observation.baseline = null;
       }
 
-      for (const observation of observations) {
-        // A reentrant emit already reached every open observation with a newer state.
-        if (emission !== emissions) {
-          return;
-        }
-
-        // A cleanup from an earlier callback in this loop closes that observation.
-        if (!open.has(observation)) {
-          continue;
-        }
-
-        observation.observer.next(state);
-      }
+      deliver(({ observer }) => observer.next(state));
     },
-    error: (error: unknown) => {
-      for (const observation of [...open]) {
-        // A cleanup from an earlier callback in this loop closes that observation.
-        if (!open.has(observation)) {
-          continue;
-        }
-
-        observation.observer.error(error);
-      }
-    },
+    error: (error: unknown) => deliver(({ observer }) => observer.error(error)),
     resolveInitial: () => {
-      for (const observation of [...open]) {
-        const { baseline } = observation;
+      const held = new Map(
+        [...open].map((observation) => [observation, observation.baseline]),
+      );
 
+      for (const observation of open) {
         observation.baseline = null;
-
-        if (baseline === null) {
-          continue;
-        }
-
-        if (!open.has(observation)) {
-          continue;
-        }
-
-        observation.observer.next(baseline);
       }
+
+      deliver((observation) => {
+        const baseline = held.get(observation) ?? null;
+
+        if (baseline !== null) {
+          observation.observer.next(baseline);
+        }
+      });
     },
     stats: () =>
       Object.freeze({

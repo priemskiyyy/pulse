@@ -13,6 +13,7 @@ test("every entry exports exactly its public runtime names", () => {
   expect(Object.keys(browser).sort()).toEqual(["browser"]);
   expect(Object.keys(reactNative).sort()).toEqual(["reactNative"]);
   expect(Object.keys(testing).sort()).toEqual([
+    "attack",
     "createMockAdapter",
     "createTestClock",
     "testLifecycleAdapter",

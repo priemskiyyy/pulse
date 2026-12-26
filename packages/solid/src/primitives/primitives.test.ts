@@ -1,6 +1,6 @@
 import { Pulse, UNKNOWN_LIFECYCLE_STATE } from "@priemskiyyy/pulse";
 import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
-import { createMockAdapter } from "@priemskiyyy/pulse/testing";
+import { attack, createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { createComponent, createRoot, createSignal, onMount } from "solid-js";
 import type { Accessor } from "solid-js";
 import { PulseProvider } from "src/context/PulseProvider";
@@ -203,4 +203,16 @@ test("a source that wakes up with its first listener is read after that", () => 
 
   expect(state().phase).toBe("foreground");
   dispose();
+});
+
+test("whatever the host does, useLifecycle has what Pulse says", async () => {
+  await attack({
+    steps: 2,
+    create: ({ pulse }) =>
+      createRoot((dispose) => ({ state: useLifecycle(pulse), dispose })),
+    check: ({ app: { state, dispose }, pulse }) => {
+      expect(state()).toEqual(pulse.state.get());
+      dispose();
+    },
+  });
 });

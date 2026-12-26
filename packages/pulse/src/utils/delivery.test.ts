@@ -192,6 +192,33 @@ test("state listeners run before transition listeners, whatever the registration
   expect(order).toEqual(["state", "event"]);
 });
 
+test("listeners of one kind run in the order in which they were added", () => {
+  const mock = createMockAdapter({ initial: FOREGROUND });
+  const pulse = new Pulse({ adapter: mock.adapter });
+  const order: string[] = [];
+  const stop = pulse.state.subscribe(() => order.push("gone"));
+
+  pulse.start();
+  order.length = 0;
+
+  for (const name of ["first", "second", "third"]) {
+    pulse.on("background", () => order.push(`event ${name}`));
+    pulse.state.subscribe(() => order.push(`state ${name}`));
+  }
+
+  stop();
+  mock.emit(BACKGROUND);
+
+  expect(order).toEqual([
+    "state first",
+    "state second",
+    "state third",
+    "event first",
+    "event second",
+    "event third",
+  ]);
+});
+
 test("C-063 an input sent from onError waits behind the current commit", () => {
   const { adapter, getObserver } = createCapturingAdapter();
   const order: string[] = [];

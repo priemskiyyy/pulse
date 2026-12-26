@@ -59,7 +59,10 @@ export const createLifecycleLab = ({
       return;
     }
 
-    if (now() - loadedAt < staleAfter) {
+    const age = now() - loadedAt;
+
+    // Below zero the clock was set back, so nobody knows how old the data is.
+    if (age >= 0 && age < staleAfter) {
       return;
     }
 

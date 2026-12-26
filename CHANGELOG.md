@@ -9,6 +9,9 @@
 - `browser({ target })` follows a frame that is observed before it has loaded into its real document. It used to stay on the empty first one, and told background for good.
 - `testLifecycleAdapter` notices what its checks say: an observation that another one takes over, a repeated cleanup that closes another observation, a first snapshot that comes after the cleanup, and an error without a text. An adapter with one of these mistakes passed before and fails now.
 - `testLifecycleAdapter` closes its first observation when the adapter throws at the second. It used to stay open in the host.
+- `testLifecycleAdapter` starts the adapter in the background too, sends the host away right after the start, sends it away twice, and starts again after the last cleanup. An adapter that was right only at first passed before and fails now.
+- New in `@priemskiyyy/pulse/testing`: `attack({ create, check })` tells your app every short story of a lifecycle, with late, swapped and failed answers, and fails with the shortest one that breaks it.
+- `createMockAdapter`: `emit`, `error` and `resolveInitial` from inside a callback come after what is still being told, so every observation hears the same order. An `emit` used to come first, and the other observations never heard the state before it.
 
 ## @priemskiyyy/pulse-react - Unreleased
 

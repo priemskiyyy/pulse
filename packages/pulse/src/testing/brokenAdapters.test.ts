@@ -125,6 +125,157 @@ const MISTAKES: Mistake[] = [
       }),
   },
   {
+    mistake: "says foreground at the start, wherever the app is",
+    lines: [
+      "maps background and foreground: After start in a background host, the adapter reported foreground/available instead of a background phase.",
+    ],
+    create: createAdapter((host) => (observer) => {
+      const stop = follow(host, observer.next);
+
+      observer.next(FOREGROUND);
+
+      return stop;
+    }),
+  },
+  {
+    mistake: "starts with what the host was when the adapter was created",
+    lines: [
+      "maps background and foreground: After start in a background host, the adapter reported foreground/available instead of a background phase.",
+    ],
+    create: (host) => {
+      const baseline = host.read();
+
+      return createAdapter(() => (observer) => {
+        const stop = follow(host, observer.next);
+
+        observer.next(baseline);
+
+        return stop;
+      })(host);
+    },
+  },
+  {
+    mistake: "says nothing when the app starts in the background",
+    lines: [
+      "maps background and foreground: After start in a background host, the adapter reported unknown/unknown instead of a background phase.",
+    ],
+    create: createAdapter((host) => (observer) => {
+      const stop = follow(host, observer.next);
+
+      if (host.read() === FOREGROUND) {
+        observer.next(FOREGROUND);
+      }
+
+      return stop;
+    }),
+  },
+  {
+    mistake: "says that a host in the background is not there",
+    lines: [
+      "maps background and foreground: After start in a background host, the adapter reported unknown/unknown instead of a background phase.",
+    ],
+    create: (host) => ({
+      ...createHostAdapter(host),
+      available: () => host.read() === FOREGROUND,
+    }),
+  },
+  {
+    mistake: "tells its first snapshot a moment later, when it is old",
+    lines: [
+      "maps background and foreground: After the host entered background right after the start, the adapter reported foreground/available instead of a background phase.",
+    ],
+    create: createAdapter((host) => (observer) => {
+      let isClosed = false;
+      const stop = follow(host, observer.next);
+      const baseline = host.read();
+
+      later(() => {
+        if (!isClosed) {
+          observer.next(baseline);
+        }
+      });
+
+      return () => {
+        isClosed = true;
+        stop();
+      };
+    }),
+  },
+  {
+    mistake: "tells the way out and back only once",
+    lines: [
+      "maps background and foreground: After the host entered background again, the adapter reported foreground/available instead of a background phase.",
+    ],
+    create: createAdapter((host) => (observer) => {
+      let changes = 0;
+
+      const stop = follow(host, (state) => {
+        changes += 1;
+
+        if (changes < 3) {
+          observer.next(state);
+        }
+      });
+
+      observer.next(host.read());
+
+      return stop;
+    }),
+  },
+  {
+    mistake: "comes back only once",
+    lines: [
+      "maps background and foreground: After the host returned to foreground again, the adapter reported background/unavailable instead of a foreground phase.",
+    ],
+    create: createAdapter((host) => (observer) => {
+      let returns = 0;
+
+      const stop = follow(host, (state) => {
+        if (state === FOREGROUND) {
+          returns += 1;
+        }
+
+        if (state === BACKGROUND || returns < 2) {
+          observer.next(state);
+        }
+      });
+
+      observer.next(host.read());
+
+      return stop;
+    }),
+  },
+  {
+    mistake: "shares one subscription, and never renews it",
+    lines: [
+      "removes every subscription when cleanup returns: Starting again installed no host subscription the harness can count.",
+    ],
+    create: createAdapter((host) => {
+      const observers = new Set<LifecycleObserver>();
+      let stop: (() => void) | null = null;
+
+      return (observer) => {
+        observers.add(observer);
+
+        if (stop === null) {
+          stop = follow(host, (state) =>
+            observers.forEach(({ next }) => next(state)),
+          );
+        }
+
+        observer.next(host.read());
+
+        return () => {
+          observers.delete(observer);
+
+          if (observers.size === 0) {
+            stop?.();
+          }
+        };
+      };
+    }),
+  },
+  {
     mistake: "never tells that the app has left",
     lines: [
       "maps background and foreground: After the host entered background, the adapter reported foreground/available instead of a background phase.",

@@ -3,8 +3,8 @@
 For each commit, Pulse runs these steps in order:
 
 1. The snapshot changes.
-2. Every state listener runs.
-3. Every transition listener runs.
+2. Every state listener runs, in the order in which they were added.
+3. Every transition listener runs, in the order in which they were added.
 4. Errors are reported.
 5. The `commit` diagnostic is delivered.
 

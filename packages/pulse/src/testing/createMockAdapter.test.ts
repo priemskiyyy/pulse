@@ -84,30 +84,85 @@ test("a reentrant resolveInitial during an emit cannot publish a stale baseline"
   expect(second.next.mock.calls).toEqual([[BACKGROUND]]);
 });
 
-test("a reentrant emit leaves every observation on the newest state", () => {
-  const mock = createMockAdapter({ initial: FOREGROUND });
-  const second = createObserver();
-  let hasReentered = false;
+/** Observes, and does `act` once, from inside the callback that hears `cue`. */
+const reenter = (
+  { adapter }: MockLifecycleAdapter,
+  cue: LifecycleState,
+  act: () => void,
+) => {
+  let hasActed = false;
 
-  mock.adapter.observe({
+  adapter.observe({
     next: (state) => {
-      if (state !== BACKGROUND) {
+      if (hasActed || state !== cue) {
         return;
       }
 
-      if (hasReentered) {
-        return;
-      }
-
-      hasReentered = true;
-      mock.emit(FOREGROUND);
+      hasActed = true;
+      act();
     },
     error: () => {},
+  });
+};
+
+test("an emit from inside a callback comes after the one before it, for every observation", () => {
+  const mock = createMockAdapter({ initial: FOREGROUND });
+  const second = createObserver();
+  let heardInside = 0;
+
+  reenter(mock, BACKGROUND, () => {
+    mock.emit(FOREGROUND);
+    heardInside = second.next.mock.calls.length;
   });
   mock.adapter.observe(second.observer);
   mock.emit(BACKGROUND);
 
-  expect(second.next.mock.calls.at(-1)).toEqual([FOREGROUND]);
+  expect(second.next.mock.calls).toEqual([
+    [FOREGROUND],
+    [BACKGROUND],
+    [FOREGROUND],
+  ]);
+  expect(heardInside).toBe(3);
+});
+
+test("an error from inside a callback comes after the state before it", () => {
+  const mock = createMockAdapter({ initial: FOREGROUND });
+  const heard: string[] = [];
+
+  reenter(mock, BACKGROUND, () => mock.error("lost"));
+  mock.adapter.observe({
+    next: ({ phase }) => heard.push(phase),
+    error: () => heard.push("lost"),
+  });
+  mock.emit(BACKGROUND);
+
+  expect(heard).toEqual(["foreground", "background", "lost"]);
+});
+
+test("an emit from inside a late baseline comes after that baseline, for every observation", () => {
+  const mock = createMockAdapter({ initial: FOREGROUND, deferInitial: true });
+  const second = createObserver();
+
+  reenter(mock, FOREGROUND, () => mock.emit(BACKGROUND));
+  mock.adapter.observe(second.observer);
+  mock.resolveInitial();
+
+  expect(second.next.mock.calls).toEqual([[FOREGROUND], [BACKGROUND]]);
+});
+
+test("an observer that throws leaves nothing behind for the next emit", () => {
+  const mock = createMockAdapter({ initial: FOREGROUND });
+  const second = createObserver();
+
+  reenter(mock, BACKGROUND, () => {
+    throw new Error("broken");
+  });
+  mock.adapter.observe(second.observer);
+
+  expect(() => mock.emit(BACKGROUND)).toThrow("broken");
+  mock.emit(FOREGROUND);
+
+  expect(second.next.mock.calls).toEqual([[FOREGROUND], [FOREGROUND]]);
 });
 
 test("errors reach every open observation and change nothing", () => {

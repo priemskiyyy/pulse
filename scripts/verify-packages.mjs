@@ -140,7 +140,12 @@ const RUNTIME_EXPORTS = {
   ".": ["Pulse", "PulseError", "UNKNOWN_LIFECYCLE_STATE"],
   "./browser": ["browser"],
   "./react-native": ["reactNative"],
-  "./testing": ["createMockAdapter", "createTestClock", "testLifecycleAdapter"],
+  "./testing": [
+    "attack",
+    "createMockAdapter",
+    "createTestClock",
+    "testLifecycleAdapter",
+  ],
 };
 
 try {
@@ -365,7 +370,7 @@ try {
     "neutral.ts",
     [
       'import { Pulse, UNKNOWN_LIFECYCLE_STATE, type LifecycleAdapter, type ForegroundEvent } from "@priemskiyyy/pulse";',
-      'import { createMockAdapter, createTestClock, testLifecycleAdapter } from "@priemskiyyy/pulse/testing";',
+      'import { attack, createMockAdapter, createTestClock, testLifecycleAdapter } from "@priemskiyyy/pulse/testing";',
       "",
       "const mock = createMockAdapter();",
       "const adapter: LifecycleAdapter = mock.adapter;",
@@ -374,6 +379,7 @@ try {
       'pulse.on("foreground", (event: ForegroundEvent) => event.observedAway);',
       "export const state = pulse.state.get() === UNKNOWN_LIFECYCLE_STATE;",
       "export const suite = testLifecycleAdapter;",
+      "export const stories = attack({ create: ({ pulse }) => pulse, check: ({ app }) => app.state.get() });",
       "",
       "// @ts-expect-error resume is not a transition.",
       'pulse.on("resume", () => {});',

@@ -107,16 +107,16 @@ Only an observed, adjacent change between known phases is a transition. Discover
 
 ## Entry points
 
-| Entry            | Exports                                                        |
-| ---------------- | -------------------------------------------------------------- |
-| `.`              | `Pulse`, `PulseError`, `UNKNOWN_LIFECYCLE_STATE` and the types |
-| `./browser`      | `browser({ target? })`                                         |
-| `./react-native` | `reactNative({ appState, platform })`                          |
-| `./testing`      | `createMockAdapter`, `createTestClock`, `testLifecycleAdapter` |
+| Entry            | Exports                                                                  |
+| ---------------- | ------------------------------------------------------------------------ |
+| `.`              | `Pulse`, `PulseError`, `UNKNOWN_LIFECYCLE_STATE` and the types           |
+| `./browser`      | `browser({ target? })`                                                   |
+| `./react-native` | `reactNative({ appState, platform })`                                    |
+| `./testing`      | `attack`, `createMockAdapter`, `createTestClock`, `testLifecycleAdapter` |
 
 ## Tests
 
-`@priemskiyyy/pulse/testing` needs no test runner. `testLifecycleAdapter(createHarness)` runs the adapter conformance checks and throws one error naming every failed check.
+`@priemskiyyy/pulse/testing` needs no test runner. `attack({ create, check })` tells your app every short story of a lifecycle and fails with the shortest one that breaks it. `testLifecycleAdapter(createHarness)` runs the adapter conformance checks and throws one error naming every failed check.
 
 ## License
 

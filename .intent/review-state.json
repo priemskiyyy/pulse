@@ -20,62 +20,62 @@
       ]
     },
     "skill:packages/pulse/skills/lifecycle-integrations/SKILL.md": {
-      "fingerprint": "2ff50f7bd09d85f43d634edca3a1f96e683660c1e7bae29421b9adcdd31f3fed",
+      "fingerprint": "42e483b4d7d88464ce778aa7b55d29661d57afab6941f9fb00121cd2b025c8d6",
       "snapshot": {
         "docs/recipes.md": "0d61951364ca6534d8c2f0603986e5035f9749964bdaedd6e2c58bb56ab0f27b",
-        "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
+        "docs/states-and-transitions.md": "5d00f943cfd630c6e0c5f938813604b63d90aedae3dd7ca5ecd44fbfc615d4ee",
         "examples/shared/recipes/installPulseQueryFocus.ts": "08ae3897ff4bf565dca0d7bb7281a013e72f0da510d333d59e01bdfaab446de0",
         "examples/shared/recipes/observeForegroundEligibility.ts": "71d907a5cfd22d782ab71e216bf151c5dbf02d644a164c05e5f435b631e5324b",
-        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "bf31eb902b1a9bc0d1daa8ab45efb494a3adcbdbcf178355bc07a0efbcb07300",
+        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "4cf1900d0eeff3dfd076dc798a8b18af60e694c12cce74ea7be1791a201516e5",
         "packages/pulse/src/types/ForegroundEvent.ts": "a84445a39499cbbbbe6b3f3a0f532a732fced4c3d05edfef7321f64872be7e8a",
         "packages/pulse/src/types/LifecycleSource.ts": "0e177233e9cc8ea050423a018842434ac17b7b5566d151145291f57aa445cf5b",
-        "packages/pulse/src/types/ObservableValue.ts": "b01d6ca55e91d1ba9ca6b318ea899cec803285dbb99d459cc4a601f62e01442b"
+        "packages/pulse/src/types/ObservableValue.ts": "94f4e2c18508fb3692ba80d8dfd1d86a5680f5f6144576d5b91c8592a372f6ed"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "updated",
-      "reason": "Says that unknown straight to foreground is no event, so a refresh on return does not run after a host that lost track",
+      "reason": "Completion asks for an attack on each service that keeps in step with the lifecycle",
       "evidence": [
-        "Changed: examples/shared/recipes/installPulseQueryFocus.ts, packages/pulse/skills/lifecycle-integrations/SKILL.md at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: docs/states-and-transitions.md, packages/pulse/skills/lifecycle-integrations/SKILL.md, packages/pulse/src/types/ObservableValue.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "skill:packages/pulse/skills/migrate-to-pulse/SKILL.md": {
-      "fingerprint": "137590d881839f5502bb8a020d276f8ef0e46dd7c4e1ac4b4a44e88a23d32ef9",
+      "fingerprint": "ed4e89c3c230e336c0b3dad5b6df7cdf91c8477d9b0c2a437cf710ba211985b0",
       "snapshot": {
         "README.md": "147c155412e14a7a89ae7c72844a94114c7ca3c1df9318b2930e298c874f9b27",
         "docs/browser.md": "18a000c13f9e49dde617dcef62791454cc05cb71194c8072be10fe8a004b2819",
         "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
-        "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
+        "docs/states-and-transitions.md": "5d00f943cfd630c6e0c5f938813604b63d90aedae3dd7ca5ecd44fbfc615d4ee",
         "packages/pulse/skills/migrate-to-pulse/SKILL.md": "e275968233fe6a667f6b034a528acd1e7d39b0eede56a20d7f1f3a15caa7bfa1",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c",
         "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "212b39342f5c1ba311f5bafbaa80b0b0ab9fc3734b0311cbc3af2000967a3f2d",
         "packages/pulse/src/utils/Pulse.ts": "941cd557185f2e26812414220ced0b7b1383407263959b05bc1a6e85331ec6a1"
       },
-      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "Read against the diff: only the status of the README changed, and the skill quotes the section on AppState and visibilitychange",
+      "reason": "Read against the diff: only the order inside a listener group is new in the states page, and this skill says nothing about order",
       "evidence": [
-        "Changed: README.md at dcb78d33dad62179224920312f4432a53cee10cc"
+        "Changed: docs/states-and-transitions.md at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "skill:packages/pulse/skills/pulse-runtime/SKILL.md": {
-      "fingerprint": "48cd0e83fa6414d617db7b68b257e14d7a56ea1847ef03e0d28307e74b34f5a4",
+      "fingerprint": "eec27d0c46dccbc4b532a135f2e328f60d42074e097d13d273dc1c6ab9095f0d",
       "snapshot": {
         "docs/getting-started.md": "570340621576bd771d80332b7bad1c715396dd00db69352d728c4c74e73d1f4b",
-        "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
+        "docs/states-and-transitions.md": "5d00f943cfd630c6e0c5f938813604b63d90aedae3dd7ca5ecd44fbfc615d4ee",
         "packages/pulse/skills/pulse-runtime/SKILL.md": "672d3e81df8f1fe4eadf4d46947fdbc83c18e9e84d9e77723377f8ab16b6e6f5",
-        "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "9603e0205efe1fadb4c6feb39a02d690157122ba0e438820f89cf8ec2627fc13",
+        "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "d0594be52f2eb60b17503f20d184098e43215f82180c9924850c13a33b586fb2",
         "packages/pulse/src/types/ForegroundEvent.ts": "a84445a39499cbbbbe6b3f3a0f532a732fced4c3d05edfef7321f64872be7e8a",
-        "packages/pulse/src/types/ObservableValue.ts": "b01d6ca55e91d1ba9ca6b318ea899cec803285dbb99d459cc4a601f62e01442b",
+        "packages/pulse/src/types/ObservableValue.ts": "94f4e2c18508fb3692ba80d8dfd1d86a5680f5f6144576d5b91c8592a372f6ed",
         "packages/pulse/src/types/PulseDiagnostic.ts": "00a2aa1fe2cd8def911cab94fa8d4b52f22e2df65ad8f76b76438101fe091ea7",
         "packages/pulse/src/types/PulseOptions.ts": "9824210dcc577f1173aae41fe12898c048ca5fcb618e172436911b1bc58eedda",
         "packages/pulse/src/utils/Pulse.ts": "941cd557185f2e26812414220ced0b7b1383407263959b05bc1a6e85331ec6a1",
         "packages/pulse/src/utils/PulseError.ts": "5170499a1f6f28f243f059c04547cf7fa630e4684b338bccfedaed06ae0a0139"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "updated",
-      "reason": "Says that dispose() is final wherever it is called, also inside now, available() and observe()",
+      "reason": "The reference on delivery order says that listeners of one kind run in the order in which they were added",
       "evidence": [
-        "Changed: packages/pulse/skills/pulse-runtime/SKILL.md, packages/pulse/src/utils/Pulse.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: docs/states-and-transitions.md, packages/pulse/skills/pulse-runtime/references/delivery-order.md, packages/pulse/src/types/ObservableValue.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "skill:packages/pulse/skills/react-native-adapter/SKILL.md": {
@@ -97,38 +97,42 @@
       ]
     },
     "skill:packages/pulse/skills/test-lifecycle/SKILL.md": {
-      "fingerprint": "71388ff8036e7bde5418ba7622f81cb4a28edce27e4c4e17e22be1ff413abd24",
+      "fingerprint": "5ff4c7cb9f049329415aa99b5144ccaa77f0ea73a6ad09586b7a489a62c7a554",
       "snapshot": {
-        "docs/testing.md": "c4ffbbc050a47dfe6c4e1495ffabb171e9c3b058b63609b6578ee5cf090ee470",
-        "packages/pulse/skills/test-lifecycle/SKILL.md": "ca456913e5f6578b857805f12afffd32b7e2244a7de0670e27c1749c292f6653",
-        "packages/pulse/src/testing/createMockAdapter.ts": "86c82021bdcba9e76699933468f04ad5d00201158f11ec7d8f97d558c9e73cf0",
+        "docs/testing.md": "3b835764aa1351e3851e07986eeb345eefdc24973f51fa7acc992051353b3d13",
+        "packages/pulse/skills/test-lifecycle/SKILL.md": "73a4672076f0e97809cf8eb8b95387e1018d994a7f4c9e16af404fa427f4850b",
+        "packages/pulse/skills/test-lifecycle/references/mock-adapter.md": "f4af5ccca40e6c49e886dee1f00945d279980028a3eb8d9386802177474f8356",
+        "packages/pulse/src/testing/attack.ts": "b93f4eba595b6b60bcb5a6117318b8c447b0e006cbb5cd4963bdcc88056f05d5",
+        "packages/pulse/src/testing/createMockAdapter.ts": "aea90bc1f022d0c244b011ff01018d0b6ad640b65b237ef113eb223ec1fa6b06",
         "packages/pulse/src/testing/createTestClock.ts": "5979453b177f442537805ebdeb5eff80597be6d05d8c7343071288c2714d42aa",
-        "packages/pulse/src/testing/types/MockLifecycleAdapter.ts": "d893072c6900f873178ace61d893db525afe9774e39d96c0f1e6cb7c355593f2",
+        "packages/pulse/src/testing/types/Attack.ts": "1cdb46f12e1310505ed07578c1d26408fe49444342027c88a90c8aa5ecbda3ba",
+        "packages/pulse/src/testing/types/AttackTools.ts": "9e0532725f16a5f8f5bfa55c6e41b09293daaa8fe1c763b7d2384c21e7b35f24",
+        "packages/pulse/src/testing/types/MockLifecycleAdapter.ts": "23582bc58653beb3eeeb1d44315c6bf2c67f9069306cb528ea056063191d6f27",
         "packages/pulse/src/testing/types/TestClock.ts": "1537c371a86bfbeddae247982628aeb149f67a902c633e53f0f840af4692e51b"
       },
-      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "updated",
+      "reason": "Teaches attack with a service and its test, says what it cannot find, and moves the table of the mock adapter into a reference that names the order of calls from inside a callback",
       "evidence": [
-        "Changed: packages/pulse/skills/test-lifecycle/SKILL.md at 25eb35a06b37035e657c2fb46680723cbba7c7f1"
+        "Changed: docs/testing.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/pulse/skills/test-lifecycle/references/mock-adapter.md, packages/pulse/src/testing/attack.ts, packages/pulse/src/testing/createMockAdapter.ts, packages/pulse/src/testing/types/Attack.ts, packages/pulse/src/testing/types/AttackTools.ts, packages/pulse/src/testing/types/MockLifecycleAdapter.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "skill:packages/pulse/skills/write-adapter/SKILL.md": {
-      "fingerprint": "687f030f843e26449f670890f0356f67aaf336938847fab909017aa8c587fa6c",
+      "fingerprint": "093a0725f059c23ae379f2c116b13b6b5c4d4e9aabfd46da1396e8e08f30fe04",
       "snapshot": {
-        "docs/custom-adapters.md": "f6e6d65d4593cb836997571409d19c1298e97a58ddc78a8cd115c3b3e4a75b7a",
-        "packages/pulse/skills/write-adapter/SKILL.md": "d01171abcb3965f2eb256ab10dc39d24d7121097b2cfd7bccedd7e24d2fd5d34",
-        "packages/pulse/src/testing/testLifecycleAdapter.ts": "6f17a8f61e4b8729d0f1ef7d390ab4cf5da030a8e5f81e03b7783e18d267339f",
+        "docs/custom-adapters.md": "14df504df8235d27fc0ad1357bd8bb322286e9200f6cfa79c7b246323073e4e3",
+        "packages/pulse/skills/write-adapter/SKILL.md": "736525d3f3557c9770b2623abf1c8adf5b3adad80704eeae0157464a32894032",
+        "packages/pulse/src/testing/testLifecycleAdapter.ts": "c3503013a8d4c274f8380c4ab93f2ab6540b8faf4428d58dbd6fb0e16867fe01",
         "packages/pulse/src/testing/types/AdapterConformanceHarness.ts": "edf6236faa23ff46678579db6d66159348a413347f3e6d5fa6669402e14f56ca",
         "packages/pulse/src/types/LifecycleAdapter.ts": "01111128285e47dfa25c846383de087347bf447b67cef8a13447203721fa3b34",
         "packages/pulse/src/types/LifecycleObserver.ts": "3569d3abc6bc9c99fafc1a4a936a831a5971cb14a8cdbcefc9dac66161656f38",
         "packages/pulse/src/utils/internal/intake/readObservation.ts": "f1e4042144f72d9a3e64077afac7904265b56c214df4444915dc02062293eb09"
       },
-      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
-      "outcome": "no-change",
-      "reason": "Read against the diff: the suite fails the same adapters with the same words, and only closes its first observation when the second cannot open",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "updated",
+      "reason": "The list of the eight checks says that the adapter also starts in the background, is sent away twice and starts again after its cleanup",
       "evidence": [
-        "Changed: packages/pulse/src/testing/testLifecycleAdapter.ts at dcb78d33dad62179224920312f4432a53cee10cc"
+        "Changed: docs/custom-adapters.md, packages/pulse/skills/write-adapter/SKILL.md, packages/pulse/src/testing/testLifecycleAdapter.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "skill:packages/react/skills/react-lifecycle/SKILL.md": {
@@ -196,34 +200,35 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2e979954ffaaacc915aa50dbb5bac12884eb5e189be1ca9274c78c3cb2d07365",
+      "fingerprint": "387da653a2515112c61f377f681458c7758c6209cb4781a49b875d1196d74b5a",
       "snapshot": {
         "README.md": "147c155412e14a7a89ae7c72844a94114c7ca3c1df9318b2930e298c874f9b27",
         "_artifacts/domain_map.yaml": "5bd02dc3b6fe06a3bafcdb76029ae22309e45378faa959d971cb253b6be7124b",
-        "_artifacts/skill_spec.md": "92c46f3b64fdc9d1e1104dba818b0b3eee7d2fe9b52324815f7a066c5551f497",
-        "_artifacts/skill_tree.yaml": "0063eb328ff2be51fa0a7a5faea7658cd5b48df1eb1fba0c011ce8672b6ba0ce",
+        "_artifacts/skill_spec.md": "6f012d3191ad2d1e834d73d81f27033f52b0cb9682def6cc2c7ba42103c0f7f2",
+        "_artifacts/skill_tree.yaml": "6bc9331488d0613aa0991f86f79b740a73447188fc8317299d694a2a55396c7f",
         "docs/browser.md": "18a000c13f9e49dde617dcef62791454cc05cb71194c8072be10fe8a004b2819",
-        "docs/custom-adapters.md": "f6e6d65d4593cb836997571409d19c1298e97a58ddc78a8cd115c3b3e4a75b7a",
+        "docs/custom-adapters.md": "14df504df8235d27fc0ad1357bd8bb322286e9200f6cfa79c7b246323073e4e3",
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
         "docs/getting-started.md": "570340621576bd771d80332b7bad1c715396dd00db69352d728c4c74e73d1f4b",
         "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
         "docs/react.md": "e19a47a1af49eb3a10532abedfc35666e8c20114a1f3cf7c4e7b4783717538a1",
         "docs/recipes.md": "0d61951364ca6534d8c2f0603986e5035f9749964bdaedd6e2c58bb56ab0f27b",
         "docs/solid.md": "4214e06ded01eb4acfc85cacf35d0913fc7dace42d0609499caecb84f808a497",
-        "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
+        "docs/states-and-transitions.md": "5d00f943cfd630c6e0c5f938813604b63d90aedae3dd7ca5ecd44fbfc615d4ee",
         "docs/svelte.md": "adf225553ba6cd58ddade0dcfb694e2270d281cf466f4e5724cb93f610756153",
-        "docs/testing.md": "c4ffbbc050a47dfe6c4e1495ffabb171e9c3b058b63609b6578ee5cf090ee470",
+        "docs/testing.md": "3b835764aa1351e3851e07986eeb345eefdc24973f51fa7acc992051353b3d13",
         "docs/vue.md": "3d1cc2480268c779da22b2b07f22fd9fee5e912c913c4e9b3f49d5f0701c5a98",
         "examples/shared/recipes/installPulseQueryFocus.ts": "08ae3897ff4bf565dca0d7bb7281a013e72f0da510d333d59e01bdfaab446de0",
         "examples/shared/recipes/observeForegroundEligibility.ts": "71d907a5cfd22d782ab71e216bf151c5dbf02d644a164c05e5f435b631e5324b",
         "packages/pulse/skills/browser-adapter/SKILL.md": "bdc8bcaee0a33cd80fd1c51538bbd2f292ea46d8dd80514611186a44ba2b03d2",
-        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "bf31eb902b1a9bc0d1daa8ab45efb494a3adcbdbcf178355bc07a0efbcb07300",
+        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "4cf1900d0eeff3dfd076dc798a8b18af60e694c12cce74ea7be1791a201516e5",
         "packages/pulse/skills/migrate-to-pulse/SKILL.md": "e275968233fe6a667f6b034a528acd1e7d39b0eede56a20d7f1f3a15caa7bfa1",
         "packages/pulse/skills/pulse-runtime/SKILL.md": "672d3e81df8f1fe4eadf4d46947fdbc83c18e9e84d9e77723377f8ab16b6e6f5",
-        "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "9603e0205efe1fadb4c6feb39a02d690157122ba0e438820f89cf8ec2627fc13",
+        "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "d0594be52f2eb60b17503f20d184098e43215f82180c9924850c13a33b586fb2",
         "packages/pulse/skills/react-native-adapter/SKILL.md": "ba8f89b2c9007b6eb7e5a6c06a9e5e58d43a9eabfd5dec07048930b95f1494a6",
-        "packages/pulse/skills/test-lifecycle/SKILL.md": "ca456913e5f6578b857805f12afffd32b7e2244a7de0670e27c1749c292f6653",
-        "packages/pulse/skills/write-adapter/SKILL.md": "d01171abcb3965f2eb256ab10dc39d24d7121097b2cfd7bccedd7e24d2fd5d34",
+        "packages/pulse/skills/test-lifecycle/SKILL.md": "73a4672076f0e97809cf8eb8b95387e1018d994a7f4c9e16af404fa427f4850b",
+        "packages/pulse/skills/test-lifecycle/references/mock-adapter.md": "f4af5ccca40e6c49e886dee1f00945d279980028a3eb8d9386802177474f8356",
+        "packages/pulse/skills/write-adapter/SKILL.md": "736525d3f3557c9770b2623abf1c8adf5b3adad80704eeae0157464a32894032",
         "packages/pulse/src/adapters/browser/browser.ts": "1949676857edcd2c7d8651c726de512328e74dd2a9a90680835f46809ea7a053",
         "packages/pulse/src/adapters/browser/types/BrowserOptions.ts": "9ea2a308ade7357a1da5391c49ad0a6384519d7b72af606119f4e528b647b421",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c",
@@ -231,17 +236,20 @@
         "packages/pulse/src/adapters/react-native/types/AppStateLike.ts": "f4b6441ea09e5f1f5c19698a629e3f163dbfd4f69a141e8da2bdb3d161e9fa64",
         "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "212b39342f5c1ba311f5bafbaa80b0b0ab9fc3734b0311cbc3af2000967a3f2d",
         "packages/pulse/src/adapters/react-native/utils/constants/states.ts": "e318d67cc4257049ec23736764b76d6c358bf2d6500ae9c1bd8b92edf20f3dcc",
-        "packages/pulse/src/testing/createMockAdapter.ts": "86c82021bdcba9e76699933468f04ad5d00201158f11ec7d8f97d558c9e73cf0",
+        "packages/pulse/src/testing/attack.ts": "b93f4eba595b6b60bcb5a6117318b8c447b0e006cbb5cd4963bdcc88056f05d5",
+        "packages/pulse/src/testing/createMockAdapter.ts": "aea90bc1f022d0c244b011ff01018d0b6ad640b65b237ef113eb223ec1fa6b06",
         "packages/pulse/src/testing/createTestClock.ts": "5979453b177f442537805ebdeb5eff80597be6d05d8c7343071288c2714d42aa",
-        "packages/pulse/src/testing/testLifecycleAdapter.ts": "6f17a8f61e4b8729d0f1ef7d390ab4cf5da030a8e5f81e03b7783e18d267339f",
+        "packages/pulse/src/testing/testLifecycleAdapter.ts": "c3503013a8d4c274f8380c4ab93f2ab6540b8faf4428d58dbd6fb0e16867fe01",
         "packages/pulse/src/testing/types/AdapterConformanceHarness.ts": "edf6236faa23ff46678579db6d66159348a413347f3e6d5fa6669402e14f56ca",
-        "packages/pulse/src/testing/types/MockLifecycleAdapter.ts": "d893072c6900f873178ace61d893db525afe9774e39d96c0f1e6cb7c355593f2",
+        "packages/pulse/src/testing/types/Attack.ts": "1cdb46f12e1310505ed07578c1d26408fe49444342027c88a90c8aa5ecbda3ba",
+        "packages/pulse/src/testing/types/AttackTools.ts": "9e0532725f16a5f8f5bfa55c6e41b09293daaa8fe1c763b7d2384c21e7b35f24",
+        "packages/pulse/src/testing/types/MockLifecycleAdapter.ts": "23582bc58653beb3eeeb1d44315c6bf2c67f9069306cb528ea056063191d6f27",
         "packages/pulse/src/testing/types/TestClock.ts": "1537c371a86bfbeddae247982628aeb149f67a902c633e53f0f840af4692e51b",
         "packages/pulse/src/types/ForegroundEvent.ts": "a84445a39499cbbbbe6b3f3a0f532a732fced4c3d05edfef7321f64872be7e8a",
         "packages/pulse/src/types/LifecycleAdapter.ts": "01111128285e47dfa25c846383de087347bf447b67cef8a13447203721fa3b34",
         "packages/pulse/src/types/LifecycleObserver.ts": "3569d3abc6bc9c99fafc1a4a936a831a5971cb14a8cdbcefc9dac66161656f38",
         "packages/pulse/src/types/LifecycleSource.ts": "0e177233e9cc8ea050423a018842434ac17b7b5566d151145291f57aa445cf5b",
-        "packages/pulse/src/types/ObservableValue.ts": "b01d6ca55e91d1ba9ca6b318ea899cec803285dbb99d459cc4a601f62e01442b",
+        "packages/pulse/src/types/ObservableValue.ts": "94f4e2c18508fb3692ba80d8dfd1d86a5680f5f6144576d5b91c8592a372f6ed",
         "packages/pulse/src/types/PulseDiagnostic.ts": "00a2aa1fe2cd8def911cab94fa8d4b52f22e2df65ad8f76b76438101fe091ea7",
         "packages/pulse/src/types/PulseOptions.ts": "9824210dcc577f1173aae41fe12898c048ca5fcb618e172436911b1bc58eedda",
         "packages/pulse/src/utils/Pulse.ts": "941cd557185f2e26812414220ced0b7b1383407263959b05bc1a6e85331ec6a1",
@@ -264,11 +272,11 @@
         "packages/vue/src/composables/usePulse.ts": "34592756833ff3653f8d1a19c2cdf13efac8fe24d8458d54fc76f512508ecac0",
         "packages/vue/src/context/PulseProvider.ts": "ba98dc1d545ef2e456b66044b59a269c3ae7670606b06b8de571064da0838571"
       },
-      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "updated",
-      "reason": "skill_spec.md names Safari and real devices as what is left to confirm",
+      "reason": "skill_tree.yaml names the new sources, the reference and the purpose of test-lifecycle, and skill_spec.md the attacks in its domain",
       "evidence": [
-        "Changed: README.md, _artifacts/skill_spec.md, packages/pulse/src/testing/testLifecycleAdapter.ts at dcb78d33dad62179224920312f4432a53cee10cc"
+        "Changed: _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/custom-adapters.md, docs/states-and-transitions.md, docs/testing.md, packages/pulse/skills/lifecycle-integrations/SKILL.md, packages/pulse/skills/pulse-runtime/references/delivery-order.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/pulse/skills/test-lifecycle/references/mock-adapter.md, packages/pulse/skills/write-adapter/SKILL.md, packages/pulse/src/testing/attack.ts, packages/pulse/src/testing/createMockAdapter.ts, packages/pulse/src/testing/testLifecycleAdapter.ts, packages/pulse/src/testing/types/Attack.ts, packages/pulse/src/testing/types/AttackTools.ts, packages/pulse/src/testing/types/MockLifecycleAdapter.ts, packages/pulse/src/types/ObservableValue.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:packages/react/README.md": {
@@ -320,27 +328,27 @@
       ]
     },
     "source:scripts/verify-packages.mjs": {
-      "fingerprint": "8063ea21524eaccec5aa6de2f2dd1cc52228a45c79758b389ba18a62b17f35d8",
+      "fingerprint": "c7288b47f92fb7bf1e0a2fbfc22af308659a53955542c70c8dff38a2ef6f0882",
       "snapshot": {
-        "scripts/verify-packages.mjs": "fc887253d98b7afe1add89cbb4dca47803f2b2ede6a646da272a5593d2215ec9"
+        "scripts/verify-packages.mjs": "6938f21e2a2d637a562fd83f9ad641e5bd6527cf6dc1017d90e557eaeff3fa7e"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "reason": "Pins the new export in the packed package",
       "evidence": [
-        "Changed: scripts/verify-packages.mjs at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: scripts/verify-packages.mjs at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "27b526c31ec207c6ea2858539429b393992d563207033a5691a63e58866def3a",
+      "fingerprint": "b3e42cbc59acb9315402be8ac568dc417b1d4b98fc135eddabdb9ad44658675c",
       "snapshot": {
-        "CONTRIBUTING.md": "95e69780689327975af6fa6a2579c5ec65e04a94881984dfb1a2102dfdf578d4"
+        "CONTRIBUTING.md": "5eda9720c4c2e72b831549dee2f674f6d67f0d28bc08e8fdbaf5742338f81db1"
       },
-      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "How to run the browser tests of the repository; the skills are for applications",
+      "reason": "The command for the long checks of the repository; the skills are for applications",
       "evidence": [
-        "Changed: CONTRIBUTING.md at dcb78d33dad62179224920312f4432a53cee10cc"
+        "Changed: CONTRIBUTING.md at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
@@ -416,15 +424,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "19b90aacf1b145ac72a96761fcf395266f5edd591f95af9a2563ea25181748e2",
+      "fingerprint": "b0b4f225360580494722c862cd7923e37d1f86ae419b6ae2d50d6721a434e0aa",
       "snapshot": {
-        "CHANGELOG.md": "9ceaed4ac397540df5b6088ef5a8a71650d5d341105bcd050ada044b4a241831"
+        "CHANGELOG.md": "dbfc7edf721b8eac46b872008f68bd370b9c3f8f9c79510c7a4e7200eab2e65c"
       },
-      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "One line on the conformance suite; no skill repeats the changelog",
+      "reason": "What the skills now teach, in short; no skill repeats the changelog",
       "evidence": [
-        "Changed: CHANGELOG.md at dcb78d33dad62179224920312f4432a53cee10cc"
+        "Changed: CHANGELOG.md at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:docs/.vitepress/config.ts": {
@@ -608,15 +616,15 @@
       ]
     },
     "source:packages/solid/src/primitives/primitives.test.ts": {
-      "fingerprint": "a0b627c16b52774cb192f659d44b446ae28d77a7594d65485e50d144d6c11c81",
+      "fingerprint": "b42dd5dbb70e0cd2b8672c64bb460c1320e3a11ed7672c22e57b414120f94705",
       "snapshot": {
-        "packages/solid/src/primitives/primitives.test.ts": "01d5ba702a908f368e33968a02fa87ce5864bbe23ff6bdc89145e0979b328c89"
+        "packages/solid/src/primitives/primitives.test.ts": "cb22855a92185483af5b9fb96df9af6ce83c49ef5169526978f36935997b8d52"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "reason": "A test of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: packages/solid/src/primitives/primitives.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: packages/solid/src/primitives/primitives.test.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:packages/solid/tsconfig.json": {
@@ -632,15 +640,15 @@
       ]
     },
     "source:packages/svelte/src/utilities/utilities.test.ts": {
-      "fingerprint": "e0cf1e75e39f253a134fa38544433910febdbe061cb17b5b8b9d2b738ba135b6",
+      "fingerprint": "18bb392afddbae191fabc1f5f2686a027c92f12106d4ee97b5a416c4d5a9ce44",
       "snapshot": {
-        "packages/svelte/src/utilities/utilities.test.ts": "ae704df75c053f7b3567e27355f3a7ac2b7bdd88441cef7593f5ac764b746cb5"
+        "packages/svelte/src/utilities/utilities.test.ts": "6e805baeb59fc0cef0fd1aa62b801b59ecda336086dd2308ba5c5fde39563dfa"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "reason": "A test of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: packages/svelte/src/utilities/utilities.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: packages/svelte/src/utilities/utilities.test.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:packages/svelte/tsconfig.json": {
@@ -656,15 +664,15 @@
       ]
     },
     "source:packages/vue/src/composables/composables.test.ts": {
-      "fingerprint": "bcc3a3dd598c7a49b02b2f646c43de706beadea2b409f90a25f25b7f02ab7ae0",
+      "fingerprint": "bb3c0cf735abe86b170d40917c4b222cf1bbc318490cb6ecd6697edeb70019ea",
       "snapshot": {
-        "packages/vue/src/composables/composables.test.ts": "6a0a685efa8623b4965f8ec08890cc123290397e9c19589e8bc853dae61f96e9"
+        "packages/vue/src/composables/composables.test.ts": "c17f5f7c6461fb8e6da682ed96253f9395463f783ac91a8d0a89d25c3dd1bc34"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "reason": "A test of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: packages/vue/src/composables/composables.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: packages/vue/src/composables/composables.test.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:packages/vue/tsconfig.json": {
@@ -704,15 +712,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "0096abe7c1dfa03f76c29a7eb1189cc917c7722158f08016e806aa85d5c8d007",
+      "fingerprint": "7b1b96f0260dabfa2b4086296a741f68fc9b125bb87fc6b40db925e1a7b0dbf3",
       "snapshot": {
-        "scripts/mutants.mjs": "15844006c8d6d0b9fe9607b79e66634e1feaad130b3e98b82caf6f1670ecc86d"
+        "scripts/mutants.mjs": "99afa87c0aa05a51d8bbfb461a57a43fed6277bcef58e67851b66c4f272d3bac"
       },
-      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "One more planted mistake, for the tests of the repository only",
+      "reason": "More planted mistakes, for the tests of the repository only",
       "evidence": [
-        "Changed: scripts/mutants.mjs at dcb78d33dad62179224920312f4432a53cee10cc"
+        "Changed: scripts/mutants.mjs at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -764,27 +772,27 @@
       ]
     },
     "source:.github/workflows/nightly.yml": {
-      "fingerprint": "5d1992fb3005ebed10be5019eb5ff58d9004c84c16057930c1dc8b739adfe449",
+      "fingerprint": "84f77df04fd306fcb61e0af0ce26f9120475e4c6468aeda1431066f65e2c768d",
       "snapshot": {
-        ".github/workflows/nightly.yml": "2b45eb2bd36907e638de2be76fad085d691fb30e0492c683809804d1452fc1de"
+        ".github/workflows/nightly.yml": "f7a8e310d399b39f9310563d2dc5e288f4e1662c735489c4167e882390773393"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "reason": "The night runs pnpm attack instead of four steps; no skill speaks about CI",
       "evidence": [
-        "Changed: .github/workflows/nightly.yml at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: .github/workflows/nightly.yml at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:docs/internals/architecture.md": {
-      "fingerprint": "a5a9c52f996077017fb4056522f8de5aab62a4e02973e908d76dc5c2cc1fb265",
+      "fingerprint": "0b964e2b2c828edaaec86fdf045bd479f02f56dc0bea4e353ec41494b62cf915",
       "snapshot": {
-        "docs/internals/architecture.md": "5787e5cec332334188eef448f4c92b6c334e930242bb48fa0feeb9de2d674667"
+        "docs/internals/architecture.md": "6c69ae7412f49ebce285b7b2d2960b971b85130904650abf98867feac64e2ab1"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: documentation that the changed skills already follow",
+      "reason": "The same command; no skill sends anybody to this page",
       "evidence": [
-        "Changed: docs/internals/architecture.md at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: docs/internals/architecture.md at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:docs/verification.md": {
@@ -1484,27 +1492,27 @@
       ]
     },
     "source:examples/shared/lab/createLifecycleLab.test.ts": {
-      "fingerprint": "cf679da45e877f7754ccb29cbf71bdff223a7c1d3f7ccf13ebcdb9660c2a1c54",
+      "fingerprint": "4515d97c58fb0ed17ee65193392d9a72d50e1b855a5af52dbe72edb3a641ad28",
       "snapshot": {
-        "examples/shared/lab/createLifecycleLab.test.ts": "528da0a0d29ce6a99a7dc3b742eb2746c103c689f2357c8874137a5d3cd965f0"
+        "examples/shared/lab/createLifecycleLab.test.ts": "b32e005a3c7f09661fe9f3cf996a867eccd42ff1be731c92c24cf052f3b8de43"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "reason": "A test of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: examples/shared/lab/createLifecycleLab.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: examples/shared/lab/createLifecycleLab.test.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:examples/shared/lab/createLifecycleLab.ts": {
-      "fingerprint": "0ae70030987d1f21e50631a7c954cc86de87b0daa1a7e5558c3cee048da4fa46",
+      "fingerprint": "cfc0553e2014c694a338b02412a182218de521be2e19a35643e77751696feb06",
       "snapshot": {
-        "examples/shared/lab/createLifecycleLab.ts": "7ebd541d123128c47c2145644306e5f77a22163fad0bf28df34566102d3e772c"
+        "examples/shared/lab/createLifecycleLab.ts": "27f174df1d0e1ce11fe2f81249e838669dda5d61af9ae309d537c5b7e53b7997"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "reason": "The lab of the examples; no skill quotes it",
       "evidence": [
-        "Changed: examples/shared/lab/createLifecycleLab.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: examples/shared/lab/createLifecycleLab.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:examples/shared/lab/getSimulatedStateId.ts": {
@@ -1544,27 +1552,27 @@
       ]
     },
     "source:examples/shared/recipes/installPulseQueryFocus.test.ts": {
-      "fingerprint": "dbd6a7e60ebd9869ffc2f86f738dea92554f14b0b3112783c6f584a98c7e97b8",
+      "fingerprint": "749e99f034d85b189b8d1d23bd810068e39e72e6fca17173c87a50340ce0be65",
       "snapshot": {
-        "examples/shared/recipes/installPulseQueryFocus.test.ts": "feea380df3a2741b93b8553a3556d6be19263a1bc34f7ce141e23ee74c8134a9"
+        "examples/shared/recipes/installPulseQueryFocus.test.ts": "6c83a351c6539bcc36606b3b0a3f02e7da732c23747c03d029a3eed5d9a92c10"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "reason": "A test of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: examples/shared/recipes/installPulseQueryFocus.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: examples/shared/recipes/installPulseQueryFocus.test.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:examples/shared/recipes/observeForegroundEligibility.test.ts": {
-      "fingerprint": "7bc21f0c39faea0481ec2a5230709fe57d06ad962e73e71cdf5d0d853b442a25",
+      "fingerprint": "092027a01ea287f8258101dd3ca72f5d1fd735ecdc317bb6bf0c34c7edc11400",
       "snapshot": {
-        "examples/shared/recipes/observeForegroundEligibility.test.ts": "98a69f37e0ef5542735eed91295a803033938c0157aac6f704939703574c1d4c"
+        "examples/shared/recipes/observeForegroundEligibility.test.ts": "c94b5ca502f088c218f41c7c991f880fa41a3c190c56f4d1c90e1dd789a7484e"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "reason": "A test of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: examples/shared/recipes/observeForegroundEligibility.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: examples/shared/recipes/observeForegroundEligibility.test.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:examples/shared/ui/constants/tones.ts": {
@@ -1604,15 +1612,15 @@
       ]
     },
     "source:packages/pulse/README.md": {
-      "fingerprint": "a0669b86df26190f02334a8a914f2d7b157212e7aaccded605b9e53dd93d5742",
+      "fingerprint": "5bcf17b753f82ee14332750c4560cc95506a02cdaecc546937969025bf5a7242",
       "snapshot": {
-        "packages/pulse/README.md": "2b36eff8ac147f62aae2e5d1b7fec887d67394488b209be342034ebbfd39540d"
+        "packages/pulse/README.md": "3ba459850a98267e04889f28d6efc2442ace6ee06986382b8fc5c66bec3b4747"
       },
-      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "One sentence on what is not verified; no skill repeats it",
+      "reason": "Names attack among the exports, which test-lifecycle teaches",
       "evidence": [
-        "Changed: packages/pulse/README.md at dcb78d33dad62179224920312f4432a53cee10cc"
+        "Changed: packages/pulse/README.md at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:packages/pulse/src/adapters/browser/browser.fixture.ts": {
@@ -1676,15 +1684,15 @@
       ]
     },
     "source:packages/pulse/src/index.test.ts": {
-      "fingerprint": "c6a66aa759c0748023a3a16151f4960b215fa57cf8b08ecad92e04d79ce45531",
+      "fingerprint": "e87c9d6346c8ed9574a0de0acc169e139858064d87905297432ec75098e61ed3",
       "snapshot": {
-        "packages/pulse/src/index.test.ts": "b42a2cfba4a854f0f97061eb08d52190b21399952328e33c578e50058beee8c3"
+        "packages/pulse/src/index.test.ts": "4b5617a1095ecde23e47562efe3f79d58e8c41e9146ef9d4b1fe97965e09f406"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "reason": "A test of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: packages/pulse/src/index.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: packages/pulse/src/index.test.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:packages/pulse/src/laws/TwoPulses.fixture.ts": {
@@ -2036,27 +2044,27 @@
       ]
     },
     "source:packages/pulse/src/testing/brokenAdapters.test.ts": {
-      "fingerprint": "0d1f19074170275ebe621ad48166e3c22dcc8bc8e9c576c3e580685b1be088f9",
+      "fingerprint": "bc30d09070556049de2510e02dbfdf82f0282297cc9b70850c0449918e621960",
       "snapshot": {
-        "packages/pulse/src/testing/brokenAdapters.test.ts": "311ab7d7a48689c308e1e3387a39f6613ecb43aa39ee8375fee86f2fd2b62919"
+        "packages/pulse/src/testing/brokenAdapters.test.ts": "0ec2eb1172173e8c8561d317684705ba91aef3c895f44da10f2fbdff92e43c9b"
       },
-      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "A test or an example page of the repository, and no skill speaks about it",
+      "reason": "A test of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: packages/pulse/src/testing/brokenAdapters.test.ts at dcb78d33dad62179224920312f4432a53cee10cc"
+        "Changed: packages/pulse/src/testing/brokenAdapters.test.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:packages/pulse/src/testing/createMockAdapter.test.ts": {
-      "fingerprint": "5965f4f551adb685b10e32aa6f10f00e5f14c9ac9f8fc8c8012901d5b94a5358",
+      "fingerprint": "1cf12f70c1f070497cbbde1fc37b312f56a838787749d76ef59f938a296f919b",
       "snapshot": {
-        "packages/pulse/src/testing/createMockAdapter.test.ts": "5f14ccd893eda44213eb42e624357bc867261b9ab79b229d44cb0c1e3edc367d"
+        "packages/pulse/src/testing/createMockAdapter.test.ts": "9eabd6cec39a13f7acfcb4615d9637a2fae8974a959ae3c2a1842cf7f1d7dc2e"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "reason": "A test of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: packages/pulse/src/testing/createMockAdapter.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: packages/pulse/src/testing/createMockAdapter.test.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:packages/pulse/src/testing/createTestClock.test.ts": {
@@ -2144,15 +2152,15 @@
       ]
     },
     "source:packages/pulse/src/utils/delivery.test.ts": {
-      "fingerprint": "6cfade9356e80471551427652791ec83dfda8ae12e6093830c52b198ef52a203",
+      "fingerprint": "7fa3a47ffa454d77e4b6e07f20910e8874ed67d5c4179eddaace9a5fbda77bbd",
       "snapshot": {
-        "packages/pulse/src/utils/delivery.test.ts": "4c7e65d0e6ab0f22b855da8a364eba6cae79910bfdcb2d5eb2d452fe8c2d2a00"
+        "packages/pulse/src/utils/delivery.test.ts": "a31fec42c3c9e9b381d554c35ba2a05faae3f53db63411a7f5a2e983418437c7"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "reason": "A test of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: packages/pulse/src/utils/delivery.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: packages/pulse/src/utils/delivery.test.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:packages/pulse/src/utils/internal/cleanup/removeAll.test.ts": {
@@ -2276,15 +2284,15 @@
       ]
     },
     "source:packages/react/src/hooks/useLifecycle.test.tsx": {
-      "fingerprint": "fcbba2e2e3da17cec65db192d43d9774f9e099a6620cdab5962ce1db527b1ca6",
+      "fingerprint": "c949df2fbc80d69d6ebfc52a1f13957b2c674c8684bc21436855cbb5fedca137",
       "snapshot": {
-        "packages/react/src/hooks/useLifecycle.test.tsx": "bd9fdcf023b580186d29a4ff22ee24a41ca984bcd1d141847b01b76653dc1813"
+        "packages/react/src/hooks/useLifecycle.test.tsx": "02aacec2a2932a9c8ae5ba491a6f0df7c1021fd1b89569ee930944cd1e15d06e"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "reason": "A test of the repository, and no skill speaks about it",
       "evidence": [
-        "Changed: packages/react/src/hooks/useLifecycle.test.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Changed: packages/react/src/hooks/useLifecycle.test.tsx at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     },
     "source:packages/react/src/index.test.ts": {
@@ -2525,6 +2533,162 @@
       "reason": "A test or an example page of the repository, and no skill speaks about it",
       "evidence": [
         "Changed: examples/pages/frame.html at dcb78d33dad62179224920312f4432a53cee10cc"
+      ]
+    },
+    "source:packages/pulse/src/testing.ts": {
+      "fingerprint": "26a510bff8c081d53b61ebd992891d31ec74a15d822c5a6373a82b5814a7600a",
+      "snapshot": {
+        "packages/pulse/src/testing.ts": "d68c3d1763f03fa3efb2fc5c4d3b87b68179d59dd8295d1b7dcd76ccfc341603"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "Exports attack and its types, which test-lifecycle teaches",
+      "evidence": [
+        "Changed: packages/pulse/src/testing.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+      ]
+    },
+    "source:packages/pulse/src/testing/attack.contracts.ts": {
+      "fingerprint": "43608135b9d49b06c7c8eec32ea70715c463d6f2a555bf500d0e3f71293d2c1c",
+      "snapshot": {
+        "packages/pulse/src/testing/attack.contracts.ts": "fcd497efbe2b0bc0e948e1f9b06c188dec271dea2edb8f2e39466c20615ac38d"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "A test of the repository, and no skill speaks about it",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/attack.contracts.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+      ]
+    },
+    "source:packages/pulse/src/testing/attack.fixture.ts": {
+      "fingerprint": "80ae39bc2cf52500dbeee5469a9320b75478abd9c284fd06061b7dd19057ccd3",
+      "snapshot": {
+        "packages/pulse/src/testing/attack.fixture.ts": "bee50ef296a5bf4b8d450f2c81ac9ad86f64064ab4e80b14d1c1f6a04902f7b7"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "A test of the repository, and no skill speaks about it",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/attack.fixture.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+      ]
+    },
+    "source:packages/pulse/src/testing/attack.test.ts": {
+      "fingerprint": "e5561f1d35eae937ff8c5e7ddba439db9df4355b971be0d2a5397a1c7c5a455c",
+      "snapshot": {
+        "packages/pulse/src/testing/attack.test.ts": "5327f8f5b44f717ccbc4c2e6cc08670db0bc821fe9950b0e746fcef15fd3f55b"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "A test of the repository, and no skill speaks about it",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/attack.test.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+      ]
+    },
+    "source:packages/pulse/src/testing/attack/constants/states.ts": {
+      "fingerprint": "b2058e7d4b6ffa42ebedc769db0505dc69823e6f5e8ae115d0a40c0f083cb09d",
+      "snapshot": {
+        "packages/pulse/src/testing/attack/constants/states.ts": "a39c1fd5535c78ce52d454f59f1847345e19bea6d2feaf23fd1b1312b19655f0"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "A part of attack that is not exported; test-lifecycle teaches what can be seen of it",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/attack/constants/states.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+      ]
+    },
+    "source:packages/pulse/src/testing/attack/listSteps.ts": {
+      "fingerprint": "81d6eebd3c268e81544148f783d17845e65c674206dac682c7799642ba4a3bdc",
+      "snapshot": {
+        "packages/pulse/src/testing/attack/listSteps.ts": "02dbc6d8d1b524162f126d9a4abd3930fa230ea9a0d4a3aae918e71aa025d4ce"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "A part of attack that is not exported; test-lifecycle teaches what can be seen of it",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/attack/listSteps.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+      ]
+    },
+    "source:packages/pulse/src/testing/attack/settlePromises.ts": {
+      "fingerprint": "98c2dac1c01644dfe96679bf8f0b69ae1ff89a5c995903724eb0313d13642ad8",
+      "snapshot": {
+        "packages/pulse/src/testing/attack/settlePromises.ts": "c6ade279b048be7ac1e59f7d6a6369c80346c861adfb2b4b916f768408c7f904"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "A part of attack that is not exported; test-lifecycle teaches what can be seen of it",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/attack/settlePromises.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+      ]
+    },
+    "source:packages/pulse/src/testing/attack/tellStory.ts": {
+      "fingerprint": "ff0a83eebc5cfe9449726fc5ef0b3477fdf6bd0d57d7dd9f0cf66e19ad0b2f7c",
+      "snapshot": {
+        "packages/pulse/src/testing/attack/tellStory.ts": "ec64f45c982ffaa38ffb50ada50b5fe24fb88b371b4fcdcd24ab4b9daba19a21"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "A part of attack that is not exported; test-lifecycle teaches what can be seen of it",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/attack/tellStory.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+      ]
+    },
+    "source:packages/pulse/src/testing/attack/types/AttackBeginning.ts": {
+      "fingerprint": "c63216f5904210946fe40cc42e8468c99c4319b14cbcc694f8e045806b9dc17f",
+      "snapshot": {
+        "packages/pulse/src/testing/attack/types/AttackBeginning.ts": "0fdf0936ed34946d0ea1bcb6bdfe8b5d20e679d10250534e4ef2577e1cf6b624"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "A part of attack that is not exported; test-lifecycle teaches what can be seen of it",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/attack/types/AttackBeginning.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+      ]
+    },
+    "source:packages/pulse/src/testing/attack/types/AttackStep.ts": {
+      "fingerprint": "49038fc461758c325d58282f012956bad3a92da5c2413ba4d21efe69aee18c34",
+      "snapshot": {
+        "packages/pulse/src/testing/attack/types/AttackStep.ts": "0a4a25fd66f424c8d9743cacdf075339adc6a773964aac457b554b748c121829"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "A part of attack that is not exported; test-lifecycle teaches what can be seen of it",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/attack/types/AttackStep.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+      ]
+    },
+    "source:packages/pulse/src/testing/attack/types/AttackWorld.ts": {
+      "fingerprint": "1f158022ff506a9888c2136a7bb7a93d2372b8be853b36cfc65d68808875c96e",
+      "snapshot": {
+        "packages/pulse/src/testing/attack/types/AttackWorld.ts": "f795fae88c92ce57e735ad4cbefe7369450d2d5c27fe1993461575b256e456d4"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "A part of attack that is not exported; test-lifecycle teaches what can be seen of it",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/attack/types/AttackWorld.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+      ]
+    },
+    "source:packages/pulse/src/testing/describeError.ts": {
+      "fingerprint": "38e91e4104095f2aee3abc993a6aa2e8e5f38d8576595ba1997865648d5f5097",
+      "snapshot": {
+        "packages/pulse/src/testing/describeError.ts": "11e92d2881c94ea71fd245415cc5c10f343f30d814f8170010f3fb4c9aea9330"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "Moved out of the suite without a change, and not exported",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/describeError.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
+      ]
+    },
+    "source:scripts/attack.mjs": {
+      "fingerprint": "dcb92906b5b1fc4d2a1c3ea27a20881c5a6e0725596715581d2e59867bbfe72c",
+      "snapshot": {
+        "scripts/attack.mjs": "e02f22bbb5636dd41b4e83f25bf2656a13e7108f7b985101f02081d2bef6e664"
+      },
+      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "outcome": "no-change",
+      "reason": "A command of the repository only",
+      "evidence": [
+        "Changed: scripts/attack.mjs at 620b48c9728d599a6d8377b32c56c81e90773e39"
       ]
     }
   }

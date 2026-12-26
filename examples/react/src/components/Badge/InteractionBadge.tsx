@@ -1,7 +1,6 @@
 import type { InteractionState } from "@priemskiyyy/pulse";
-import type React from "react";
-
 import { INTERACTION_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 
 type InteractionBadgeProps = { interaction: InteractionState };

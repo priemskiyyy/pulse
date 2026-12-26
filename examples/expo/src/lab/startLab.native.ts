@@ -1,9 +1,8 @@
 import { reactNative } from "@priemskiyyy/pulse/react-native";
-import { AppState, Platform } from "react-native";
-
 import { REQUEST_LATENCY, STALE_AFTER } from "example-shared/lab/constants/lab";
 import { createLifecycleLab } from "example-shared/lab/createLifecycleLab";
 import { wait } from "example-shared/utils/wait";
+import { AppState, Platform } from "react-native";
 
 const { major, minor, patch } = Platform.constants.reactNativeVersion;
 

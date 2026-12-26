@@ -1,5 +1,32 @@
 # Changelog
 
+## @priemskiyyy/pulse - Unreleased
+
+- `dispose()` from inside an adapter's `available()` is final: nothing is observed and nothing is told afterwards. It used to start the Pulse again.
+- `start()` from inside `available()` is a repeat, like any other. It used to observe the source twice, and `dispose()` let go only one of the two.
+- `dispose()` from inside `now` drops the observation that the time was for. It used to change the last snapshot when a callback was running.
+- What the source says while `now` runs waits behind the observation that the time is for. It used to come first, so an older state could stay.
+- `browser({ target })` follows a frame that is observed before it has loaded into its real document. It used to stay on the empty first one, and told background for good.
+- `testLifecycleAdapter` notices what its checks say: an observation that another one takes over, a repeated cleanup that closes another observation, a first snapshot that comes after the cleanup, and an error without a text. An adapter with one of these mistakes passed before and fails now.
+- `testLifecycleAdapter` closes its first observation when the adapter throws at the second. It used to stay open in the host.
+
+## @priemskiyyy/pulse-react - Unreleased
+
+- `useLifecycle(source)` calls `get` and `subscribe` on the readable, so an instance of a class can be a source. It used to lose its `this` and throw.
+
+## @priemskiyyy/pulse-solid - Unreleased
+
+- `useLifecycle` follows the source as soon as the component is mounted, so its `onMount` reads the live state. It used to read unknown there.
+- `useLifecycle` subscribes before it reads, so a change in between is not lost.
+
+## @priemskiyyy/pulse-vue - Unreleased
+
+- `useLifecycle` subscribes before it reads, so a change in between is not lost.
+
+## @priemskiyyy/pulse-svelte - Unreleased
+
+- `useLifecycle` subscribes before it reads, so a change in between is not lost.
+
 ## @priemskiyyy/pulse 0.1.1 - 2026-12-14
 
 Physical-device behavior, real back/forward-cache restoration and freeze/discard

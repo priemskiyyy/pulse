@@ -2,10 +2,10 @@ import { defineConfig, devices } from "@playwright/test";
 
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
 
-// Real Chromium against the built examples. Visibility, freeze and the back/forward cache stay manual exercises.
+// Real Chromium against the built examples. `host.spec.ts` brings a browser of its own, where pages really hide, freeze and come back.
 export default defineConfig({
   testDir: ".",
-  testMatch: ["lab.spec.ts", "expo.spec.ts"],
+  testMatch: ["lab.spec.ts", "expo.spec.ts", "host.spec.ts"],
   outputDir: "../.artifacts/example-results",
   fullyParallel: false,
   workers: 1,
@@ -32,6 +32,7 @@ export default defineConfig({
       timeout: 120_000,
     },
     {
+      // Both labs are served from example-react. Vite 8.4 allows one preview for each project, and then this one needs `--bypass-lock`.
       command:
         "pnpm --filter example-expo build && pnpm --filter example-react exec vite preview --outDir ../expo/dist --host 127.0.0.1 --port 4491 --strictPort",
       cwd: "..",

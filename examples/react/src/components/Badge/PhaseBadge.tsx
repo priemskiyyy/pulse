@@ -1,8 +1,7 @@
 import type { LifecyclePhase } from "@priemskiyyy/pulse";
-import type React from "react";
-
 import { PHASE_TONES } from "example-shared/ui/constants/tones";
 import { dotStyles } from "example-shared/ui/styles/dotStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 
 type PhaseBadgeProps = { phase: LifecyclePhase };

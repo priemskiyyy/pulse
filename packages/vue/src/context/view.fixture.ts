@@ -1,9 +1,8 @@
 import { Pulse } from "@priemskiyyy/pulse";
 import { createMockAdapter } from "@priemskiyyy/pulse/testing";
-import { createSSRApp, defineComponent, h } from "vue";
-
 import { useLifecycle } from "src/composables/useLifecycle";
 import { PulseProvider } from "src/context/PulseProvider";
+import { createSSRApp, defineComponent, h } from "vue";
 
 // A Pulse over a foreground host, and a view that reads it below a provider.
 export const createView = () => {

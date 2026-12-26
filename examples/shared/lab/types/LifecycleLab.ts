@@ -1,5 +1,4 @@
 import type { LifecycleState, Pulse } from "@priemskiyyy/pulse";
-
 import type { HostSignal } from "example-shared/lab/types/HostSignal";
 import type { RefreshState } from "example-shared/lab/types/RefreshState";
 import type { TimelineEntry } from "example-shared/lab/types/TimelineEntry";

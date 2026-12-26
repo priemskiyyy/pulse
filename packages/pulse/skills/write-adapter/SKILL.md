@@ -24,7 +24,7 @@ This skill builds on pulse-runtime; read it first for snapshots, ownership and e
 ## Rules
 
 - Write a plain object with `name`, `available` and `observe`, over a host the application passes in (see Setup).
-- Subscribe to the host before reading its baseline, and skip the baseline when an event already arrived (see Setup).
+- Subscribe to the host before reading its baseline, read it into a variable, and only then ask whether an event already arrived (see Setup).
 - Send complete snapshots; background always carries `interaction: "unavailable"` (see The contract).
 - Answer `available()` false for a missing host instead of throwing (see The contract).
 - Map host statuses with a `satisfies Record` table, and map a status without evidence to unknown (see Map host statuses with an exhaustive table).
@@ -215,9 +215,9 @@ test("the host adapter conforms", async () => {
 3. A valid foreground baseline with no transition.
 4. The background and foreground mapping.
 5. Cleanup that removes every subscription.
-6. Independent observations.
-7. Idempotent cleanup.
-8. Silence after cleanup.
+6. Independent observations: two at once both hear the host, and closing one leaves the other.
+7. Idempotent cleanup: a second call removes nothing that belongs to another observation.
+8. Silence after cleanup, also for a first snapshot that was still on its way.
 
 | Harness member      | Meaning                                                                                        |
 | ------------------- | ---------------------------------------------------------------------------------------------- |
@@ -297,6 +297,8 @@ export const fromHost = (host: Host): LifecycleAdapter => ({
 ```
 
 A change between the read and the subscription is lost, and Pulse stays on the stale baseline until the next change. Subscribe first, read second, and skip the baseline when an event already arrived. Source: docs/custom-adapters.md#the-contract.
+
+`if (!received) observer.next(host.read())` has the same mistake again: it asks before the read, and an event that arrives while the host answers still loses. The conformance suite cannot see this one, because its host never changes during a read, so it needs a test of its own.
 
 ### HIGH: Background with interaction available or unknown
 

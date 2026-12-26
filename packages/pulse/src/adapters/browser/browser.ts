@@ -31,16 +31,20 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
   },
   observe: (observer) => {
     const targetWindow = target ?? globalThis.window;
-    const targetDocument = targetWindow.document;
+    let targetDocument = targetWindow.document;
 
-    let closed = false;
-    let latched = false;
+    let isClosed = false;
+    let isLatched = false;
     let generation = 0;
-    const removals: Array<() => void> = [];
+    let removals: (() => void)[] = [];
 
     const publish = () => {
-      if (closed) {
+      if (isClosed) {
         return;
+      }
+
+      if (!isLatched && targetWindow.document !== targetDocument) {
+        moveToDocument(targetWindow.document);
       }
 
       generation += 1;
@@ -48,11 +52,11 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
       const sampled = generation;
 
       // The latch holds background without reading the document, so a restoring callback cannot end it early.
-      const { state, errors } = latched
+      const { state, errors } = isLatched
         ? { state: LIFECYCLE_STATES.background.unavailable, errors: [] }
         : sampleDocument(targetDocument);
 
-      if (closed) {
+      if (isClosed) {
         return;
       }
 
@@ -65,7 +69,7 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
 
       // The unknown axes are published first, so a report never outlives the evidence it explains.
       for (const error of errors) {
-        if (closed) {
+        if (isClosed) {
           return;
         }
 
@@ -88,12 +92,12 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
     };
 
     const handlePageHide = () => {
-      latched = true;
+      isLatched = true;
       publish();
     };
 
     const handlePageShow = () => {
-      latched = false;
+      isLatched = false;
       publish();
     };
 
@@ -106,7 +110,7 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
       removals.push(() => eventTarget.removeEventListener(type, handler, true));
     };
 
-    try {
+    const listenToAll = () => {
       listen(targetDocument, "visibilitychange", publish);
       listen(targetWindow, "focus", handleFocusChange);
       listen(targetWindow, "blur", handleFocusChange);
@@ -115,18 +119,32 @@ export const browser = ({ target }: BrowserOptions = {}): LifecycleAdapter => ({
       listen(targetDocument, "freeze", publish);
       listen(targetDocument, "resume", publish);
       listen(targetDocument, "prerenderingchange", publish);
+    };
+
+    // A new frame starts with an empty document, and keeps its window when it loads the real one.
+    const moveToDocument = (nextDocument: Document) => {
+      const previous = removals;
+
+      removals = [];
+      removeAll(previous);
+      targetDocument = nextDocument;
+      listenToAll();
+    };
+
+    try {
+      listenToAll();
       publish();
     } catch (error) {
-      closed = true;
+      isClosed = true;
       rollBack(removals, error);
     }
 
     return () => {
-      if (closed) {
+      if (isClosed) {
         return;
       }
 
-      closed = true;
+      isClosed = true;
       removeAll(removals);
     };
   },

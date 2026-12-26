@@ -1,6 +1,5 @@
 import { render } from "svelte/server";
 import { expect, test } from "vitest";
-
 import { STATUS_MARKUP } from "./serverMarkup.fixture.js";
 import { createStatus } from "./status.fixture.js";
 import StatusHarness from "./StatusHarness.fixture.svelte";

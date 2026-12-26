@@ -92,10 +92,10 @@ Every package is ESM only, side-effect free and typed. The core has no dependenc
 ## Status
 
 `0.1.0` is the first stable release.
-The automated checks cover the runtime, adapter mappings, React integration,
-package installation, browser labs and native bundles. Physical iOS and Android
-devices, real browser tab/focus changes, freeze/discard and back/forward-cache
-restoration still need platform verification. See the
+The automated checks cover the runtime, adapter mappings, framework bindings,
+package installation, native bundles, and tabs, windows and the back/forward
+cache in a real Chromium, Firefox and WebKitGTK. Safari and physical iOS and
+Android devices still need platform verification. See the
 [verification matrix](https://priemskiyyy.github.io/pulse/verification) for the
 evidence and the remaining exercises.
 

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { createTestClock } from "src/testing/createTestClock";
+import { expect, test } from "vitest";
 
 test("the clock starts where it is told and moves only when asked", () => {
   const clock = createTestClock(1_000);
@@ -19,7 +18,9 @@ test("invalid arguments throw a RangeError and leave the clock unchanged", () =>
   const clock = createTestClock(Number.MAX_VALUE);
 
   expect(() => clock.advance(-1)).toThrow(RangeError);
-  expect(() => clock.advance(NaN)).toThrow(RangeError);
+  expect(() => clock.advance(NaN)).toThrow(
+    "advance() needs finite milliseconds.",
+  );
   expect(() => clock.advance(Infinity)).toThrow(RangeError);
   expect(() => clock.advance(Number.MAX_VALUE)).toThrow(RangeError);
   expect(() => clock.set(Infinity)).toThrow(RangeError);

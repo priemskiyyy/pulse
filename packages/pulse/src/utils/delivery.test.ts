@@ -1,5 +1,3 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/testing/createMockAdapter";
 import { createTestClock } from "src/testing/createTestClock";
 import type { BackgroundEvent } from "src/types/BackgroundEvent";
@@ -14,6 +12,7 @@ import {
   FOREGROUND_UNAVAILABLE,
   recordDelivery,
 } from "src/utils/Pulse.fixture";
+import { expect, test, vi } from "vitest";
 
 test("C-046 reading and subscribing never sample the clock", () => {
   const mock = createMockAdapter({ initial: FOREGROUND });
@@ -37,7 +36,7 @@ test("C-056 a slow listener does not move the time already captured at intake", 
   const mock = createMockAdapter({ initial: FOREGROUND });
   const clock = createTestClock(1_000);
   const pulse = new Pulse({ adapter: mock.adapter, now: clock.now });
-  const events: Array<BackgroundEvent | ForegroundEvent> = [];
+  const events: (BackgroundEvent | ForegroundEvent)[] = [];
 
   pulse.start();
   pulse.state.subscribe(() => clock.advance(5_000));
@@ -57,18 +56,18 @@ test("C-057 a reentrant input keeps its own intake time while it waits", () => {
   const clock = createTestClock(1_000);
   const pulse = new Pulse({ adapter, now: clock.now });
   const events: ForegroundEvent[] = [];
-  let sent = false;
+  let hasSent = false;
 
   pulse.start();
   getObserver().next(FOREGROUND);
   clock.set(2_000);
 
   pulse.on("background", () => {
-    if (sent) {
+    if (hasSent) {
       return;
     }
 
-    sent = true;
+    hasSent = true;
     clock.set(3_000);
     getObserver().next(FOREGROUND);
     clock.set(9_000);
@@ -158,15 +157,15 @@ test("C-061 a function removed and added back does not get its old turn back", (
   const mock = createMockAdapter({ initial: FOREGROUND });
   const pulse = new Pulse({ adapter: mock.adapter });
   const listener = vi.fn();
-  let readded = false;
+  let hasReadded = false;
 
   pulse.start();
   pulse.state.subscribe(() => {
-    if (readded) {
+    if (hasReadded) {
       return;
     }
 
-    readded = true;
+    hasReadded = true;
     stop();
     pulse.state.subscribe(listener);
   });
@@ -196,18 +195,18 @@ test("state listeners run before transition listeners, whatever the registration
 test("C-063 an input sent from onError waits behind the current commit", () => {
   const { adapter, getObserver } = createCapturingAdapter();
   const order: string[] = [];
-  let sent = false;
+  let hasSent = false;
 
   const pulse = new Pulse({
     adapter,
     onError: () => {
       order.push("onError");
 
-      if (sent) {
+      if (hasSent) {
         return;
       }
 
-      sent = true;
+      hasSent = true;
       getObserver().next(BACKGROUND);
       order.push("onError returned");
     },
@@ -242,18 +241,18 @@ test("C-064 an input sent from a diagnostic cannot replace state recursively", (
   });
 
   const diagnostics: PulseDiagnostic[] = [];
-  let sent = false;
+  let hasSent = false;
 
   const pulse = new Pulse({
     adapter,
     onDiagnostic: (diagnostic) => {
       diagnostics.push(diagnostic);
 
-      if (sent) {
+      if (hasSent) {
         return;
       }
 
-      sent = true;
+      hasSent = true;
       getObserver().next(FOREGROUND_UNAVAILABLE);
       expect(pulse.state.get()).toBe(UNKNOWN_LIFECYCLE_STATE);
     },

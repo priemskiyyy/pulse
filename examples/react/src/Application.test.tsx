@@ -8,11 +8,10 @@ import {
   screen,
   within,
 } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { createLifecycleLab } from "example-shared/lab/createLifecycleLab";
 import type { LifecycleLab } from "example-shared/lab/types/LifecycleLab";
 import { Application } from "src/Application";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 class IntersectionObserverStub {
   observe() {}

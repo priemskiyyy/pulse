@@ -1,10 +1,9 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/testing/createMockAdapter";
 import { createTestClock } from "src/testing/createTestClock";
 import type { BackgroundEvent } from "src/types/BackgroundEvent";
 import type { ForegroundEvent } from "src/types/ForegroundEvent";
 import type { LifecycleState } from "src/types/LifecycleState";
+import type { PulseDiagnostic } from "src/types/PulseDiagnostic";
 import { Pulse } from "src/utils/Pulse";
 import {
   BACKGROUND,
@@ -14,6 +13,7 @@ import {
   recordDelivery,
   UNKNOWN,
 } from "src/utils/Pulse.fixture";
+import { expect, test, vi } from "vitest";
 
 const createStarted = (initial?: LifecycleState) => {
   const mock = createMockAdapter(initial === undefined ? {} : { initial });
@@ -90,7 +90,7 @@ test("C-028 an observed departure and entry pair their times", () => {
 
 test("C-029 a duplicate snapshot notifies nothing and keeps identity and sequence", () => {
   const mock = createMockAdapter({ initial: FOREGROUND });
-  const onDiagnostic = vi.fn();
+  const onDiagnostic = vi.fn<(diagnostic: PulseDiagnostic) => void>();
   const pulse = new Pulse({ adapter: mock.adapter, onDiagnostic });
   const log = recordDelivery(pulse);
 
@@ -199,7 +199,7 @@ test("C-036 discovery and interaction commits advance the sequence without event
 
 test("C-037 each event is frozen and names its own edge", () => {
   const { mock, pulse } = createStarted(FOREGROUND);
-  const events: Array<ForegroundEvent | BackgroundEvent> = [];
+  const events: (ForegroundEvent | BackgroundEvent)[] = [];
 
   pulse.on("background", (event) => events.push(event));
   pulse.on("foreground", (event) => events.push(event));
@@ -240,16 +240,16 @@ test("C-039 an input queued during delivery keeps the values it had at intake", 
   } satisfies LifecycleState;
 
   const states: LifecycleState[] = [];
-  let sent = false;
+  let hasSent = false;
 
   pulse.state.subscribe(() => {
     states.push(pulse.state.get());
 
-    if (sent) {
+    if (hasSent) {
       return;
     }
 
-    sent = true;
+    hasSent = true;
     getObserver().next(queued);
     Reflect.set(queued, "phase", "unknown");
     Reflect.set(queued, "interaction", "available");

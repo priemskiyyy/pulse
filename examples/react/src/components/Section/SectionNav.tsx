@@ -1,6 +1,5 @@
-import type React from "react";
-
 import { navLinkStyles } from "example-shared/ui/styles/navLinkStyles";
+import type React from "react";
 import { useCurrentSection } from "src/hooks/useCurrentSection";
 import { SECTION_IDS, SECTIONS } from "src/utils/constants/sections";
 import { scrollToElement } from "src/utils/scrollToElement";

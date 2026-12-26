@@ -1,5 +1,4 @@
 import { match } from "ts-pattern";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import type { RefreshStatus } from "example-shared/lab/types/RefreshStatus";
 

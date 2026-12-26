@@ -1,12 +1,11 @@
 import type { LifecycleSource } from "@priemskiyyy/pulse";
 import { useLifecycle } from "@priemskiyyy/pulse-react";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import {
   INTERACTION_TONES,
   PHASE_TONES,
 } from "example-shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Fact } from "src/components/Fact/Fact";
 import { Panel } from "src/components/Panel/Panel";
 

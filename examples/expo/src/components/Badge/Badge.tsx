@@ -2,7 +2,6 @@ import type { Tone } from "example-shared/ui/types/Tone";
 import type React from "react";
 import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
-
 import { TONE_COLORS } from "src/utils/constants/colors";
 
 type BadgeProps = { tone: Tone; children: ReactNode };

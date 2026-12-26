@@ -103,6 +103,22 @@ const boundaries = [
     TESTING,
   ],
   ['import { expect } from "vitest";', "no-restricted-imports", TESTING],
+  ['import { check } from "@tanstack/oracles";', "no-restricted-imports", CORE],
+  [
+    'import { choice } from "@anomaly/tear/mbt";',
+    "no-restricted-imports",
+    CORE,
+  ],
+  [
+    'import { runHistory } from "src/laws/runHistory";',
+    "no-restricted-imports",
+    BROWSER,
+  ],
+  [
+    'import { runHistory } from "src/laws/runHistory";',
+    "no-restricted-imports",
+    TESTING,
+  ],
   [
     'import { render } from "@testing-library/react";',
     "no-restricted-imports",
@@ -195,6 +211,10 @@ const allowed = [
   [
     'import { vi } from "vitest";\n\nexport const spy = vi.fn();',
     "packages/pulse/src/adapters/browser/browser.fixture.ts",
+  ],
+  [
+    'import { host } from "@anomaly/tear/mbt";\nimport { browser } from "src/adapters/browser/browser";\n\nexport default host(browser);',
+    "packages/pulse/src/laws/lint-probe.tear.ts",
   ],
   ["export const view = globalThis.window;", BROWSER],
   [

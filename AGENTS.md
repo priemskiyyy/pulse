@@ -57,6 +57,14 @@ and Trace, and it follows their conventions. Before changing code, read
   for the invariant, spec scenario IDs (`C-012`, `B-023`, `N-014`, `R-006`)
   in the name, `globals: false`, fixtures in `*.fixture.ts`. A new test is
   watched failing before it is trusted: break the code on purpose.
+- **Laws**: `packages/pulse/src/laws` says what has to be true for every story,
+  and `docs/internals/architecture.md` explains it. They come from the
+  documentation. When one goes red, look first whether the code broke the
+  promise; a law never gets weaker to get a green run.
 - **Prose**: no em dashes anywhere, no agent names, no generated-by footers
   or attribution trailers.
-- Verify with `pnpm check` and read the output.
+- **TypeScript 6 and 7** both have to accept the code. `baseUrl` is gone from
+  every `tsconfig.json`, since 7 no longer knows it. No type may be `any`, also
+  when nobody wrote it: `pnpm test:any` finds what TypeScript inferred.
+- Verify with `pnpm check` and read the output. After a change of a rule in the
+  core or an adapter, run `pnpm test:mutation` and `pnpm test:tear` too.

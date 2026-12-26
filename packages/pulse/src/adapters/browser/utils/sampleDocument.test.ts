@@ -1,7 +1,6 @@
 import { JSDOM } from "jsdom";
-import { expect, test, vi } from "vitest";
-
 import { sampleDocument } from "src/adapters/browser/utils/sampleDocument";
+import { expect, test, vi } from "vitest";
 
 const createDocument = (overrides: PropertyDescriptorMap = {}) => {
   const { document } = new JSDOM("<!doctype html>", {

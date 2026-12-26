@@ -24,7 +24,7 @@ export const recordDocumentSignals = (
     onSignal({ name: event.type, detail: describeEvent(event) });
   };
 
-  const sources: Array<[EventTarget, string]> = [
+  const sources: [EventTarget, string][] = [
     [document, "visibilitychange"],
     [document, "freeze"],
     [document, "resume"],

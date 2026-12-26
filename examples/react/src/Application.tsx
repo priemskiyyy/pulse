@@ -1,6 +1,5 @@
-import type React from "react";
-
 import type { LifecycleLab } from "example-shared/lab/types/LifecycleLab";
+import type React from "react";
 import { Footer } from "src/components/Footer/Footer";
 import { Header } from "src/components/Header/Header";
 import { Hero } from "src/components/Hero/Hero";

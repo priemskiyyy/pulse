@@ -1,13 +1,12 @@
 import { Pulse, UNKNOWN_LIFECYCLE_STATE } from "@priemskiyyy/pulse";
 import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
 import { createMockAdapter } from "@priemskiyyy/pulse/testing";
-import { createComponent, createRoot, createSignal } from "solid-js";
+import { createComponent, createRoot, createSignal, onMount } from "solid-js";
 import type { Accessor } from "solid-js";
-import { expect, test } from "vitest";
-
 import { PulseProvider } from "src/context/PulseProvider";
 import { useLifecycle } from "src/primitives/useLifecycle";
 import { usePulse } from "src/primitives/usePulse";
+import { expect, test } from "vitest";
 
 const createPulse = () => {
   const mock = createMockAdapter({
@@ -133,7 +132,7 @@ test("R-019 a passed source wins over the provider's Pulse", () => {
 });
 
 test("R-020 without a provider, usePulse and a sourceless useLifecycle throw INVALID_CONFIGURATION", () => {
-  const invalid = expect.objectContaining({
+  const invalid: unknown = expect.objectContaining({
     name: "PulseError",
     code: "INVALID_CONFIGURATION",
   });
@@ -157,4 +156,51 @@ test("R-021 the provider starts nothing and disposes nothing", () => {
 
   expect(pulse.state.get().phase).toBe("foreground");
   expect(mock.stats().activeObservations).toBe(1);
+});
+
+test("the accessor follows the live state as soon as the component is mounted, so onMount reads it", () => {
+  const { pulse } = createPulse();
+  let whenMounted: LifecycleState | undefined;
+
+  pulse.start();
+
+  const dispose = createRoot((disposeRoot) => {
+    const state = useLifecycle(pulse);
+
+    onMount(() => {
+      whenMounted = state();
+    });
+
+    return disposeRoot;
+  });
+
+  dispose();
+
+  expect(whenMounted).toEqual({
+    phase: "foreground",
+    interaction: "available",
+  });
+});
+
+test("a source that wakes up with its first listener is read after that", () => {
+  const { pulse } = createPulse();
+
+  const source: LifecycleSource = {
+    state: {
+      get: pulse.state.get,
+      subscribe: (listener) => {
+        pulse.start();
+
+        return pulse.state.subscribe(listener);
+      },
+    },
+  };
+
+  const { state, dispose } = createRoot((disposeRoot) => ({
+    state: useLifecycle(source),
+    dispose: disposeRoot,
+  }));
+
+  expect(state().phase).toBe("foreground");
+  dispose();
 });

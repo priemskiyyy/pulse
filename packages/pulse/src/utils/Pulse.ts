@@ -137,19 +137,27 @@ export class Pulse {
     }
 
     const { adapter, host } = ownership;
-    let available: boolean;
+    const token = {};
+    let isAvailable: boolean;
+
+    // Owned before the probe, so a start or a dispose from inside it meets a start that is under way.
+    this.#ownership = { state: "STARTING", token, host };
 
     try {
-      available = adapter.available();
+      isAvailable = adapter.available();
     } catch (error) {
       throw this.#failStart(host, error);
     }
 
+    if (this.#isDisposed()) {
+      return;
+    }
+
     // An unavailable host, such as a server render, is observed as unknown rather than as a failure.
-    if (!available) {
+    if (!isAvailable) {
       this.#ownership = {
         state: "RUNNING",
-        token: {},
+        token,
         host,
         cleanup: () => {},
       };
@@ -160,10 +168,6 @@ export class Pulse {
 
       return;
     }
-
-    const token = {};
-
-    this.#ownership = { state: "STARTING", token, host };
 
     const observer: LifecycleObserver = Object.freeze({
       next: (state: LifecycleState) => this.#accept(token, state),
@@ -334,7 +338,20 @@ export class Pulse {
     }
 
     const observation = readObservation(state);
+    const place = this.#queue.length;
+    const isDraining = this.#draining;
+
+    // The clock is the application's own function. What the source says while it is read waits behind this observation, and a dispose from inside it is final too.
+    this.#draining = true;
+
     const sample = sampleClock(ownership.host.now);
+
+    this.#draining = isDraining;
+
+    if (this.#getLiveOwnership(token) === null) {
+      return;
+    }
+
     const reports: Report[] = [];
 
     if (sample.error !== null) {
@@ -345,12 +362,16 @@ export class Pulse {
       reports.push({ error: observation.error, origin: "observation" });
     }
 
-    this.#queue.push({
-      kind: "observation",
-      state: observation.state,
-      timestamp: sample.timestamp,
-      reports,
-    });
+    this.#queue = [
+      ...this.#queue.slice(0, place),
+      {
+        kind: "observation",
+        state: observation.state,
+        timestamp: sample.timestamp,
+        reports,
+      },
+      ...this.#queue.slice(place),
+    ];
 
     this.#drain();
   }
@@ -394,7 +415,7 @@ export class Pulse {
 
     const { reports } = intake;
 
-    if (reduction.rolledBack) {
+    if (reduction.wasRolledBack) {
       reports.push({
         error: new PulseError({
           code: "INVALID_CLOCK",

@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { removeAll, rollBack } from "src/utils/internal/cleanup/removeAll";
+import { expect, test, vi } from "vitest";
 
 test("every removal runs newest first even when one throws", () => {
   const order: string[] = [];

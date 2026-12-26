@@ -55,7 +55,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "lint:typescript": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.neutral.json",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false && tsc --noEmit -p tsconfig.neutral.json && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p tsconfig.neutral.json",
     "lint:eslint": "eslint src",
     "test:unit": "vitest run --root ../.. --project pulse"
   },

@@ -38,7 +38,7 @@ jobs:
           - node: "22.18.0"
             react: "18.3.1"
           - node: "24"
-            react: "19.2.8"
+            react: "19.3.0"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,12 +66,38 @@ jobs:
       - name: Lint rule probes
         run: pnpm test:lint
 
+      - name: No inferred any
+        run: pnpm test:any
+
       # Every host is faked in process, so the whole suite runs here with no
       # browser, no device and no credentials.
       - name: Unit tests
         run: pnpm test:unit
 
+      - name: The laws of the core
+        run: pnpm test:oracles
+
       # Line coverage cannot see a rule that was quietly weakened, so the rules
       # where a wrong answer is silent are mutated instead.
       - name: Mutation tests
         run: pnpm test:mutation
+
+  # Tear runs under Bun, which the Node jobs do not have.
+  tear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Two Pulses on one host
+        run: pnpm test:tear

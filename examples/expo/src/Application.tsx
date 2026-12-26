@@ -1,7 +1,6 @@
+import type { LifecycleLab } from "example-shared/lab/types/LifecycleLab";
 import type React from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-
-import type { LifecycleLab } from "example-shared/lab/types/LifecycleLab";
 import { ChecksPanel } from "src/components/Checks/ChecksPanel";
 import { Header } from "src/components/Header/Header";
 import { RefreshPanel } from "src/components/Refresh/RefreshPanel";

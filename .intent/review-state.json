@@ -3,97 +3,97 @@
   "baseline": "4855b4fe83dc76779292270d37324363d55cd9eb",
   "items": {
     "skill:packages/pulse/skills/browser-adapter/SKILL.md": {
-      "fingerprint": "f5938a74257a99143f4ecf4b6a10573dd30b0b74d3dd214404d8a9e26fa3eb76",
+      "fingerprint": "892e138a53d1ec0eaeaee5d1b5b31f8a966e1a55a37f7d037a828f0d951c26fa",
       "snapshot": {
-        "docs/browser.md": "af69fb693f9938de101226b767453c2def132f4dab652553ff68d71306270abb",
+        "docs/browser.md": "18a000c13f9e49dde617dcef62791454cc05cb71194c8072be10fe8a004b2819",
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
-        "packages/pulse/skills/browser-adapter/SKILL.md": "e12cc5d2cbf75db1a372ba96512f378727226c40c5c71841c240164812dbb0a5",
-        "packages/pulse/src/adapters/browser/browser.ts": "05f1379481f49f7896e1636b923da65c3067f1e778b4b18c80649cdf2352bf75",
+        "packages/pulse/skills/browser-adapter/SKILL.md": "bdc8bcaee0a33cd80fd1c51538bbd2f292ea46d8dd80514611186a44ba2b03d2",
+        "packages/pulse/src/adapters/browser/browser.ts": "1949676857edcd2c7d8651c726de512328e74dd2a9a90680835f46809ea7a053",
         "packages/pulse/src/adapters/browser/types/BrowserOptions.ts": "9ea2a308ade7357a1da5391c49ad0a6384519d7b72af606119f4e528b647b421",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c"
       },
-      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "updated",
+      "reason": "Says that a frame can be observed before it has loaded, and that interaction can be old while an iframe holds the focus",
       "evidence": [
-        "Changed: packages/pulse/skills/browser-adapter/SKILL.md at 25eb35a06b37035e657c2fb46680723cbba7c7f1"
+        "Changed: docs/browser.md, packages/pulse/skills/browser-adapter/SKILL.md, packages/pulse/src/adapters/browser/browser.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
       ]
     },
     "skill:packages/pulse/skills/lifecycle-integrations/SKILL.md": {
-      "fingerprint": "819d3d511c73b1f4f8c5189fa67f5a7f7e4157e49e676bc43748a3d3157acdd0",
+      "fingerprint": "2ff50f7bd09d85f43d634edca3a1f96e683660c1e7bae29421b9adcdd31f3fed",
       "snapshot": {
         "docs/recipes.md": "0d61951364ca6534d8c2f0603986e5035f9749964bdaedd6e2c58bb56ab0f27b",
         "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
-        "examples/shared/recipes/installPulseQueryFocus.ts": "302147288dfb3489acba8be0be869ea9940aa12ff9fc5e753774acff1e5b44b7",
+        "examples/shared/recipes/installPulseQueryFocus.ts": "08ae3897ff4bf565dca0d7bb7281a013e72f0da510d333d59e01bdfaab446de0",
         "examples/shared/recipes/observeForegroundEligibility.ts": "71d907a5cfd22d782ab71e216bf151c5dbf02d644a164c05e5f435b631e5324b",
-        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "52c506d3cf70a69b4c86cb8c59ea70009c4a76f12f1575feb4e54bf033da0299",
+        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "bf31eb902b1a9bc0d1daa8ab45efb494a3adcbdbcf178355bc07a0efbcb07300",
         "packages/pulse/src/types/ForegroundEvent.ts": "a84445a39499cbbbbe6b3f3a0f532a732fced4c3d05edfef7321f64872be7e8a",
         "packages/pulse/src/types/LifecycleSource.ts": "0e177233e9cc8ea050423a018842434ac17b7b5566d151145291f57aa445cf5b",
         "packages/pulse/src/types/ObservableValue.ts": "b01d6ca55e91d1ba9ca6b318ea899cec803285dbb99d459cc4a601f62e01442b"
       },
-      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "updated",
+      "reason": "Says that unknown straight to foreground is no event, so a refresh on return does not run after a host that lost track",
       "evidence": [
-        "Changed: packages/pulse/skills/lifecycle-integrations/SKILL.md at 25eb35a06b37035e657c2fb46680723cbba7c7f1"
+        "Changed: examples/shared/recipes/installPulseQueryFocus.ts, packages/pulse/skills/lifecycle-integrations/SKILL.md at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
       ]
     },
     "skill:packages/pulse/skills/migrate-to-pulse/SKILL.md": {
-      "fingerprint": "4f84ecbc9eda57283dd267b58b93ca0fca1ef5fe3ecd2ca00822d26c93121fa2",
+      "fingerprint": "137590d881839f5502bb8a020d276f8ef0e46dd7c4e1ac4b4a44e88a23d32ef9",
       "snapshot": {
-        "README.md": "93db4cb0d738c427d45af38519feed49e9c8de477587d48370321666b1af45af",
-        "docs/browser.md": "af69fb693f9938de101226b767453c2def132f4dab652553ff68d71306270abb",
+        "README.md": "147c155412e14a7a89ae7c72844a94114c7ca3c1df9318b2930e298c874f9b27",
+        "docs/browser.md": "18a000c13f9e49dde617dcef62791454cc05cb71194c8072be10fe8a004b2819",
         "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
         "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
         "packages/pulse/skills/migrate-to-pulse/SKILL.md": "e275968233fe6a667f6b034a528acd1e7d39b0eede56a20d7f1f3a15caa7bfa1",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c",
-        "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "6a0dd2262f77bb5aa31f4d429928f729d2c5cbc8d6530fce71b67ad9e6eed0eb",
-        "packages/pulse/src/utils/Pulse.ts": "4d116b22303c7fb8e594cf958557eb73f07caff1a05c281bc5f8a7e32c2f549a"
+        "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "212b39342f5c1ba311f5bafbaa80b0b0ab9fc3734b0311cbc3af2000967a3f2d",
+        "packages/pulse/src/utils/Pulse.ts": "941cd557185f2e26812414220ced0b7b1383407263959b05bc1a6e85331ec6a1"
       },
-      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Read against the diff: only the status of the README changed, and the skill quotes the section on AppState and visibilitychange",
       "evidence": [
-        "Changed: packages/pulse/skills/migrate-to-pulse/SKILL.md at 25eb35a06b37035e657c2fb46680723cbba7c7f1"
+        "Changed: README.md at dcb78d33dad62179224920312f4432a53cee10cc"
       ]
     },
     "skill:packages/pulse/skills/pulse-runtime/SKILL.md": {
-      "fingerprint": "8158ca008dd8613085faf82b5a74a5f77dab32f7b891c735c28f3349ce3e1317",
+      "fingerprint": "48cd0e83fa6414d617db7b68b257e14d7a56ea1847ef03e0d28307e74b34f5a4",
       "snapshot": {
         "docs/getting-started.md": "570340621576bd771d80332b7bad1c715396dd00db69352d728c4c74e73d1f4b",
         "docs/states-and-transitions.md": "465ed1b4be0a8be682f04d44b61fe9788fe16f8f30e455b4e4b18a445c090567",
-        "packages/pulse/skills/pulse-runtime/SKILL.md": "b1020bb6c52407dab40986ced29566978dc44b85b5e09bc5d7d7eb63cec1806b",
+        "packages/pulse/skills/pulse-runtime/SKILL.md": "672d3e81df8f1fe4eadf4d46947fdbc83c18e9e84d9e77723377f8ab16b6e6f5",
         "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "9603e0205efe1fadb4c6feb39a02d690157122ba0e438820f89cf8ec2627fc13",
         "packages/pulse/src/types/ForegroundEvent.ts": "a84445a39499cbbbbe6b3f3a0f532a732fced4c3d05edfef7321f64872be7e8a",
         "packages/pulse/src/types/ObservableValue.ts": "b01d6ca55e91d1ba9ca6b318ea899cec803285dbb99d459cc4a601f62e01442b",
         "packages/pulse/src/types/PulseDiagnostic.ts": "00a2aa1fe2cd8def911cab94fa8d4b52f22e2df65ad8f76b76438101fe091ea7",
         "packages/pulse/src/types/PulseOptions.ts": "9824210dcc577f1173aae41fe12898c048ca5fcb618e172436911b1bc58eedda",
-        "packages/pulse/src/utils/Pulse.ts": "4d116b22303c7fb8e594cf958557eb73f07caff1a05c281bc5f8a7e32c2f549a",
+        "packages/pulse/src/utils/Pulse.ts": "941cd557185f2e26812414220ced0b7b1383407263959b05bc1a6e85331ec6a1",
         "packages/pulse/src/utils/PulseError.ts": "5170499a1f6f28f243f059c04547cf7fa630e4684b338bccfedaed06ae0a0139"
       },
-      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "updated",
+      "reason": "Says that dispose() is final wherever it is called, also inside now, available() and observe()",
       "evidence": [
-        "Changed: packages/pulse/skills/pulse-runtime/SKILL.md at 25eb35a06b37035e657c2fb46680723cbba7c7f1"
+        "Changed: packages/pulse/skills/pulse-runtime/SKILL.md, packages/pulse/src/utils/Pulse.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
       ]
     },
     "skill:packages/pulse/skills/react-native-adapter/SKILL.md": {
-      "fingerprint": "dd2493323f60232abfeb592b4ce6f32a263cf1e3541597f6baa43d35c39fa9c1",
+      "fingerprint": "57d69d2e61757a1f1bee868d242b8bbbf3c84bb958fd440705a4c3e3fc5a9345",
       "snapshot": {
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
         "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
         "packages/pulse/skills/react-native-adapter/SKILL.md": "ba8f89b2c9007b6eb7e5a6c06a9e5e58d43a9eabfd5dec07048930b95f1494a6",
-        "packages/pulse/src/adapters/react-native/reactNative.ts": "a6feeee0e55d300283113ef5ed725abee749ea1071c1106167dcfe6dd0dd17ff",
+        "packages/pulse/src/adapters/react-native/reactNative.ts": "90511a2d131764138a727b2bb270c07839103ab359b1ef4b1e223542648d66c2",
         "packages/pulse/src/adapters/react-native/types/AppStateLike.ts": "f4b6441ea09e5f1f5c19698a629e3f163dbfd4f69a141e8da2bdb3d161e9fa64",
-        "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "6a0dd2262f77bb5aa31f4d429928f729d2c5cbc8d6530fce71b67ad9e6eed0eb",
+        "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "212b39342f5c1ba311f5bafbaa80b0b0ab9fc3734b0311cbc3af2000967a3f2d",
         "packages/pulse/src/adapters/react-native/utils/constants/states.ts": "e318d67cc4257049ec23736764b76d6c358bf2d6500ae9c1bd8b92edf20f3dcc"
       },
-      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Read against the changed adapter: the change is style only, and the mapping table is the same",
       "evidence": [
-        "Changed: packages/pulse/skills/react-native-adapter/SKILL.md at 25eb35a06b37035e657c2fb46680723cbba7c7f1"
+        "Changed: packages/pulse/src/adapters/react-native/reactNative.ts, packages/pulse/src/adapters/react-native/utils/constants/classifications.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
       ]
     },
     "skill:packages/pulse/skills/test-lifecycle/SKILL.md": {
@@ -114,96 +114,96 @@
       ]
     },
     "skill:packages/pulse/skills/write-adapter/SKILL.md": {
-      "fingerprint": "91c35963bde1f56065a1e1b07940842f640fb40e3482eaa07d55295db52dd572",
+      "fingerprint": "687f030f843e26449f670890f0356f67aaf336938847fab909017aa8c587fa6c",
       "snapshot": {
-        "docs/custom-adapters.md": "da2c3cbe829ac215b9b3863568a357a24e47cd750390e1548b339700a0ddf4b2",
-        "packages/pulse/skills/write-adapter/SKILL.md": "b452cf2404759256e651858ae495e77fcc9876886aae048060d707ec6295bccb",
-        "packages/pulse/src/testing/testLifecycleAdapter.ts": "f1dca4eba33980a3987f8f485ba6632c6bd127820eb6e5314cc824100b471732",
+        "docs/custom-adapters.md": "f6e6d65d4593cb836997571409d19c1298e97a58ddc78a8cd115c3b3e4a75b7a",
+        "packages/pulse/skills/write-adapter/SKILL.md": "d01171abcb3965f2eb256ab10dc39d24d7121097b2cfd7bccedd7e24d2fd5d34",
+        "packages/pulse/src/testing/testLifecycleAdapter.ts": "6f17a8f61e4b8729d0f1ef7d390ab4cf5da030a8e5f81e03b7783e18d267339f",
         "packages/pulse/src/testing/types/AdapterConformanceHarness.ts": "edf6236faa23ff46678579db6d66159348a413347f3e6d5fa6669402e14f56ca",
         "packages/pulse/src/types/LifecycleAdapter.ts": "01111128285e47dfa25c846383de087347bf447b67cef8a13447203721fa3b34",
         "packages/pulse/src/types/LifecycleObserver.ts": "3569d3abc6bc9c99fafc1a4a936a831a5971cb14a8cdbcefc9dac66161656f38",
         "packages/pulse/src/utils/internal/intake/readObservation.ts": "f1e4042144f72d9a3e64077afac7904265b56c214df4444915dc02062293eb09"
       },
-      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Read against the diff: the suite fails the same adapters with the same words, and only closes its first observation when the second cannot open",
       "evidence": [
-        "Changed: packages/pulse/skills/write-adapter/SKILL.md at 25eb35a06b37035e657c2fb46680723cbba7c7f1"
+        "Changed: packages/pulse/src/testing/testLifecycleAdapter.ts at dcb78d33dad62179224920312f4432a53cee10cc"
       ]
     },
     "skill:packages/react/skills/react-lifecycle/SKILL.md": {
-      "fingerprint": "54a9828fbaed5cd7913dca719b2aae26bb69d9e7ec8001a59ea9e6547dbff555",
+      "fingerprint": "c810111e05ccb45dfa0ee7a732a6146ce55c8f2632b40d26670f41239c2ebb40",
       "snapshot": {
         "docs/react.md": "e19a47a1af49eb3a10532abedfc35666e8c20114a1f3cf7c4e7b4783717538a1",
         "packages/react/skills/react-lifecycle/SKILL.md": "2b55d9d41889a41409a23a48cecb9184b048bfaf29ca6f70f25ced898f26e07d",
         "packages/react/src/context/PulseProvider.tsx": "2be83d36b045e7f3d4ab06fa544dcf42d656fc41ff78633451cdf81d0388c5f9",
-        "packages/react/src/hooks/useLifecycle.ts": "f8c77ad543b0de157a189a2946b1dc512d425ba1ffb28992684d02756e7b06b9",
-        "packages/react/src/hooks/usePulse.ts": "b91c3d9b77c495348591c41d050558c28242d32195288852f0cf8428ca736d18"
+        "packages/react/src/hooks/useLifecycle.ts": "f8928cee3b8233c432cf80ef2a10047f798f85cb6eb1180eecfb69b15a505149",
+        "packages/react/src/hooks/usePulse.ts": "98b88e9067b034e07dbbee2e52e534e977d98dde9dad3737c383c16f3dcf8d74"
       },
-      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Read against the changed hook: it calls the source with its own this now, which no example has to do differently",
       "evidence": [
-        "Changed: packages/react/skills/react-lifecycle/SKILL.md at 25eb35a06b37035e657c2fb46680723cbba7c7f1"
+        "Changed: packages/react/src/hooks/useLifecycle.ts, packages/react/src/hooks/usePulse.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
       ]
     },
     "skill:packages/solid/skills/solid-lifecycle/SKILL.md": {
-      "fingerprint": "23c3fe2a90fdb831ecdfa00759ccdba8f14c93e8d49a9b205519ca0e0fd6ab85",
+      "fingerprint": "2595c858c15f12cf7ba4b8f8b78c95c1aa2a4875321e618524e6a134d2f2ee5d",
       "snapshot": {
         "docs/solid.md": "4214e06ded01eb4acfc85cacf35d0913fc7dace42d0609499caecb84f808a497",
         "packages/solid/skills/solid-lifecycle/SKILL.md": "c38e19f25d649db3ccd9fc418893ac3fc2da52349635f30635f685e0eb021423",
-        "packages/solid/src/context/PulseProvider.ts": "8182348d4682ed77dcf1db27c1b117178a607ce122a931f6936e6926631c4961",
-        "packages/solid/src/primitives/useLifecycle.ts": "8229b643db16052fdd76ada344c80fa86f86ce740b5765ac720dbb57edd1d10c",
-        "packages/solid/src/primitives/usePulse.ts": "0e4f767a5211d30db32ea4cb4bb1acf9d533c4e890304f1e01725f05a573e1bd"
+        "packages/solid/src/context/PulseProvider.ts": "eae76704c991cbff376b54e93ac79321e4a2a57b41e2e9eb99bdc48a93f96dbc",
+        "packages/solid/src/primitives/useLifecycle.ts": "99390cb152d9ad469e8e4740916592070aee546d0ac84184383c95cfe3fa74c4",
+        "packages/solid/src/primitives/usePulse.ts": "2c66b131dce0c5b625793e1ef103e7cd567c6ae4379f6432b6ed0083d997dea0"
       },
-      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Read against the changed primitive: it still reads unknown until mounted, and onMount reads the live state now, which contradicts nothing in the skill",
       "evidence": [
-        "Changed: packages/solid/skills/solid-lifecycle/SKILL.md at 25eb35a06b37035e657c2fb46680723cbba7c7f1"
+        "Changed: packages/solid/src/context/PulseProvider.ts, packages/solid/src/primitives/useLifecycle.ts, packages/solid/src/primitives/usePulse.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
       ]
     },
     "skill:packages/svelte/skills/svelte-lifecycle/SKILL.md": {
-      "fingerprint": "e44449902242e1c266ee8aeaf0a35a6afedeb460fb21b56f3dc98835c6336eae",
+      "fingerprint": "e99c1b7aed51a76dc34b0126c6d4dca2c25f09a223bcd4e1931669416f28bc1d",
       "snapshot": {
         "docs/svelte.md": "adf225553ba6cd58ddade0dcfb694e2270d281cf466f4e5724cb93f610756153",
         "packages/svelte/skills/svelte-lifecycle/SKILL.md": "49135cafd1a1fc33464cfccc005b84c2833dcea673f147478458037878af7fac",
         "packages/svelte/src/context/PulseProvider.svelte": "b9c95e79540cd102c61117671a9ef6110fd83fa2ac281f5cdb575bd5600cd664",
-        "packages/svelte/src/utilities/useLifecycle.svelte.ts": "0c1b3809cbd0096579477506d29a24169fcec21a6fb077805874b7d9a1d4abd9",
+        "packages/svelte/src/utilities/useLifecycle.svelte.ts": "602ae0a4f39b2eff2b387b0c0ec41aae65465210c6b38431cbfcd24415a6a357",
         "packages/svelte/src/utilities/usePulse.ts": "cfa2b75ea2a5b2a996dfd71ad1850b386a905363a52c9b42e3b7f33927b9343e"
       },
-      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Read against the changed utility: it subscribes before it reads, which changes no example",
       "evidence": [
-        "Changed: packages/svelte/skills/svelte-lifecycle/SKILL.md at 25eb35a06b37035e657c2fb46680723cbba7c7f1"
+        "Changed: packages/svelte/src/utilities/useLifecycle.svelte.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
       ]
     },
     "skill:packages/vue/skills/vue-lifecycle/SKILL.md": {
-      "fingerprint": "681cf54ee468d02b8ffcb57b2e46305e293d40948a38aeeac94feba44ba844ea",
+      "fingerprint": "362b438a686711c1347793980e51774000a4f2802934a34bcabdc9b052e2d35d",
       "snapshot": {
         "docs/vue.md": "3d1cc2480268c779da22b2b07f22fd9fee5e912c913c4e9b3f49d5f0701c5a98",
         "packages/vue/skills/vue-lifecycle/SKILL.md": "e14d5d7b48e3b2ce5cbf0eca5cae1cb70c555fe786e1804b9d25197081b0d4e1",
-        "packages/vue/src/composables/useLifecycle.ts": "61b5dc10607f21b3f86b8ce0d49c75407bc28d280ff5376148f28811339ea6dc",
-        "packages/vue/src/composables/usePulse.ts": "428b0a278f3af8cce4198af816c884fbbb8d0dcb96b5d10ddffa04537b342647",
-        "packages/vue/src/context/PulseProvider.ts": "10a7805fb6b9cc4a552d8fb96aa797a4375b4128496c28281a4f51864aed0559"
+        "packages/vue/src/composables/useLifecycle.ts": "ca142ca213062f92f8598f82d79dd015052e990bb3afd317fe1fe919ee2cf0b9",
+        "packages/vue/src/composables/usePulse.ts": "34592756833ff3653f8d1a19c2cdf13efac8fe24d8458d54fc76f512508ecac0",
+        "packages/vue/src/context/PulseProvider.ts": "ba98dc1d545ef2e456b66044b59a269c3ae7670606b06b8de571064da0838571"
       },
-      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Read against the changed composable: it subscribes before it reads, which changes no example",
       "evidence": [
-        "Changed: packages/vue/skills/vue-lifecycle/SKILL.md at 25eb35a06b37035e657c2fb46680723cbba7c7f1"
+        "Changed: packages/vue/src/composables/useLifecycle.ts, packages/vue/src/composables/usePulse.ts, packages/vue/src/context/PulseProvider.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2e8993e0819b3ad5ebdc5f739cf91cb84d4a58d98825894ca4402546152e68e9",
+      "fingerprint": "2e979954ffaaacc915aa50dbb5bac12884eb5e189be1ca9274c78c3cb2d07365",
       "snapshot": {
-        "README.md": "93db4cb0d738c427d45af38519feed49e9c8de477587d48370321666b1af45af",
+        "README.md": "147c155412e14a7a89ae7c72844a94114c7ca3c1df9318b2930e298c874f9b27",
         "_artifacts/domain_map.yaml": "5bd02dc3b6fe06a3bafcdb76029ae22309e45378faa959d971cb253b6be7124b",
-        "_artifacts/skill_spec.md": "931f08844109c534a65f8f70c0560940034daa7ea1a51446f1673b09896c09da",
+        "_artifacts/skill_spec.md": "92c46f3b64fdc9d1e1104dba818b0b3eee7d2fe9b52324815f7a066c5551f497",
         "_artifacts/skill_tree.yaml": "0063eb328ff2be51fa0a7a5faea7658cd5b48df1eb1fba0c011ce8672b6ba0ce",
-        "docs/browser.md": "af69fb693f9938de101226b767453c2def132f4dab652553ff68d71306270abb",
-        "docs/custom-adapters.md": "da2c3cbe829ac215b9b3863568a357a24e47cd750390e1548b339700a0ddf4b2",
+        "docs/browser.md": "18a000c13f9e49dde617dcef62791454cc05cb71194c8072be10fe8a004b2819",
+        "docs/custom-adapters.md": "f6e6d65d4593cb836997571409d19c1298e97a58ddc78a8cd115c3b3e4a75b7a",
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
         "docs/getting-started.md": "570340621576bd771d80332b7bad1c715396dd00db69352d728c4c74e73d1f4b",
         "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
@@ -214,26 +214,26 @@
         "docs/svelte.md": "adf225553ba6cd58ddade0dcfb694e2270d281cf466f4e5724cb93f610756153",
         "docs/testing.md": "c4ffbbc050a47dfe6c4e1495ffabb171e9c3b058b63609b6578ee5cf090ee470",
         "docs/vue.md": "3d1cc2480268c779da22b2b07f22fd9fee5e912c913c4e9b3f49d5f0701c5a98",
-        "examples/shared/recipes/installPulseQueryFocus.ts": "302147288dfb3489acba8be0be869ea9940aa12ff9fc5e753774acff1e5b44b7",
+        "examples/shared/recipes/installPulseQueryFocus.ts": "08ae3897ff4bf565dca0d7bb7281a013e72f0da510d333d59e01bdfaab446de0",
         "examples/shared/recipes/observeForegroundEligibility.ts": "71d907a5cfd22d782ab71e216bf151c5dbf02d644a164c05e5f435b631e5324b",
-        "packages/pulse/skills/browser-adapter/SKILL.md": "e12cc5d2cbf75db1a372ba96512f378727226c40c5c71841c240164812dbb0a5",
-        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "52c506d3cf70a69b4c86cb8c59ea70009c4a76f12f1575feb4e54bf033da0299",
+        "packages/pulse/skills/browser-adapter/SKILL.md": "bdc8bcaee0a33cd80fd1c51538bbd2f292ea46d8dd80514611186a44ba2b03d2",
+        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "bf31eb902b1a9bc0d1daa8ab45efb494a3adcbdbcf178355bc07a0efbcb07300",
         "packages/pulse/skills/migrate-to-pulse/SKILL.md": "e275968233fe6a667f6b034a528acd1e7d39b0eede56a20d7f1f3a15caa7bfa1",
-        "packages/pulse/skills/pulse-runtime/SKILL.md": "b1020bb6c52407dab40986ced29566978dc44b85b5e09bc5d7d7eb63cec1806b",
+        "packages/pulse/skills/pulse-runtime/SKILL.md": "672d3e81df8f1fe4eadf4d46947fdbc83c18e9e84d9e77723377f8ab16b6e6f5",
         "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "9603e0205efe1fadb4c6feb39a02d690157122ba0e438820f89cf8ec2627fc13",
         "packages/pulse/skills/react-native-adapter/SKILL.md": "ba8f89b2c9007b6eb7e5a6c06a9e5e58d43a9eabfd5dec07048930b95f1494a6",
         "packages/pulse/skills/test-lifecycle/SKILL.md": "ca456913e5f6578b857805f12afffd32b7e2244a7de0670e27c1749c292f6653",
-        "packages/pulse/skills/write-adapter/SKILL.md": "b452cf2404759256e651858ae495e77fcc9876886aae048060d707ec6295bccb",
-        "packages/pulse/src/adapters/browser/browser.ts": "05f1379481f49f7896e1636b923da65c3067f1e778b4b18c80649cdf2352bf75",
+        "packages/pulse/skills/write-adapter/SKILL.md": "d01171abcb3965f2eb256ab10dc39d24d7121097b2cfd7bccedd7e24d2fd5d34",
+        "packages/pulse/src/adapters/browser/browser.ts": "1949676857edcd2c7d8651c726de512328e74dd2a9a90680835f46809ea7a053",
         "packages/pulse/src/adapters/browser/types/BrowserOptions.ts": "9ea2a308ade7357a1da5391c49ad0a6384519d7b72af606119f4e528b647b421",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c",
-        "packages/pulse/src/adapters/react-native/reactNative.ts": "a6feeee0e55d300283113ef5ed725abee749ea1071c1106167dcfe6dd0dd17ff",
+        "packages/pulse/src/adapters/react-native/reactNative.ts": "90511a2d131764138a727b2bb270c07839103ab359b1ef4b1e223542648d66c2",
         "packages/pulse/src/adapters/react-native/types/AppStateLike.ts": "f4b6441ea09e5f1f5c19698a629e3f163dbfd4f69a141e8da2bdb3d161e9fa64",
-        "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "6a0dd2262f77bb5aa31f4d429928f729d2c5cbc8d6530fce71b67ad9e6eed0eb",
+        "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "212b39342f5c1ba311f5bafbaa80b0b0ab9fc3734b0311cbc3af2000967a3f2d",
         "packages/pulse/src/adapters/react-native/utils/constants/states.ts": "e318d67cc4257049ec23736764b76d6c358bf2d6500ae9c1bd8b92edf20f3dcc",
         "packages/pulse/src/testing/createMockAdapter.ts": "86c82021bdcba9e76699933468f04ad5d00201158f11ec7d8f97d558c9e73cf0",
         "packages/pulse/src/testing/createTestClock.ts": "5979453b177f442537805ebdeb5eff80597be6d05d8c7343071288c2714d42aa",
-        "packages/pulse/src/testing/testLifecycleAdapter.ts": "f1dca4eba33980a3987f8f485ba6632c6bd127820eb6e5314cc824100b471732",
+        "packages/pulse/src/testing/testLifecycleAdapter.ts": "6f17a8f61e4b8729d0f1ef7d390ab4cf5da030a8e5f81e03b7783e18d267339f",
         "packages/pulse/src/testing/types/AdapterConformanceHarness.ts": "edf6236faa23ff46678579db6d66159348a413347f3e6d5fa6669402e14f56ca",
         "packages/pulse/src/testing/types/MockLifecycleAdapter.ts": "d893072c6900f873178ace61d893db525afe9774e39d96c0f1e6cb7c355593f2",
         "packages/pulse/src/testing/types/TestClock.ts": "1537c371a86bfbeddae247982628aeb149f67a902c633e53f0f840af4692e51b",
@@ -244,31 +244,31 @@
         "packages/pulse/src/types/ObservableValue.ts": "b01d6ca55e91d1ba9ca6b318ea899cec803285dbb99d459cc4a601f62e01442b",
         "packages/pulse/src/types/PulseDiagnostic.ts": "00a2aa1fe2cd8def911cab94fa8d4b52f22e2df65ad8f76b76438101fe091ea7",
         "packages/pulse/src/types/PulseOptions.ts": "9824210dcc577f1173aae41fe12898c048ca5fcb618e172436911b1bc58eedda",
-        "packages/pulse/src/utils/Pulse.ts": "4d116b22303c7fb8e594cf958557eb73f07caff1a05c281bc5f8a7e32c2f549a",
+        "packages/pulse/src/utils/Pulse.ts": "941cd557185f2e26812414220ced0b7b1383407263959b05bc1a6e85331ec6a1",
         "packages/pulse/src/utils/PulseError.ts": "5170499a1f6f28f243f059c04547cf7fa630e4684b338bccfedaed06ae0a0139",
         "packages/pulse/src/utils/internal/intake/readObservation.ts": "f1e4042144f72d9a3e64077afac7904265b56c214df4444915dc02062293eb09",
         "packages/react/skills/react-lifecycle/SKILL.md": "2b55d9d41889a41409a23a48cecb9184b048bfaf29ca6f70f25ced898f26e07d",
         "packages/react/src/context/PulseProvider.tsx": "2be83d36b045e7f3d4ab06fa544dcf42d656fc41ff78633451cdf81d0388c5f9",
-        "packages/react/src/hooks/useLifecycle.ts": "f8c77ad543b0de157a189a2946b1dc512d425ba1ffb28992684d02756e7b06b9",
-        "packages/react/src/hooks/usePulse.ts": "b91c3d9b77c495348591c41d050558c28242d32195288852f0cf8428ca736d18",
+        "packages/react/src/hooks/useLifecycle.ts": "f8928cee3b8233c432cf80ef2a10047f798f85cb6eb1180eecfb69b15a505149",
+        "packages/react/src/hooks/usePulse.ts": "98b88e9067b034e07dbbee2e52e534e977d98dde9dad3737c383c16f3dcf8d74",
         "packages/solid/skills/solid-lifecycle/SKILL.md": "c38e19f25d649db3ccd9fc418893ac3fc2da52349635f30635f685e0eb021423",
-        "packages/solid/src/context/PulseProvider.ts": "8182348d4682ed77dcf1db27c1b117178a607ce122a931f6936e6926631c4961",
-        "packages/solid/src/primitives/useLifecycle.ts": "8229b643db16052fdd76ada344c80fa86f86ce740b5765ac720dbb57edd1d10c",
-        "packages/solid/src/primitives/usePulse.ts": "0e4f767a5211d30db32ea4cb4bb1acf9d533c4e890304f1e01725f05a573e1bd",
+        "packages/solid/src/context/PulseProvider.ts": "eae76704c991cbff376b54e93ac79321e4a2a57b41e2e9eb99bdc48a93f96dbc",
+        "packages/solid/src/primitives/useLifecycle.ts": "99390cb152d9ad469e8e4740916592070aee546d0ac84184383c95cfe3fa74c4",
+        "packages/solid/src/primitives/usePulse.ts": "2c66b131dce0c5b625793e1ef103e7cd567c6ae4379f6432b6ed0083d997dea0",
         "packages/svelte/skills/svelte-lifecycle/SKILL.md": "49135cafd1a1fc33464cfccc005b84c2833dcea673f147478458037878af7fac",
         "packages/svelte/src/context/PulseProvider.svelte": "b9c95e79540cd102c61117671a9ef6110fd83fa2ac281f5cdb575bd5600cd664",
-        "packages/svelte/src/utilities/useLifecycle.svelte.ts": "0c1b3809cbd0096579477506d29a24169fcec21a6fb077805874b7d9a1d4abd9",
+        "packages/svelte/src/utilities/useLifecycle.svelte.ts": "602ae0a4f39b2eff2b387b0c0ec41aae65465210c6b38431cbfcd24415a6a357",
         "packages/svelte/src/utilities/usePulse.ts": "cfa2b75ea2a5b2a996dfd71ad1850b386a905363a52c9b42e3b7f33927b9343e",
         "packages/vue/skills/vue-lifecycle/SKILL.md": "e14d5d7b48e3b2ce5cbf0eca5cae1cb70c555fe786e1804b9d25197081b0d4e1",
-        "packages/vue/src/composables/useLifecycle.ts": "61b5dc10607f21b3f86b8ce0d49c75407bc28d280ff5376148f28811339ea6dc",
-        "packages/vue/src/composables/usePulse.ts": "428b0a278f3af8cce4198af816c884fbbb8d0dcb96b5d10ddffa04537b342647",
-        "packages/vue/src/context/PulseProvider.ts": "10a7805fb6b9cc4a552d8fb96aa797a4375b4128496c28281a4f51864aed0559"
+        "packages/vue/src/composables/useLifecycle.ts": "ca142ca213062f92f8598f82d79dd015052e990bb3afd317fe1fe919ee2cf0b9",
+        "packages/vue/src/composables/usePulse.ts": "34592756833ff3653f8d1a19c2cdf13efac8fe24d8458d54fc76f512508ecac0",
+        "packages/vue/src/context/PulseProvider.ts": "ba98dc1d545ef2e456b66044b59a269c3ae7670606b06b8de571064da0838571"
       },
-      "head": "8bebf3d9ab6ddf2e06cdd8319285dba101913766",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "outcome": "updated",
+      "reason": "skill_spec.md names Safari and real devices as what is left to confirm",
       "evidence": [
-        "Changed: packages/pulse/skills/browser-adapter/SKILL.md, packages/pulse/skills/lifecycle-integrations/SKILL.md, packages/pulse/skills/migrate-to-pulse/SKILL.md, packages/pulse/skills/pulse-runtime/SKILL.md, packages/pulse/skills/react-native-adapter/SKILL.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/pulse/skills/write-adapter/SKILL.md, packages/react/skills/react-lifecycle/SKILL.md, packages/solid/skills/solid-lifecycle/SKILL.md, packages/svelte/skills/svelte-lifecycle/SKILL.md, packages/vue/skills/vue-lifecycle/SKILL.md at 25eb35a06b37035e657c2fb46680723cbba7c7f1"
+        "Changed: README.md, _artifacts/skill_spec.md, packages/pulse/src/testing/testLifecycleAdapter.ts at dcb78d33dad62179224920312f4432a53cee10cc"
       ]
     },
     "source:packages/react/README.md": {
@@ -320,39 +320,39 @@
       ]
     },
     "source:scripts/verify-packages.mjs": {
-      "fingerprint": "bd524870498ff9af2c84d93d5fbdbaf9e3872e06bc6090cc4debcdcd59fb1e6c",
+      "fingerprint": "8063ea21524eaccec5aa6de2f2dd1cc52228a45c79758b389ba18a62b17f35d8",
       "snapshot": {
-        "scripts/verify-packages.mjs": "89ff3e64d48b203f921300e7a3c0c2f9bab62c76cfd33909868ecb1b53879084"
+        "scripts/verify-packages.mjs": "fc887253d98b7afe1add89cbb4dca47803f2b2ede6a646da272a5593d2215ec9"
       },
-      "head": "4855b4fe83dc76779292270d37324363d55cd9eb",
-      "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
       "evidence": [
-        "Changed: scripts/verify-packages.mjs at 82890ece043f2b32f82836212036a6e81a2872e3"
+        "Changed: scripts/verify-packages.mjs at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "7d61a6985624a6264a0e61d9ff44af416b617b89b70c408418d2c013be232f8d",
+      "fingerprint": "27b526c31ec207c6ea2858539429b393992d563207033a5691a63e58866def3a",
       "snapshot": {
-        "CONTRIBUTING.md": "1cea6ad5fb32552aaa30c5783d6309002f88e3d78aab351a9e97a646652ca180"
+        "CONTRIBUTING.md": "95e69780689327975af6fa6a2579c5ec65e04a94881984dfb1a2102dfdf578d4"
       },
-      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
       "outcome": "no-change",
-      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "reason": "How to run the browser tests of the repository; the skills are for applications",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+        "Changed: CONTRIBUTING.md at dcb78d33dad62179224920312f4432a53cee10cc"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
-      "fingerprint": "9add05226ac7f2df2f26cd645286f18068eff76b379f10ee3ca95fda2afc02d7",
+      "fingerprint": "8c72c821bd6316041ed418c5ee726b622c7d14935f7bebd88a46f48879aced3f",
       "snapshot": {
-        ".github/workflows/docs.test.yml": "57faefc50b6306e74c0149bbf2ebe48a09322dfa8514f931061c323334923b60"
+        ".github/workflows/docs.test.yml": "1b56cb9dfbc8b5ccd789c6c8d9875889e7361ffbe95cca8b0087ff6495dd326a"
       },
-      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
       "outcome": "no-change",
-      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
       "evidence": [
-        "Changed: .github/workflows/docs.test.yml at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+        "Changed: .github/workflows/docs.test.yml at 7ace388c93c5ef88e69e3123c41caae25ea72259"
       ]
     },
     "source:scripts/snippets.components.d.ts": {
@@ -404,27 +404,27 @@
       ]
     },
     "source:scripts/verify-snippets.mjs": {
-      "fingerprint": "e69f68170b1bc98e73f97ef877273fe4e7d9855d3cfd3bca8d073967f70a8cf9",
+      "fingerprint": "097516902b5cd6b0e30dba4b118cd40331995a8eac80bb77a63fb9a9adbac918",
       "snapshot": {
-        "scripts/verify-snippets.mjs": "93507015e0b196f6c712238659da7c007a092d93629dec5f195d871ba20fe6d0"
+        "scripts/verify-snippets.mjs": "9fc3f5cf1b7e5e5f51b746649c08620bfdf79a94db63e541e3ce1d0cf9063f6c"
       },
-      "head": "0b000571d7c6e8ddfc93ce9f65f85ad9642abc05",
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
       "outcome": "no-change",
-      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
       "evidence": [
-        "Changed: scripts/verify-snippets.mjs at 0b000571d7c6e8ddfc93ce9f65f85ad9642abc05"
+        "Changed: scripts/verify-snippets.mjs at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "e97f4f29ebca37c8e73c85bcbaa03e3d4ed265109fb33ca0b30622f6215de77f",
+      "fingerprint": "19b90aacf1b145ac72a96761fcf395266f5edd591f95af9a2563ea25181748e2",
       "snapshot": {
-        "CHANGELOG.md": "4703565aebed82cadc0f8829b2bf622f9174c23f35a64839e89f33169d9f99f3"
+        "CHANGELOG.md": "9ceaed4ac397540df5b6088ef5a8a71650d5d341105bcd050ada044b4a241831"
       },
-      "head": "a77bb9b8287aa98cdf5c8542334ade5d995c82be",
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
       "outcome": "no-change",
-      "reason": "Release preparation: versions and changelog only",
+      "reason": "One line on the conformance suite; no skill repeats the changelog",
       "evidence": [
-        "Changed: CHANGELOG.md at 606f41ee68c5910c2ed31e6c60812e9cca644011"
+        "Changed: CHANGELOG.md at dcb78d33dad62179224920312f4432a53cee10cc"
       ]
     },
     "source:docs/.vitepress/config.ts": {
@@ -451,16 +451,2080 @@
         "Changed: scripts/verify-release.mjs at f1fc4b69bbf49a463c2ff58a0f42e6550a4e127f"
       ]
     },
-    "source:pnpm-workspace.yaml": {
-      "fingerprint": "7a55a6cbe9d7c630d707f44f6ae7ebc278fba81be6e6de7e18e3ba1c69f18fb0",
+    "source:.github/workflows/packages.test.yml": {
+      "fingerprint": "f36b93479560a967283c2b1081b145cb661bb14162b0a788814486a454b21975",
       "snapshot": {
-        "pnpm-workspace.yaml": "2002bbc7a010cbc0271ee2511445777031767528e5046d7ace9d3c0bae268e22"
+        ".github/workflows/packages.test.yml": "2a445a0887967f3e7467957f69efbc9171eb6fb12b2b0f2410f1d8bc639e9796"
       },
-      "head": "4c61d98e8ed3f013b3dfe94550215d65b36d8c7a",
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at 4c61d98e8ed3f013b3dfe94550215d65b36d8c7a"
+        "Changed: .github/workflows/packages.test.yml at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:.gitignore": {
+      "fingerprint": "82a7782598ae61f2e2338c37036bbd71ab39c488e5e969fbed4b2b2489fd1c69",
+      "snapshot": {
+        ".gitignore": "f4e0518e51b7d16c8fcf98cb27b3507c5b78508d707174b9edcd44feb90a3281"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "evidence": [
+        "Changed: .gitignore at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:.prettierignore": {
+      "fingerprint": "440c28f6badec7febad4b5dfa829d46720106f97700b4ec4d1b1936ed88ab4c9",
+      "snapshot": {
+        ".prettierignore": "3e85045e6b352eea0b7c0ec439a27f41f09e1c6fd91116dbe3839c313756a324"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: .prettierignore at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:eslint.config.js": {
+      "fingerprint": "1d33e61cc4187a56afdc71ccc042e92d0d098eee72ed7811defb5c9a0ef12b42",
+      "snapshot": {
+        "eslint.config.js": "4c898af134fc20882d2b9ae83fb88dff73bbd3c814898b51f3a19c86a1b80196"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "evidence": [
+        "Changed: eslint.config.js at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/tsconfig.json": {
+      "fingerprint": "b6f4cf6163d3c1865b9ab7c53e3c75b73d9c1fcc670704e7e7f714709b0af904",
+      "snapshot": {
+        "examples/expo/tsconfig.json": "9fdd13e67c7f4182d11bc719c491c01b44043e8018b23498cb99f573b0c6382d"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: examples/expo/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:examples/playwright.config.ts": {
+      "fingerprint": "c7d2ceb6940678fc144e18087e944220673b3b54428250e89e4dc447ab6cb3f5",
+      "snapshot": {
+        "examples/playwright.config.ts": "ae5efa7f51b09e70014b72add6162abd7fc97d201f119b18d20d82fc4ed03a2f"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: examples/playwright.config.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/tsconfig.json": {
+      "fingerprint": "5c31641b1c5163b7ba85eeadf6b9c1d1e150ec477933a84adcab9059fc3611df",
+      "snapshot": {
+        "examples/react/tsconfig.json": "4a0178a5affe06d8e6762da36e4f7086f077f2492ca1faae6cc881dbc86fa014"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: examples/react/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:examples/shared/tsconfig.json": {
+      "fingerprint": "f0f686d2b741ccceda7fb45e4188f3ff9e5ba37d891087d79d39a1add8e1af16",
+      "snapshot": {
+        "examples/shared/tsconfig.json": "1faabcfa3a016d79e90a9945d5bfaade38a1654fbeb9c1f1633fe36a536518b8"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: examples/shared/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/pulse/src/utils/Pulse.fixture.ts": {
+      "fingerprint": "8ab3cc982b63a75b7daf7897e7e37d2b8e063022da365e5e4dc9417f2a0c7dba",
+      "snapshot": {
+        "packages/pulse/src/utils/Pulse.fixture.ts": "e9cdef471965d7e486958dfe703d4b404a6973f25aba8dda3bf1cf6959792a94"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/Pulse.fixture.ts at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/pulse/src/utils/transitions.test.ts": {
+      "fingerprint": "f9fe33eb0b6b59b60f16192ddfdc4b7b3eabfe078c664ce0ea89760a45b025f3",
+      "snapshot": {
+        "packages/pulse/src/utils/transitions.test.ts": "cac675611f80a305deb96fd8b0a2554075bc8cb2c7e6144bc9e5ef0b044f9222"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/transitions.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/tsconfig.json": {
+      "fingerprint": "63108e29ceb9d526ca575ca823cb5287b92e7fe8079ac49b6e37d473bf4ea904",
+      "snapshot": {
+        "packages/pulse/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/pulse/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/react/src/context/PulseProvider.test.tsx": {
+      "fingerprint": "64ad3c47b1e4b61f8d9f46c49932e78dcd3ba9f02afbd46c89ebf0491920b967",
+      "snapshot": {
+        "packages/react/src/context/PulseProvider.test.tsx": "b6bafe0e2b70aeb64c581eacff64786783eb3e1c80c2941b016e340f448ed688"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/react/src/context/PulseProvider.test.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/react/tsconfig.json": {
+      "fingerprint": "56a4df9f342e3c1a0efd5f05167a66725e0e70d3e1dd80419233e1610d49c0e2",
+      "snapshot": {
+        "packages/react/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/react/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/solid/src/primitives/primitives.test.ts": {
+      "fingerprint": "a0b627c16b52774cb192f659d44b446ae28d77a7594d65485e50d144d6c11c81",
+      "snapshot": {
+        "packages/solid/src/primitives/primitives.test.ts": "01d5ba702a908f368e33968a02fa87ce5864bbe23ff6bdc89145e0979b328c89"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/solid/src/primitives/primitives.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/solid/tsconfig.json": {
+      "fingerprint": "052c64c53c4d25144d58000863668217ca0eff38445397c5198f91e0ae85332a",
+      "snapshot": {
+        "packages/solid/tsconfig.json": "30e5000d650ddb49502efe174f5c4524ad569ba9074b85f75be47bb8fb5e0911"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/solid/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/svelte/src/utilities/utilities.test.ts": {
+      "fingerprint": "e0cf1e75e39f253a134fa38544433910febdbe061cb17b5b8b9d2b738ba135b6",
+      "snapshot": {
+        "packages/svelte/src/utilities/utilities.test.ts": "ae704df75c053f7b3567e27355f3a7ac2b7bdd88441cef7593f5ac764b746cb5"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/utilities.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/svelte/tsconfig.json": {
+      "fingerprint": "496313d6f80e62628bbc621a5bde4854e39cdb43a8fa3b2cecc1540b874e359b",
+      "snapshot": {
+        "packages/svelte/tsconfig.json": "67af1ef541bc27e83ee507f3b89cda0860f3d19e463372c4e80fc3a1ddbdf0a0"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/svelte/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:packages/vue/src/composables/composables.test.ts": {
+      "fingerprint": "bcc3a3dd598c7a49b02b2f646c43de706beadea2b409f90a25f25b7f02ab7ae0",
+      "snapshot": {
+        "packages/vue/src/composables/composables.test.ts": "6a0a685efa8623b4965f8ec08890cc123290397e9c19589e8bc853dae61f96e9"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/vue/src/composables/composables.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/vue/tsconfig.json": {
+      "fingerprint": "8ab398663b91618615beb797f2c9ed016799ab22bcb7c7d3cbefe0de430adc89",
+      "snapshot": {
+        "packages/vue/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: packages/vue/tsconfig.json at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:pnpm-workspace.yaml": {
+      "fingerprint": "28373bf60215dd7be3f24b0aa6011e2a8a23fce85aea7a50d77a2037370682a3",
+      "snapshot": {
+        "pnpm-workspace.yaml": "e247c9fc8750f69104362de18a6b24596167ec5524d4a9bc0aca5689d8a85ab9"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "evidence": [
+        "Changed: pnpm-workspace.yaml at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "2512acf666feca9c8f9657b3b6efa99ccf6dc03fbeec90a2cf5b952379c298a0",
+      "snapshot": {
+        "scripts/check.mjs": "8ce8f9317573c4d1a4314a25ab1f3488244bea5dbf3024c070d60c156f4ae993"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "evidence": [
+        "Changed: scripts/check.mjs at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "0096abe7c1dfa03f76c29a7eb1189cc917c7722158f08016e806aa85d5c8d007",
+      "snapshot": {
+        "scripts/mutants.mjs": "15844006c8d6d0b9fe9607b79e66634e1feaad130b3e98b82caf6f1670ecc86d"
+      },
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "outcome": "no-change",
+      "reason": "One more planted mistake, for the tests of the repository only",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at dcb78d33dad62179224920312f4432a53cee10cc"
+      ]
+    },
+    "source:scripts/mutate.config.mjs": {
+      "fingerprint": "ee41cb3395417e950098c8fcbc3044815fcb1709d9d5111ffeaa1cdeb27894b4",
+      "snapshot": {
+        "scripts/mutate.config.mjs": "6df8ac1a33c34099155403003c824ced4c80626b9d4c65bfb545ee2f26b649f6"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: scripts/mutate.config.mjs at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:scripts/mutate.mjs": {
+      "fingerprint": "18195fba06b499be143c8016ac22a4b4f1f558afc2a5bb72e14dd1afdc955899",
+      "snapshot": {
+        "scripts/mutate.mjs": "6c278c5bdb8c9706acd8c81b4874f4e98659eeec2ce1a9a3dfddd621ca7a39ac"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "evidence": [
+        "Changed: scripts/mutate.mjs at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:scripts/packages.mjs": {
+      "fingerprint": "e38262f9f5d82ef86d5494d3eee7ed369a010fb08da3618723144640582e107c",
+      "snapshot": {
+        "scripts/packages.mjs": "5b0a2b1b55835817bc5de159fa0b15ea0576d7be54296e2cd9bef281f1dee215"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: scripts/packages.mjs at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:scripts/verify-no-any.mjs": {
+      "fingerprint": "c37ec14acf5241a5ac4eafe07065f9cc670d01f23127115524185488221b9e7c",
+      "snapshot": {
+        "scripts/verify-no-any.mjs": "9985ec4d449d133825c2c65f662c5c389fed61937d3fab6d8c2af10ea508e653"
+      },
+      "head": "7ace388c93c5ef88e69e3123c41caae25ea72259",
+      "outcome": "no-change",
+      "reason": "Tools, checks and test types only. The packed code and types are those of 0.1.1, so no skill describes anything that changed.",
+      "evidence": [
+        "Changed: scripts/verify-no-any.mjs at 7ace388c93c5ef88e69e3123c41caae25ea72259"
+      ]
+    },
+    "source:.github/workflows/nightly.yml": {
+      "fingerprint": "5d1992fb3005ebed10be5019eb5ff58d9004c84c16057930c1dc8b739adfe449",
+      "snapshot": {
+        ".github/workflows/nightly.yml": "2b45eb2bd36907e638de2be76fad085d691fb30e0492c683809804d1452fc1de"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "evidence": [
+        "Changed: .github/workflows/nightly.yml at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:docs/internals/architecture.md": {
+      "fingerprint": "a5a9c52f996077017fb4056522f8de5aab62a4e02973e908d76dc5c2cc1fb265",
+      "snapshot": {
+        "docs/internals/architecture.md": "5787e5cec332334188eef448f4c92b6c334e930242bb48fa0feeb9de2d674667"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: documentation that the changed skills already follow",
+      "evidence": [
+        "Changed: docs/internals/architecture.md at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:docs/verification.md": {
+      "fingerprint": "719eb5a2d680c13181d34756791c09a1bc813e675dc49de6f365be0c2f0de64d",
+      "snapshot": {
+        "docs/verification.md": "1dccef200fc5dfbb18c6222117142d06ad74da3b54e658c380356a87425fbc63"
+      },
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "outcome": "no-change",
+      "reason": "What ran in which browser; no skill names a browser as verified or not",
+      "evidence": [
+        "Changed: docs/verification.md at dcb78d33dad62179224920312f4432a53cee10cc"
+      ]
+    },
+    "source:evals/app/AGENTS.md": {
+      "fingerprint": "f69d29973489ad4ed47cfb8a317574b029840bd25b6d9fd94aab8caa21b0ae5e",
+      "snapshot": {
+        "evals/app/AGENTS.md": "f8d714c3732cc33e710584e187fb642996a7c405526a3cfab6a8b2fec38ff6de"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the eval of the skills",
+      "evidence": [
+        "Changed: evals/app/AGENTS.md at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:evals/app/TICKET.md": {
+      "fingerprint": "d05b8963e5438425beb37950bc16990bb2b89cdad11637ff5bf2adaeb24de210",
+      "snapshot": {
+        "evals/app/TICKET.md": "3e2eba8c7f2e5a4cce58c7163f5ce5e60a6775c65e512f780fa8e40da320849f"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the eval of the skills",
+      "evidence": [
+        "Changed: evals/app/TICKET.md at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:evals/app/src/kiosk.test.ts": {
+      "fingerprint": "c2ac14d2f16f6b57c0fb5b5c550243e60c6fea553e0230008f3d8afd94614237",
+      "snapshot": {
+        "evals/app/src/kiosk.test.ts": "c2dddae66d41324d44f8e154ebac03cb43534105e57c4b6c95c6e072bfed2d7b"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: evals/app/src/kiosk.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:evals/app/src/kiosk.ts": {
+      "fingerprint": "d723454f049ab2c109b192ef2e97a8e45192d3e6eac32552521a7c978fc9b241",
+      "snapshot": {
+        "evals/app/src/kiosk.ts": "69d96c922d65a711b940519f6812587f228654c889c16bdb5489b3a0acde5ae5"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the eval of the skills",
+      "evidence": [
+        "Changed: evals/app/src/kiosk.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:evals/app/tsconfig.json": {
+      "fingerprint": "ba8c4afb8af5bae6605ca944d22b8f5036dea9fc33069bc58ed3b9f85851b92d",
+      "snapshot": {
+        "evals/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the eval of the skills",
+      "evidence": [
+        "Changed: evals/app/tsconfig.json at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:evals/app/vitest.config.ts": {
+      "fingerprint": "f8333c32a766ea2a5982e7921f464932ace28ac5bf9cdea5f4354fb89173b69b",
+      "snapshot": {
+        "evals/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the eval of the skills",
+      "evidence": [
+        "Changed: evals/app/vitest.config.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:evals/hidden/adapter.test.ts": {
+      "fingerprint": "6948770067502f429f579a9504c54977a1d1bcbceadec65fdc5b703bcc03540e",
+      "snapshot": {
+        "evals/hidden/adapter.test.ts": "b525439577cdd714fe33b172e7ac88b1f70e662025fa6e8119adcf34a71c6eea"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: evals/hidden/adapter.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:evals/hidden/refresh.test.ts": {
+      "fingerprint": "5d4d311fe6098762962bd06d0e83fa3646c2a47a0254d7e0407c13f5622e00b7",
+      "snapshot": {
+        "evals/hidden/refresh.test.ts": "53ba5bfe4a7cd8a3f3e67c269e28330c3d3ad0dfc24854336445241c49f3d70b"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: evals/hidden/refresh.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:evals/run.mjs": {
+      "fingerprint": "ef4bbee38271eb415321348f64c47c0c3c24c8e09bb8c4d101e3d5ae4b94d22a",
+      "snapshot": {
+        "evals/run.mjs": "7796329558d9458574fcbb46e06679e59f84ece292093f277e709daa12971ddc"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the eval of the skills",
+      "evidence": [
+        "Changed: evals/run.mjs at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:evals/solution/src/fromKiosk.ts": {
+      "fingerprint": "bdea6846ff2a172e3c93920e8cd4c764fd0554b573398c11924e4e082eb1662d",
+      "snapshot": {
+        "evals/solution/src/fromKiosk.ts": "44563681c53a17a9fd02a94a94eba2c2bf7bd0638fde5449307624e2d236e76a"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the eval of the skills",
+      "evidence": [
+        "Changed: evals/solution/src/fromKiosk.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:evals/solution/src/receipts.ts": {
+      "fingerprint": "94310312670a85c3fec6838a8446483ef0b7b624a2cc771517307fc409acd917",
+      "snapshot": {
+        "evals/solution/src/receipts.ts": "23732b7fef284706217184fafd56cf16e12b778f1a22bc667b46ed1629081123"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the eval of the skills",
+      "evidence": [
+        "Changed: evals/solution/src/receipts.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:evals/solution/src/refresh.ts": {
+      "fingerprint": "a99b1937569e016a659463415cbc22161faa89c707f43d827baed306f883a371",
+      "snapshot": {
+        "evals/solution/src/refresh.ts": "a8976fc6f31f857441f390f47aea53bc2687d1ce670034b88e5b6b210c596871"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the eval of the skills",
+      "evidence": [
+        "Changed: evals/solution/src/refresh.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/README.md": {
+      "fingerprint": "7e3dbc464dac8dc8949ee055cf7918b2bd45be14c882c2d48799ba85cb7a7cbe",
+      "snapshot": {
+        "examples/expo/README.md": "1d8fc55a3ce555d14e19d9a518e5534f5084d52e05a006a2088a60306010ac6b"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/README.md at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/index.tsx": {
+      "fingerprint": "aa5666dc297e7d8044220ef76097e73f13e517458d4925082c791296ca4f73be",
+      "snapshot": {
+        "examples/expo/index.tsx": "975ed7e8c89c848e39239f4d24162d7984346ca46a08a6848df70d9312a4445e"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/index.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/Application.tsx": {
+      "fingerprint": "a70d0487551252d87be461f2aa25f6109c00f13b71f0e6110c751aceadfebd22",
+      "snapshot": {
+        "examples/expo/src/Application.tsx": "707c77ea87b690ea471717ccd8a22176c68202c9b9bcf9230a59b22daa0ec16b"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/Application.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/components/Badge/Badge.tsx": {
+      "fingerprint": "1f24db2aa88e7450e1c74e6087d219e682f63a81a93d732d54b62b5a8884d6cc",
+      "snapshot": {
+        "examples/expo/src/components/Badge/Badge.tsx": "834f63590fe55ff7f059c36c177c89512f859a1bd17d8d688c7c81948acfe3b3"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/components/Badge/Badge.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/components/Checks/ChecksPanel.tsx": {
+      "fingerprint": "7244e4e1ecbed4a8a375c3198db936e859437e9f01cbab60027d4dc0e09a2e64",
+      "snapshot": {
+        "examples/expo/src/components/Checks/ChecksPanel.tsx": "3a4d9c7365ef6d6dff02eebd64dfc9b731c6d2079cc408a2867ce0c0610d2409"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/components/Checks/ChecksPanel.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/components/Fact/Fact.tsx": {
+      "fingerprint": "da23f20161a2143ba38fa763a09da9c6be58136959e6f950e4497d0c8dbe521b",
+      "snapshot": {
+        "examples/expo/src/components/Fact/Fact.tsx": "927df436609ccbfef3b08d85e7d7a88a160fde65dd62691c54bc3643c72dd5e3"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/components/Fact/Fact.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/components/Header/Header.tsx": {
+      "fingerprint": "4a9aaacafd360fd9da8c0a0a9683e24839d5dc6b6d4485f6f13256f32a9fd53c",
+      "snapshot": {
+        "examples/expo/src/components/Header/Header.tsx": "f701787858e3b7826fd09d93185a563c7fc5b7585ed828996d6f14598192be82"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/components/Header/Header.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/components/Refresh/RefreshPanel.tsx": {
+      "fingerprint": "972614468d23be071a16b7c42f46752e762997579cf882e6efd6b8ddb9f8f8d7",
+      "snapshot": {
+        "examples/expo/src/components/Refresh/RefreshPanel.tsx": "294b57809ecc1fb2abaac930d961072782f53e53fd8e26b8306cf012575c6e58"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/components/Refresh/RefreshPanel.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/components/Simulation/SimulationPanel.tsx": {
+      "fingerprint": "538a7b2d739ab60b1e65534c2cc0ea1c65cb0cbb9519d4f97a920e72b69ea3a7",
+      "snapshot": {
+        "examples/expo/src/components/Simulation/SimulationPanel.tsx": "926f9b8aa75f5f4c593049ecdd10727d6ca6545f1b0129cce1bd85a2fd89c0aa"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/components/Simulation/SimulationPanel.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/components/State/StatePanel.tsx": {
+      "fingerprint": "cafdf8bced8a630a5583476bfd150359eac9b91c30758da598b0390e24033ff6",
+      "snapshot": {
+        "examples/expo/src/components/State/StatePanel.tsx": "40348d52975ddec7d8c61e1632ac62f651cd9533eaedd43a6ecc24b4219b0478"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/components/State/StatePanel.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/components/Timeline/TimelinePanel.tsx": {
+      "fingerprint": "99efa3f2156665a768d10dd0b2f8ecb0eb82e8a775e66d0bf16a3a73de052d36",
+      "snapshot": {
+        "examples/expo/src/components/Timeline/TimelinePanel.tsx": "40e8f676888b2a3cb83650b2cd6e5e0926c47b7b05475bdc22e58e1f133f7a4b"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/components/Timeline/TimelinePanel.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/components/Timeline/TimelineRow.tsx": {
+      "fingerprint": "82fa17a9ff17c3d56751030350bf2a9393f2865366e4f7788e465d2d512684a8",
+      "snapshot": {
+        "examples/expo/src/components/Timeline/TimelineRow.tsx": "b2785c6f6f22a5177b7ce603e5f86fac63afc545a5e77e3a45fbb46709daf3c6"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/components/Timeline/TimelineRow.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/hooks/useEventLog.ts": {
+      "fingerprint": "97f138e75aa5af9e0a89e13069950807dbe1a826b1ef3ca7f6afb751d7aa7425",
+      "snapshot": {
+        "examples/expo/src/hooks/useEventLog.ts": "bfaeb197cf079f5412a9b528d9c4b1516f2b44ca1b6308a22793ef7ea61b2b5a"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/hooks/useEventLog.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/lab/startLab.native.ts": {
+      "fingerprint": "2090fc9120b3c41c2a99591564822aaf4910abb892abb73e5e4aae8702245c32",
+      "snapshot": {
+        "examples/expo/src/lab/startLab.native.ts": "27a65cd250e093e38cbdedf781c7c8353aa8776043392f1f4b6070e034388736"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/lab/startLab.native.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/expo/src/lab/startLab.web.ts": {
+      "fingerprint": "926f9d10202a65211bb488723bb378ba1c8d9433db8672c4bee233898d397eaa",
+      "snapshot": {
+        "examples/expo/src/lab/startLab.web.ts": "83397eb4b00343ee79a9d2c9fda14bfb281c95b85f3ac2d0abaa5813031af86b"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/expo/src/lab/startLab.web.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/host.spec.ts": {
+      "fingerprint": "ce06d18250d58feed8b04ca0d5ce6a3e4c0d946df308ca5fde92f3809f6041c7",
+      "snapshot": {
+        "examples/host.spec.ts": "651d921baa8cf80796dbb97cb96f44d7542eb7257ad96c44d7cbcb0e0f31d145"
+      },
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "outcome": "no-change",
+      "reason": "A test or an example page of the repository, and no skill speaks about it",
+      "evidence": [
+        "Changed: examples/host.spec.ts at dcb78d33dad62179224920312f4432a53cee10cc"
+      ]
+    },
+    "source:examples/lab.spec.ts": {
+      "fingerprint": "81c03088e24310f6b350daaeb03665c3aba40fa68280e64271b5021ffea17c0e",
+      "snapshot": {
+        "examples/lab.spec.ts": "dc1c7f9d37e41d83983241565bd5b1641a4de72f488c4ffb2ff7dfaf6f754e34"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: examples/lab.spec.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/README.md": {
+      "fingerprint": "dba9095ad98fe9aca1b090be30e617fdc2a88e2587a8712261c83d77079486b8",
+      "snapshot": {
+        "examples/react/README.md": "e0a2b5d92442e58cbc7ee6584903e54414b13381b3e6e85d2538cdc24d9e5632"
+      },
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "outcome": "no-change",
+      "reason": "A test or an example page of the repository, and no skill speaks about it",
+      "evidence": [
+        "Changed: examples/react/README.md at dcb78d33dad62179224920312f4432a53cee10cc"
+      ]
+    },
+    "source:examples/react/src/Application.test.tsx": {
+      "fingerprint": "eb7be2acaa1ebc2b2394c6db0ba594251c098376520525623000e6e748508a89",
+      "snapshot": {
+        "examples/react/src/Application.test.tsx": "b37e8f04af0c12204c789a566348983103eac703cae57181357fbb003f27cc28"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: examples/react/src/Application.test.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/Application.tsx": {
+      "fingerprint": "0784eb646a20d17bc8f79b38d9cbe0adc4a4f3a3e490000a926e5fe9c2c296d5",
+      "snapshot": {
+        "examples/react/src/Application.tsx": "b09e476e496fdf502896965d39e615c2e31883de1a7967ec116e1d3f67895c42"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/Application.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/Badge/Badge.tsx": {
+      "fingerprint": "825118257f37f75232d7e6891329dae91ac9a4d279b8589e14b6787d00776f1c",
+      "snapshot": {
+        "examples/react/src/components/Badge/Badge.tsx": "76ce0a0665a2086d53383ab46c0b805e58c97e6af799ee2935494fa08bd77fcf"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/Badge/Badge.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/Badge/InteractionBadge.tsx": {
+      "fingerprint": "9938b9612e1f732e49bb5c0014591c22be8744321bdc3ef87e8c489fd43690c8",
+      "snapshot": {
+        "examples/react/src/components/Badge/InteractionBadge.tsx": "8f6d21d6faa9603598e25c5634fbf0af8350b880e2c6198c2d69e6de6c7a5705"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/Badge/InteractionBadge.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/Badge/PhaseBadge.tsx": {
+      "fingerprint": "ec344c9a2adf45fcd2ac7118a5ea5e70327aeae359f31856e8c04cee7fca119e",
+      "snapshot": {
+        "examples/react/src/components/Badge/PhaseBadge.tsx": "e2f7e10607261f0924a1620369921360f29c3eab3a1af7aaba721f7a0c1ded57"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/Badge/PhaseBadge.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/Header/Header.tsx": {
+      "fingerprint": "174a12fef4f92765c66cd1099f72ec06fe6426138afd9168abc1472daf282fcc",
+      "snapshot": {
+        "examples/react/src/components/Header/Header.tsx": "9e753aead27557321bafa257da20c3cf8c5ecc24c8621b274349f11380cfe03e"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/Header/Header.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/Hero/Hero.tsx": {
+      "fingerprint": "211010af050cabba53c6a7e9e39fbb4ddae91f5c18a31d0370c33a5795540269",
+      "snapshot": {
+        "examples/react/src/components/Hero/Hero.tsx": "92e43595b7aff2f09e764eb0935dd692ddb5a2203e8d3c8eb4bcbdf7ae1c9ad7"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/Hero/Hero.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/IconTile/IconTile.tsx": {
+      "fingerprint": "346dd93c3d81669e3310a0d17468e355d0d74807fcc0e54d653c1c85ff0494ac",
+      "snapshot": {
+        "examples/react/src/components/IconTile/IconTile.tsx": "5652bf7c251dc98c69d0ae96c5fa2adde032ea672595922168216208e8ee2715"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/IconTile/IconTile.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/Panel/Panel.tsx": {
+      "fingerprint": "143c51fb51182f22250faa649c0983f53878dec4d0817cac396a78b7f3d35e21",
+      "snapshot": {
+        "examples/react/src/components/Panel/Panel.tsx": "c5d7d07ca6d53da0aa2b018dbb4debc5b4d72c60b9939163199da4bb856425c8"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/Panel/Panel.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/Refresh/RefreshPanel.tsx": {
+      "fingerprint": "5d7056d6721ecd14d9d4ba73fc52f9b73835438b8a713983e1bcf7c454a1a858",
+      "snapshot": {
+        "examples/react/src/components/Refresh/RefreshPanel.tsx": "ae4c8018cf3b05a380c39545c6cc6c596d53f0c5d90a976602ae9c43279ebd55"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/Refresh/RefreshPanel.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/SecondPage/SecondPage.tsx": {
+      "fingerprint": "6bf5d7652280811ba5ab4f19c5c24fa866f9acae6ffcb2390d6bf9a508fcd844",
+      "snapshot": {
+        "examples/react/src/components/SecondPage/SecondPage.tsx": "03cdb433dcdb2d036670aec9dfd998af6e8dc2506625470b6c48907f42a1e4e6"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/SecondPage/SecondPage.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/Section/Section.tsx": {
+      "fingerprint": "e51833b7c8ebee0fc9a025ea1a6e100c237bcc31eed6fb30c6a51d9f19f57a5c",
+      "snapshot": {
+        "examples/react/src/components/Section/Section.tsx": "328e71ac031b1a702a224e286ebc8e7271a289998c4ff44e45e0f838c018e980"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/Section/Section.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/Section/SectionNav.tsx": {
+      "fingerprint": "572d2b2dd1fac031d5fce02d9a216f34f4ab73bc8545f8ca19c9f9f584dc0f40",
+      "snapshot": {
+        "examples/react/src/components/Section/SectionNav.tsx": "5324482e2c078dcf888547fc961e94bffded774511f16dbdc3900898555c05cf"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/Section/SectionNav.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/Simulation/SimulationPanel.tsx": {
+      "fingerprint": "b48f27fb4de6bb9e1c89f97d5a6a89943026bec9db5c97657504e13386337c4f",
+      "snapshot": {
+        "examples/react/src/components/Simulation/SimulationPanel.tsx": "351c0c51f547e757dac0cf05450fc7a6cd2410729d4ebb9cd23681aa8a4fcc6a"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/Simulation/SimulationPanel.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/State/InstancePanel.tsx": {
+      "fingerprint": "7707382530c39480dc96f5955c6cf16e93ed3b4af2310ff7ea0f27cca77ecc89",
+      "snapshot": {
+        "examples/react/src/components/State/InstancePanel.tsx": "36e95ec55caa5d68ba738c829519014c0f4b7744d7545ad3ff542ea56ea31883"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/State/InstancePanel.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/State/StatePanel.tsx": {
+      "fingerprint": "27bb72d3dafe980bf33430808b294d50caf2470c2216242f82f99f451e1633e9",
+      "snapshot": {
+        "examples/react/src/components/State/StatePanel.tsx": "fb6e7efd093f6383b9454fce20d68750630608730afc65bb1ff2094086298c4c"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/State/StatePanel.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/Timeline/TimelinePanel.tsx": {
+      "fingerprint": "2d2669c21d9ac3a0b6f2429157054fd22d32ce10c1ee4f1ca8469ecef7dea28c",
+      "snapshot": {
+        "examples/react/src/components/Timeline/TimelinePanel.tsx": "cb9462a3fdc6395df2136594366ff0ed1561523e60ce303b3fcb1b712fc35304"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/Timeline/TimelinePanel.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/components/Timeline/TimelineRow.tsx": {
+      "fingerprint": "ebe89e1a2e2413de1fad445a438acbb967712f288acfa4cc7fa38d401291f020",
+      "snapshot": {
+        "examples/react/src/components/Timeline/TimelineRow.tsx": "a5634646d195982a005667079593eec34c6efb90e05023f80011853d59e829a9"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/components/Timeline/TimelineRow.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/hooks/useCurrentSection.ts": {
+      "fingerprint": "4e5c85a6938bc1874c3705842369ff76070172929e81829a14179c35278f3a18",
+      "snapshot": {
+        "examples/react/src/hooks/useCurrentSection.ts": "40e475a9483b51e7bb2a7e4352c3d554afcf9d3761889566cde45010328dcaa4"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/hooks/useCurrentSection.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/hooks/useEventLog.ts": {
+      "fingerprint": "4c094b1f3d967e1410d0ed26be789e9b58d11858ff6a5b5c9d3a732f8d8c3a12",
+      "snapshot": {
+        "examples/react/src/hooks/useEventLog.ts": "bfaeb197cf079f5412a9b528d9c4b1516f2b44ca1b6308a22793ef7ea61b2b5a"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/hooks/useEventLog.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/main.tsx": {
+      "fingerprint": "fd7d3ee3854fd4c1f1a98c4cc5866b8891c01adba888ecc42760b1993483583c",
+      "snapshot": {
+        "examples/react/src/main.tsx": "2535c60bda2b34dd68fd58022eac26e8716aa96354e13ec78bd3b30ac3bf3d7c"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/main.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/second.tsx": {
+      "fingerprint": "65399b67629225e5c58cf62b9b5577591b421088afff8dce80394a4c4d9b8ac9",
+      "snapshot": {
+        "examples/react/src/second.tsx": "c13aa6aca0ede6dd5396c7d75eb0041dbc87b3cdf22145c6b083fae1fcbedf6b"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/second.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/src/utils/recordDocumentSignals.ts": {
+      "fingerprint": "e9473df72fe791ef09a8076c249e591ca2eb79491fd85e0c386b094055b7fa11",
+      "snapshot": {
+        "examples/react/src/utils/recordDocumentSignals.ts": "f994f87cf91e332219e803dc75cc6b48be3b5dbfb466c56ab3326d5c599a0657"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/src/utils/recordDocumentSignals.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/react/vite.config.ts": {
+      "fingerprint": "79a21fecf91d3e1a5dc04956a0da6d06db048cc658707f38580e6b1895baa8fe",
+      "snapshot": {
+        "examples/react/vite.config.ts": "35c61af389faf69b6ae162d62d2c9bd426cc02070d3d15c4aff18e38db376c0d"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/react/vite.config.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/formatting/formatRefreshStatus.ts": {
+      "fingerprint": "3c6f9168653de14882cd414a93002fa3e0fc60e6a0e39799b1a3d63b8c140c3b",
+      "snapshot": {
+        "examples/shared/formatting/formatRefreshStatus.ts": "b6a41a5dd3f920d529971a19786dcd29c127b384d9723d1aaa15deecca918aaf"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatRefreshStatus.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/formatting/formatTimelineEntry.ts": {
+      "fingerprint": "0de79b1c50bb4c3e3bfa1e9ead1f1e890bd711bcd8ef979e779aa5988d68acb5",
+      "snapshot": {
+        "examples/shared/formatting/formatTimelineEntry.ts": "c4d312b621e3c8665b89907bbd8666042edeb2cd539973fc51b558cfec11fe6d"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatTimelineEntry.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/lab/constants/simulatedStates.ts": {
+      "fingerprint": "357eea19725fe375de97e7d49dad0f5c0d175088ee1c572eb427aefc3b8a81c7",
+      "snapshot": {
+        "examples/shared/lab/constants/simulatedStates.ts": "c7cf3cf36dc494001ebc7d4a8649494d72a604aa4049a81e944e039e2dc6f729"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/shared/lab/constants/simulatedStates.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/lab/createLifecycleLab.test.ts": {
+      "fingerprint": "cf679da45e877f7754ccb29cbf71bdff223a7c1d3f7ccf13ebcdb9660c2a1c54",
+      "snapshot": {
+        "examples/shared/lab/createLifecycleLab.test.ts": "528da0a0d29ce6a99a7dc3b742eb2746c103c689f2357c8874137a5d3cd965f0"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: examples/shared/lab/createLifecycleLab.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/lab/createLifecycleLab.ts": {
+      "fingerprint": "0ae70030987d1f21e50631a7c954cc86de87b0daa1a7e5558c3cee048da4fa46",
+      "snapshot": {
+        "examples/shared/lab/createLifecycleLab.ts": "7ebd541d123128c47c2145644306e5f77a22163fad0bf28df34566102d3e772c"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/shared/lab/createLifecycleLab.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/lab/getSimulatedStateId.ts": {
+      "fingerprint": "033c7b35ab952c58fceef09bf1889a666a13aaf38140e78dec0312fa0088ad7b",
+      "snapshot": {
+        "examples/shared/lab/getSimulatedStateId.ts": "9015192bfe72118ba43218bb08daa365971886f2e0d26c83e3f9b14e1d11cc12"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/shared/lab/getSimulatedStateId.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/lab/types/LifecycleLab.ts": {
+      "fingerprint": "9431976bef93403f83cccec4fb972774c20b7d8e439429cfc794ab5b2e823247",
+      "snapshot": {
+        "examples/shared/lab/types/LifecycleLab.ts": "ee1340594a2da4c497136d170b9806816ec2e0559ffc7d536dc600d780818308"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/shared/lab/types/LifecycleLab.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/lab/types/TimelineEntry.ts": {
+      "fingerprint": "45aa2cf68b079c485cd64bd7d9d85c0f97c6d5995671d2e1160cf3de7398bcc6",
+      "snapshot": {
+        "examples/shared/lab/types/TimelineEntry.ts": "404afa16410a93577149ce2a4e489d43ba5a2c435b55999b9c5befc58f278bf0"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/shared/lab/types/TimelineEntry.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/recipes/installPulseQueryFocus.test.ts": {
+      "fingerprint": "dbd6a7e60ebd9869ffc2f86f738dea92554f14b0b3112783c6f584a98c7e97b8",
+      "snapshot": {
+        "examples/shared/recipes/installPulseQueryFocus.test.ts": "feea380df3a2741b93b8553a3556d6be19263a1bc34f7ce141e23ee74c8134a9"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: examples/shared/recipes/installPulseQueryFocus.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/recipes/observeForegroundEligibility.test.ts": {
+      "fingerprint": "7bc21f0c39faea0481ec2a5230709fe57d06ad962e73e71cdf5d0d853b442a25",
+      "snapshot": {
+        "examples/shared/recipes/observeForegroundEligibility.test.ts": "98a69f37e0ef5542735eed91295a803033938c0157aac6f704939703574c1d4c"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: examples/shared/recipes/observeForegroundEligibility.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/ui/constants/tones.ts": {
+      "fingerprint": "25c9c2a8a084d5c69cf46e4557f24b6e137c621bc8a814bac472fbe03fe15690",
+      "snapshot": {
+        "examples/shared/ui/constants/tones.ts": "ee8d8e68ab1404ddbf9cedbf8603b297dfcc93bb3439e1686558255805d0f674"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/shared/ui/constants/tones.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/ui/styles/badgeStyles.ts": {
+      "fingerprint": "fbf539fd60969b05c1cf9cad54e08be98362d714d04f1cf1d71ba5222e319a6e",
+      "snapshot": {
+        "examples/shared/ui/styles/badgeStyles.ts": "b4b70e74ac3b9a0dbeeb4cb0381ccf8f5053d8cfc07655ed13fdb2b65cd8b9d3"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/shared/ui/styles/badgeStyles.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:examples/shared/ui/styles/dotStyles.ts": {
+      "fingerprint": "c72847d8295df8bbdaa79de3f4efd50e12b7c0d5dac7d7b5ba54872e4f39692e",
+      "snapshot": {
+        "examples/shared/ui/styles/dotStyles.ts": "584d11654fa36d09848c54044375cca52fccc6cebd66809a8ab7fa26af9129bb"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: style or types of an example, whose behavior is the same",
+      "evidence": [
+        "Changed: examples/shared/ui/styles/dotStyles.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/README.md": {
+      "fingerprint": "a0669b86df26190f02334a8a914f2d7b157212e7aaccded605b9e53dd93d5742",
+      "snapshot": {
+        "packages/pulse/README.md": "2b36eff8ac147f62aae2e5d1b7fec887d67394488b209be342034ebbfd39540d"
+      },
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "outcome": "no-change",
+      "reason": "One sentence on what is not verified; no skill repeats it",
+      "evidence": [
+        "Changed: packages/pulse/README.md at dcb78d33dad62179224920312f4432a53cee10cc"
+      ]
+    },
+    "source:packages/pulse/src/adapters/browser/browser.fixture.ts": {
+      "fingerprint": "0fc892c162ef8c6a3679677d092fd1aa055e1a6779eb3a3e84b6e4031b8009c9",
+      "snapshot": {
+        "packages/pulse/src/adapters/browser/browser.fixture.ts": "e31faab7885bb3912127f70091c073faca8253048ff2972ee458c79cbe2ca496"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/adapters/browser/browser.fixture.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/adapters/browser/browser.test.ts": {
+      "fingerprint": "6b466bce3f17ad0db8f4b149a4e905706c56cac036c36df369b64247c0db9aaf",
+      "snapshot": {
+        "packages/pulse/src/adapters/browser/browser.test.ts": "aae405e2a04d5b3fca11b11e5201ce18f6f03f56353aeb0d9b513ec8373f1e29"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/adapters/browser/browser.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/adapters/browser/pageLifecycle.test.ts": {
+      "fingerprint": "cf49af284469cccfe512c0dc4cbec408990a3add84963932fb1be09a6741ed0b",
+      "snapshot": {
+        "packages/pulse/src/adapters/browser/pageLifecycle.test.ts": "395604d316fc57e4250552db9c706790af34e1dcb9313ce7f805394b1c8c3cfb"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/adapters/browser/pageLifecycle.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/adapters/browser/utils/sampleDocument.test.ts": {
+      "fingerprint": "91f7eda79fb1a4dd447a7ecc5ffca5389121ba9993119b661ab53378ddae1d93",
+      "snapshot": {
+        "packages/pulse/src/adapters/browser/utils/sampleDocument.test.ts": "b735abefe6e9abed2d5f0c42b7967207023374203c604b11ffc33e287f9231ae"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/adapters/browser/utils/sampleDocument.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/adapters/react-native/reactNative.test.ts": {
+      "fingerprint": "c4ff23b0a4563053f55e743c752b25ea5af4724442d7744ec87919dfd575541f",
+      "snapshot": {
+        "packages/pulse/src/adapters/react-native/reactNative.test.ts": "bf88aae0c7c9f26c379799dbb0e166e67ad30c80307fa1731687e8d4f600d8d3"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/adapters/react-native/reactNative.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/index.test.ts": {
+      "fingerprint": "c6a66aa759c0748023a3a16151f4960b215fa57cf8b08ecad92e04d79ce45531",
+      "snapshot": {
+        "packages/pulse/src/index.test.ts": "b42a2cfba4a854f0f97061eb08d52190b21399952328e33c578e50058beee8c3"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/index.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/TwoPulses.fixture.ts": {
+      "fingerprint": "b1ac1e1ba751b8c0797e2447c5eaac3e6a8e37784d32ec40b0eaa49f45343b13",
+      "snapshot": {
+        "packages/pulse/src/laws/TwoPulses.fixture.ts": "2fcd3f190ffd7dec156789fcfc14cc805309e4ba24969f93af6e311d39407174"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/TwoPulses.fixture.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/away.oracle.property.test.ts": {
+      "fingerprint": "4ad0edc5f020e1485a5ab817e947f701d488af12f592a2259b282360bfdde0a6",
+      "snapshot": {
+        "packages/pulse/src/laws/away.oracle.property.test.ts": "a807f6a2123cc9d45c822b87251b32364d8f534a16319a8187e5e6f8b1fe5a90"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/away.oracle.property.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/checks/changeTold.ts": {
+      "fingerprint": "ae0c2f99d64e947c197cff61416b1fbc20f7a4593e05e8cdd72d05bd50cf3da7",
+      "snapshot": {
+        "packages/pulse/src/laws/checks/changeTold.ts": "b5b0ec83d32d10dfbf1fe38cb655767389f41e5764f94d7604cf79f9e3c3a4af"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/checks/changeTold.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/checks/checkSeats.ts": {
+      "fingerprint": "b0c9ea895c46a5c71f1771af8061a602be09718bc15276d0b13fddcddc100f54",
+      "snapshot": {
+        "packages/pulse/src/laws/checks/checkSeats.ts": "78dc8563ea8f2a1ac3dc99d5165b2f78e9acfa12a3fcaa1f333c56e25541ae90"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/checks/checkSeats.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/checks/compareRest.ts": {
+      "fingerprint": "5dd539cbc6bc834eb4809b5a2c1dcfe03aa0e98065f1f9bc017be8ce2d4fe912",
+      "snapshot": {
+        "packages/pulse/src/laws/checks/compareRest.ts": "4c44726ab4f3c43b8a31d88113ab43fb42804adad4226c0fa96b2d4c44458354"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/checks/compareRest.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/checks/compareTold.ts": {
+      "fingerprint": "c57f9206d20199c57ef1a28ef129e8bb53fd55112b80ba96dd0d1785b3fa6390",
+      "snapshot": {
+        "packages/pulse/src/laws/checks/compareTold.ts": "a27fedf6b977e09e68358f4f5adca28667a5afa61768b13d0eaee6a7ec334260"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/checks/compareTold.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/checks/isTold.ts": {
+      "fingerprint": "ba14227d15c8587227d694f07a6119dcf763791c76a92f9c27742e40a4977245",
+      "snapshot": {
+        "packages/pulse/src/laws/checks/isTold.ts": "e8dfeaad335198944b9b4f6daad25c18975caab91a98757c350cafef901242d3"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/checks/isTold.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/checks/listMoments.ts": {
+      "fingerprint": "db1149e2eca7029d849014722c4aae9cda956999efede50800efb93dae3e7c86",
+      "snapshot": {
+        "packages/pulse/src/laws/checks/listMoments.ts": "cbd93e02097dd8eeb15005f996ff4a316c4f8e47d1a305e947dd560715b0d656"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/checks/listMoments.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/checks/observeLife.ts": {
+      "fingerprint": "17a0bac0a122ce16dd2a47091d06d9c587703ee3d3f01179cb73aed401e1fbdd",
+      "snapshot": {
+        "packages/pulse/src/laws/checks/observeLife.ts": "5a45a2e44b4d56fb4e9f09cfd65cca30997efcb3943fbac8907498df3c8072ce"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/checks/observeLife.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/edges.oracle.property.test.ts": {
+      "fingerprint": "497c9243c4eb6d3586f89aeeff204bc619db1b8d398fa2deec4cb67a5256583e",
+      "snapshot": {
+        "packages/pulse/src/laws/edges.oracle.property.test.ts": "5fd0a949c68992924b9c00d3a1d0d7492037c56a111f44ae5ebec87fdfdf99eb"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/edges.oracle.property.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/end.oracle.property.test.ts": {
+      "fingerprint": "2131fce43f101bd6e22c811f826d12810684b170ae9f241978ca19cbf12965f1",
+      "snapshot": {
+        "packages/pulse/src/laws/end.oracle.property.test.ts": "0381afe2ef08e0ee2608369b743ec3b381f3dbda6a134c9a8e24348f70691ded"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/end.oracle.property.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/histories/SPOKEN.ts": {
+      "fingerprint": "547265632a5b17a10946b9b94586dd66edd0264e41f93a33c6e6c762ebc34d57",
+      "snapshot": {
+        "packages/pulse/src/laws/histories/SPOKEN.ts": "2c9bab58280fbf947c8d2b8f6dab4a6e8ced0aecf15c719e1617c5db19ca964a"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/histories/SPOKEN.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/histories/actions.ts": {
+      "fingerprint": "f0d4a0b3cf72b1f18139b5863c031ae6d911a970b4e49653dfaf9925f2e4cd84",
+      "snapshot": {
+        "packages/pulse/src/laws/histories/actions.ts": "9f97df35f38156cf4a9ea688dbd088cc9032d8689a921b37188a161956ab8d53"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/histories/actions.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/histories/createLife.ts": {
+      "fingerprint": "f51ab6d62758360edce79b527cecb10b10892ed0e100ff31c845910d0b77110c",
+      "snapshot": {
+        "packages/pulse/src/laws/histories/createLife.ts": "37d7a63f9f77cebe2fdc3154fdde13447dc9b67592b2773f57b3a1b7e25f2b6a"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/histories/createLife.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/orders.fixture.ts": {
+      "fingerprint": "32e1ac42beaf94781a0aa815e90493d166306335d6349a09a170eb3f27c45308",
+      "snapshot": {
+        "packages/pulse/src/laws/orders.fixture.ts": "ae44a02e960251972d2d502895fbed084b767fa7647f25a8724ff541cadac788"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/orders.fixture.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/orders.test.ts": {
+      "fingerprint": "02d01f453c83f79b1ca92051a805cc3c060b5581e5051ffbde659f629b6f94b3",
+      "snapshot": {
+        "packages/pulse/src/laws/orders.test.ts": "26aea20d68522703262fde70a922685ab937e6bbceb29759f024b3fe5d3ff9fd"
+      },
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "outcome": "no-change",
+      "reason": "A test or an example page of the repository, and no skill speaks about it",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/orders.test.ts at dcb78d33dad62179224920312f4432a53cee10cc"
+      ]
+    },
+    "source:packages/pulse/src/laws/page.tear.ts": {
+      "fingerprint": "1cced0d81569de616ee410efcb80dd168e948e168d1a7a6ea3175e3c7f878149",
+      "snapshot": {
+        "packages/pulse/src/laws/page.tear.ts": "cce37d752a6bfedcefc59bb97a6bdf3779a0d82149eff8d57e2515d5d80db131"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/page.tear.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/phone.tear.ts": {
+      "fingerprint": "c658897965cb584adc98bf742f9bc1004906819ba0f3f723ec541154d8dd6c55",
+      "snapshot": {
+        "packages/pulse/src/laws/phone.tear.ts": "fbb77b76310ca2fff8d0dc2a66e65ba5418b60ccf5c916be4d38120793cf1b39"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/phone.tear.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/runHistory.ts": {
+      "fingerprint": "94d2300924afbb4a6e22866146ca25c75ab2b5a8b923af6e3354182d55f85bd8",
+      "snapshot": {
+        "packages/pulse/src/laws/runHistory.ts": "aac0247e994d8ac37eeaa4da8c6d3ec4cca443f72e245bae08131d5553c207d6"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/runHistory.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/truth/foldHistory.ts": {
+      "fingerprint": "e0453f97c5071fc1310c6745a02dc3ad20b06e4b696a1764a32570cf144e65bf",
+      "snapshot": {
+        "packages/pulse/src/laws/truth/foldHistory.ts": "2d3443b3df1d88454dc643d50ce69e57d114912640ca7dd9394463825a7e1cab"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/truth/foldHistory.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/truth/foldObservation.ts": {
+      "fingerprint": "5edfca38abc7f370b8071e00623978706ee023534f4942a1813c79c22ecc6417",
+      "snapshot": {
+        "packages/pulse/src/laws/truth/foldObservation.ts": "e5fcf82b27853541bc5263d2a826c9cf8997c0ea4a8b785c010c39ad05cc747d"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/truth/foldObservation.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/turns.oracle.property.test.ts": {
+      "fingerprint": "d769fbad39b341984aea6f4d3ae2df462c2b541699efec2e1bc8bb68f0a8c64c",
+      "snapshot": {
+        "packages/pulse/src/laws/turns.oracle.property.test.ts": "c79439a67e6fea2941b894de7119da14e6f388337a2431ad966b555baefba993"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/turns.oracle.property.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/types/Action.ts": {
+      "fingerprint": "3c597240fff3a22903165edfa9e4f4abd951331e56cdfba7ea7412d256864462",
+      "snapshot": {
+        "packages/pulse/src/laws/types/Action.ts": "157f84d34824350918267ad6fab405e1998f9128c3566887ddeb5647a7440aac"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/types/Action.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/types/Failure.ts": {
+      "fingerprint": "abbe43ee346183875030356f460d7f352b3131abfcfc3040aae9a9dbac10012c",
+      "snapshot": {
+        "packages/pulse/src/laws/types/Failure.ts": "0ef9f5da3d5233a9198d9aee9d1750209a38d74bea6a39e030aefaa83b16e19e"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/types/Failure.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/types/History.ts": {
+      "fingerprint": "457f40b680a3022440b7fda82ad464d8f04f04a16124c7637727ec141c8dae0f",
+      "snapshot": {
+        "packages/pulse/src/laws/types/History.ts": "630f6c8aceef14f63b6dced0e25aaa374d1355a678ce51ee32e2db1f26f0a41b"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/types/History.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/types/Life.ts": {
+      "fingerprint": "e5a8b2f1a3b096de4d73f0a9f391e4e90b3681b0c5aae82d9c3415b3ff0f82c6",
+      "snapshot": {
+        "packages/pulse/src/laws/types/Life.ts": "d115300c4f9bdaf4f4467c4e41c6a18992641e1d6bda0ff07d499e77d7e8f91f"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/types/Life.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/types/Past.ts": {
+      "fingerprint": "fdc8c7953ab02688b2da32dfb8aedd07676062c792c61c83dfc77878c1724d49",
+      "snapshot": {
+        "packages/pulse/src/laws/types/Past.ts": "6a887c64a13c3fe3375125e7d7a274ee7f8068e58eff71570ec71b041e768c61"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/types/Past.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/types/Told.ts": {
+      "fingerprint": "e572c3289f571ee4b6030092c1e5948f55f88db1b459db586f10dde1278f3d1e",
+      "snapshot": {
+        "packages/pulse/src/laws/types/Told.ts": "1a7e5733b975767a71fd5285acd3f3987621e954381ee601c8e338de8e8ea8b5"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/types/Told.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/laws/types/TwoPulses.ts": {
+      "fingerprint": "8920854316a6babb2a3d1e38668bf889442345a031d124cfe12d7786792ebddd",
+      "snapshot": {
+        "packages/pulse/src/laws/types/TwoPulses.ts": "aa5d4aeb314d392980c29a01cc6a0bd7b03820d63d9df171ff50a96437a47976"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/laws/types/TwoPulses.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/testing/brokenAdapters.test.ts": {
+      "fingerprint": "0d1f19074170275ebe621ad48166e3c22dcc8bc8e9c576c3e580685b1be088f9",
+      "snapshot": {
+        "packages/pulse/src/testing/brokenAdapters.test.ts": "311ab7d7a48689c308e1e3387a39f6613ecb43aa39ee8375fee86f2fd2b62919"
+      },
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "outcome": "no-change",
+      "reason": "A test or an example page of the repository, and no skill speaks about it",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/brokenAdapters.test.ts at dcb78d33dad62179224920312f4432a53cee10cc"
+      ]
+    },
+    "source:packages/pulse/src/testing/createMockAdapter.test.ts": {
+      "fingerprint": "5965f4f551adb685b10e32aa6f10f00e5f14c9ac9f8fc8c8012901d5b94a5358",
+      "snapshot": {
+        "packages/pulse/src/testing/createMockAdapter.test.ts": "5f14ccd893eda44213eb42e624357bc867261b9ab79b229d44cb0c1e3edc367d"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/createMockAdapter.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/testing/createTestClock.test.ts": {
+      "fingerprint": "5fb015293ee486cf25e9d3cc2f636696ef45dbdd40387f039d8b148f586d0b80",
+      "snapshot": {
+        "packages/pulse/src/testing/createTestClock.test.ts": "a1a7c16cd3eda2e7ad23a4867f9c1139fec495fe3167559ed64a1696dc3c2257"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/createTestClock.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/testing/testLifecycleAdapter.fixture.ts": {
+      "fingerprint": "89b7755e97b26808e645c351b5e6e96b1197b4b4cc9a8ac9f7756d552241d9d0",
+      "snapshot": {
+        "packages/pulse/src/testing/testLifecycleAdapter.fixture.ts": "8a3a1982dd5c069bdedb620d49a39482617585dfd7d4dab1db418acd9628ab89"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/testLifecycleAdapter.fixture.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/testing/testLifecycleAdapter.test.ts": {
+      "fingerprint": "356c7e2ad58a634ce6863cd0881a3c85e9d552c9ab7c457db50949a93fc63b7f",
+      "snapshot": {
+        "packages/pulse/src/testing/testLifecycleAdapter.test.ts": "080cc6707287d76929a86a3b7911f4607eed918dad0b29d360e0e36690549b73"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/testing/testLifecycleAdapter.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/Pulse.test.ts": {
+      "fingerprint": "265301e285ecb635ca65ffeea852fc765d573c5cde733450c2ede0d2df5304ae",
+      "snapshot": {
+        "packages/pulse/src/utils/Pulse.test.ts": "7d936ab7d4187c56b1fd4ad1a8af05cd2283b5941e57712f7529368b30c8107b"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/Pulse.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/PulseError.test.ts": {
+      "fingerprint": "4fd5b84a4091c3174b879a1daeff5de732a36c902bb97ec0461260f8b2c36969",
+      "snapshot": {
+        "packages/pulse/src/utils/PulseError.test.ts": "ab0b4254617d3f6c78c8b8d9ef894b8ccb410bd60bfaf2882a7fa109e588988e"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/PulseError.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/constants/states.test.ts": {
+      "fingerprint": "adb5f534b98954b576d518632d6accb0e0c46299e312a120d177d3c0d95197e7",
+      "snapshot": {
+        "packages/pulse/src/utils/constants/states.test.ts": "310091a54a9a5f4e836ecd59f37372b8f3572ececb8837e8b056475684fe0f07"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/constants/states.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/containment.test.ts": {
+      "fingerprint": "45f7134edd9618c5404a04b3fab43b6c76c4c2265a64793c0ffda8feaf707ba7",
+      "snapshot": {
+        "packages/pulse/src/utils/containment.test.ts": "34c45b72d8b2e64a7bc95d3df0ee1edb04742e8aa08b64408eb13bdb395bb6f7"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/containment.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/delivery.test.ts": {
+      "fingerprint": "6cfade9356e80471551427652791ec83dfda8ae12e6093830c52b198ef52a203",
+      "snapshot": {
+        "packages/pulse/src/utils/delivery.test.ts": "4c7e65d0e6ab0f22b855da8a364eba6cae79910bfdcb2d5eb2d452fe8c2d2a00"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/delivery.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/internal/cleanup/removeAll.test.ts": {
+      "fingerprint": "a7c64f68b176b8c65b0f4cc6d1eb26a40486fd5374e3a35e5a375777fdc58292",
+      "snapshot": {
+        "packages/pulse/src/utils/internal/cleanup/removeAll.test.ts": "1774f54d55d868f328aa859aa080c81df238ee6b3b23efffd66351c2b5ee8717"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/internal/cleanup/removeAll.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/internal/cleanup/removeAll.ts": {
+      "fingerprint": "65d8a5178e2bcb0c72315467a2d17ef328c38777f9fd330f7380fcdba36a5679",
+      "snapshot": {
+        "packages/pulse/src/utils/internal/cleanup/removeAll.ts": "7276e4fee5f9c882cd7321c44b1dc02e8a435190ebe000df7bf2bc3504f94194"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: internal code whose promise is the same",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/internal/cleanup/removeAll.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/internal/commit/reduceObservation.test.ts": {
+      "fingerprint": "00c588f47a367bce5d50d1a09fd81f31944ba34dc46ac07bdb4d96ab66fda95c",
+      "snapshot": {
+        "packages/pulse/src/utils/internal/commit/reduceObservation.test.ts": "7f845819548a7cda946f6a6bf086783a86e18bbb07256f54944e1b2378f74a93"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/internal/commit/reduceObservation.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/internal/commit/reduceObservation.ts": {
+      "fingerprint": "2873ca14d858dfec0c82c13cf25b5951d56ef6a5ad523249e08771aed5a8d7e6",
+      "snapshot": {
+        "packages/pulse/src/utils/internal/commit/reduceObservation.ts": "b4049825db8513640a029cd74b3d69ed63d12905edb7ef60570552d6eeda4f54"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: internal code whose promise is the same",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/internal/commit/reduceObservation.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/internal/intake/readObservation.test.ts": {
+      "fingerprint": "0c8b8183126f6b6d33bd8dddece3c77d521466f56ceaa9e1e6f07ac68d81f789",
+      "snapshot": {
+        "packages/pulse/src/utils/internal/intake/readObservation.test.ts": "7403d21b92172288d9c99f75accc4bbb0cbd2eef754eb520e8f3661392518c12"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/internal/intake/readObservation.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/internal/intake/sampleClock.test.ts": {
+      "fingerprint": "16ae428700bbeb449298826cb49efb01425e54b40f254d4a4ea5b2cef03b16be",
+      "snapshot": {
+        "packages/pulse/src/utils/internal/intake/sampleClock.test.ts": "2ff9fde6ef5ddad8f7112a57e99e656a985844651a772ce7517ea37f52fb0a84"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/internal/intake/sampleClock.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/internal/reporting/reportError.test.ts": {
+      "fingerprint": "8ad4ace4516a555879f7a88f8c3dab01c0d1e4d768e2f2e9b5545c9b96a6bad9",
+      "snapshot": {
+        "packages/pulse/src/utils/internal/reporting/reportError.test.ts": "aec23c476ea347407beb4201344538cadf419c8e06ffbdec8820c49305d2d2da"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/internal/reporting/reportError.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/oracle.test.ts": {
+      "fingerprint": "9e9058adbb79c1f450cca51738461e48e4a9c35f9126eedeeed6a0c0105d8ede",
+      "snapshot": {
+        "packages/pulse/src/utils/oracle.test.ts": "2a54ef70a091b23871ffa801bc9145dbee11fba049563b85979ed77e43fb081f"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/oracle.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/pulse/src/utils/reentrancy.test.ts": {
+      "fingerprint": "959798ec1b4cfc0d70f863c32dec6a29cf0eef178b38e2e624fa0db0eddca733",
+      "snapshot": {
+        "packages/pulse/src/utils/reentrancy.test.ts": "6161f96bc12b308a2380d8962987792bdec77c4b0eb5f615c723266cb239af89"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/pulse/src/utils/reentrancy.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/react/src/hooks/useLifecycle.server.test.tsx": {
+      "fingerprint": "69f54d8b7d28d3da658db4adb109012d9c814cb536039c7d8ab65d4a93209e2e",
+      "snapshot": {
+        "packages/react/src/hooks/useLifecycle.server.test.tsx": "f98ef84a0d3e15feb60875a8dea86c9360c9eddfbdd6838fea5c60f6d4de2a7d"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/react/src/hooks/useLifecycle.server.test.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/react/src/hooks/useLifecycle.test.tsx": {
+      "fingerprint": "fcbba2e2e3da17cec65db192d43d9774f9e099a6620cdab5962ce1db527b1ca6",
+      "snapshot": {
+        "packages/react/src/hooks/useLifecycle.test.tsx": "bd9fdcf023b580186d29a4ff22ee24a41ca984bcd1d141847b01b76653dc1813"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/react/src/hooks/useLifecycle.test.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/react/src/index.test.ts": {
+      "fingerprint": "70551b3daa92ca01a8d4556f0326ca65988a8e34ee7fa0f4451ad6df2e639ca4",
+      "snapshot": {
+        "packages/react/src/index.test.ts": "06685a19885bb166ec5ea4013922a84ba05d01c1cfa3c6b6f95b07764069214a"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/react/src/index.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/solid/src/context/View.fixture.tsx": {
+      "fingerprint": "925dae129567fd1073a32098c704fd330a391f2ed04e77cbc1dd01dede6b8191",
+      "snapshot": {
+        "packages/solid/src/context/View.fixture.tsx": "5873aa2ad970a3af76e84b6a7a9e148433ccbe7f023f3084503836502ecf9bc1"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/solid/src/context/View.fixture.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/solid/src/context/hydration.test.tsx": {
+      "fingerprint": "4c4f23ff0fc275f77eed83e52b13457d16e38dab0ccdeec8059d59b27fbb83cd",
+      "snapshot": {
+        "packages/solid/src/context/hydration.test.tsx": "099f2b6d01d02bbc9134ee605effc0567aeef14ee129e0e1883939cf2e10c4c0"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/solid/src/context/hydration.test.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/solid/src/context/ssr.server.test.tsx": {
+      "fingerprint": "94033bc7e355884f168a96a9aa77b67e626367ddb7b93c4634ed5f81d8fe583b",
+      "snapshot": {
+        "packages/solid/src/context/ssr.server.test.tsx": "f597df98ebfb35d18b6d0e10fbe963ad7286b844821dfbabc575a11d4f32edd8"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/solid/src/context/ssr.server.test.tsx at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/solid/src/index.test.ts": {
+      "fingerprint": "10b989db1bd552012824894083fca921ba303191e573e74187a98b5f6c238c8e",
+      "snapshot": {
+        "packages/solid/src/index.test.ts": "d2abce3c89e7d9072fe184084a143efdbed0483fc173b9cedcf2721e80be6050"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/solid/src/index.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/svelte/src/context/hydration.test.ts": {
+      "fingerprint": "caad895eddeeade610c062bc9ad73f6b92c4d872c5f96a5acaa3cfe661dacb5b",
+      "snapshot": {
+        "packages/svelte/src/context/hydration.test.ts": "c9c4e81d195fde4426838affb4fe381ada860a73eabf2156f89f28ef1baf462a"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/svelte/src/context/hydration.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/svelte/src/context/ssr.server.test.ts": {
+      "fingerprint": "dd9338f68cc34ec195e9c98e73d401a645e12e0593569c418cd4691562f4927d",
+      "snapshot": {
+        "packages/svelte/src/context/ssr.server.test.ts": "b754853dc7dfd20b41b6bc96060b3594f6942d0fe691c46f11c3e9c2920a0582"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/svelte/src/context/ssr.server.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/vue/src/context/hydration.test.ts": {
+      "fingerprint": "9d884ba99916b1694fa0d3ef13a87801a3e0bca2866b84d61c7761ef9521a367",
+      "snapshot": {
+        "packages/vue/src/context/hydration.test.ts": "65651bb7a5487a97184f30462fd9baae62e1eb4863d8dcdaec48a29d753b487b"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/vue/src/context/hydration.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/vue/src/context/ssr.server.test.ts": {
+      "fingerprint": "c142a5bde1fb76084851b60bc0d34f290fed24f674fc64ba6276debe49a093c5",
+      "snapshot": {
+        "packages/vue/src/context/ssr.server.test.ts": "77594133ba3ed8fe479725a098d38f064248ba5ba1e6b3a33f8c37ea14c01565"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/vue/src/context/ssr.server.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/vue/src/context/view.fixture.ts": {
+      "fingerprint": "ab41b9e39e6bb5b5ea210807aa7c134466357c62a5dae5781f8d4c185453e3d8",
+      "snapshot": {
+        "packages/vue/src/context/view.fixture.ts": "2f2d2814a2fc27fd55fb6397f84a61f22b0cb4199cd3e283d63ef9ee7d0ca791"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/vue/src/context/view.fixture.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:packages/vue/src/index.test.ts": {
+      "fingerprint": "81b8250d4c434dc702e5419778d4b698982c129385b705507abb82b54c9f5959",
+      "snapshot": {
+        "packages/vue/src/index.test.ts": "49fabb94e1333478a5039b3d3beac2f26a5eddf6ac30d853fd556c8c32f04ffc"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: a test, a law or a fixture",
+      "evidence": [
+        "Changed: packages/vue/src/index.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:scripts/lint-canon.mjs": {
+      "fingerprint": "bcd300e6f20e1b281994936d20e82c21e0564a36260505f580ca0290c13a2b55",
+      "snapshot": {
+        "scripts/lint-canon.mjs": "bcdbfd050f1c096405b2d0ad231b21d1b9479864a6a93bc1e195af19a49a5a00"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "evidence": [
+        "Changed: scripts/lint-canon.mjs at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:scripts/tear.mjs": {
+      "fingerprint": "d7fabd887cf8fbf0f1766418e6c5c94f396ee11976074a4c31025c1815d97137",
+      "snapshot": {
+        "scripts/tear.mjs": "03fad7d32c008d3158b52f5de83bca61a9c8d3d5ac9dfddf42e5fdc17ec0a386"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "evidence": [
+        "Changed: scripts/tear.mjs at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:scripts/verify-docs.mjs": {
+      "fingerprint": "1613232c460cf7c5bf05e8708887c58a04715e87d8c4f7e381c4db1fb641cd97",
+      "snapshot": {
+        "scripts/verify-docs.mjs": "29ad0e14bd396e3fed9139ed06a8a5df543f9b1ca25011df81a8f84a769ed401"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "evidence": [
+        "Changed: scripts/verify-docs.mjs at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:scripts/verify-lint-rules.mjs": {
+      "fingerprint": "a011a7bb26d5f09dff3ecfe540e49ef1f7787191e696af0c48f96b48bdba924a",
+      "snapshot": {
+        "scripts/verify-lint-rules.mjs": "52278a7452d1e016c412571bb9bc2685a80c5868688db62555f921292698003f"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "evidence": [
+        "Changed: scripts/verify-lint-rules.mjs at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:vitest.config.ts": {
+      "fingerprint": "c01cc337e9ad2f85a1d251e28bc4be23a8dfebb31ff912350e941287c3aca09c",
+      "snapshot": {
+        "vitest.config.ts": "0819bc17555b7f1f951a14b16d0966d8d95186158eec924edffe6249b8f4bfd1"
+      },
+      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "outcome": "no-change",
+      "reason": "No skill speaks about this file: the tools and checks of the repository",
+      "evidence": [
+        "Changed: vitest.config.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+      ]
+    },
+    "source:.github/workflows/browser.test.yml": {
+      "fingerprint": "cc01980f839f0485e8857e52b4b039d4251befaca39d9c6b463cd11cd42f44c0",
+      "snapshot": {
+        ".github/workflows/browser.test.yml": "8a53889ee29e256fbf3e1866ce7a7388d77c0d6af6eeb3b18c423f7d083ec98a"
+      },
+      "head": "d3c7e601ef330a081a890f1c1c437a514e1f18ca",
+      "outcome": "no-change",
+      "reason": "A CI job that no skill speaks about",
+      "evidence": [
+        "Changed: .github/workflows/browser.test.yml at d3c7e601ef330a081a890f1c1c437a514e1f18ca"
+      ]
+    },
+    "source:examples/engines.config.ts": {
+      "fingerprint": "aa389c77aeade38d00d0dc47c08df27db2e09634581b5c3c17f9f8d9dd8710c8",
+      "snapshot": {
+        "examples/engines.config.ts": "40ca907df94131828ca21f4d14681d5995cb315b90d1d072699bca3c91031b30"
+      },
+      "head": "d3c7e601ef330a081a890f1c1c437a514e1f18ca",
+      "outcome": "no-change",
+      "reason": "A test or an example page of the repository, and no skill speaks about it",
+      "evidence": [
+        "Changed: examples/engines.config.ts at d3c7e601ef330a081a890f1c1c437a514e1f18ca"
+      ]
+    },
+    "source:examples/engines.spec.ts": {
+      "fingerprint": "b552e552d7d01af9527cf0feb92f2bc9055041838ee0ff29f3985d8ec0736941",
+      "snapshot": {
+        "examples/engines.spec.ts": "85f12b00412800ef11fc01ae0c6b4fc65b9de2b6aacc681d62da92816f9b339d"
+      },
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "outcome": "no-change",
+      "reason": "A test or an example page of the repository, and no skill speaks about it",
+      "evidence": [
+        "Changed: examples/engines.spec.ts at dcb78d33dad62179224920312f4432a53cee10cc"
+      ]
+    },
+    "source:examples/pages/frame.html": {
+      "fingerprint": "4ab3939d1b6b524d924e2eeb0c7377dd90c88805ccaa97fb293d32976cf0f9d4",
+      "snapshot": {
+        "examples/pages/frame.html": "047c656a42b5d87e606732fcc3aa4cca32277f02f1df6e3c8fcf3c581f1e7b14"
+      },
+      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "outcome": "no-change",
+      "reason": "A test or an example page of the repository, and no skill speaks about it",
+      "evidence": [
+        "Changed: examples/pages/frame.html at dcb78d33dad62179224920312f4432a53cee10cc"
       ]
     }
   }

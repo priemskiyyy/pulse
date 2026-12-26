@@ -4,9 +4,8 @@ import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
 import { createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { act, cleanup, render } from "@testing-library/react";
 import { StrictMode, useLayoutEffect } from "react";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { useLifecycle } from "src/hooks/useLifecycle";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 
@@ -20,7 +19,7 @@ const BACKGROUND: LifecycleState = {
   interaction: "unavailable",
 };
 
-const createStarted = (initial: LifecycleState = FOREGROUND) => {
+const createStarted = (initial = FOREGROUND) => {
   const mock = createMockAdapter({ initial });
   const pulse = new Pulse({ adapter: mock.adapter });
 
@@ -257,4 +256,50 @@ test("R-018 services hear every edge even when React renders only the latest sta
 
   expect(edges).toEqual(["background", "foreground"]);
   expect(renders.mock.calls.at(-1)).toEqual(["foreground"]);
+});
+
+// A readable of an application, with ordinary methods that need their `this`.
+class Readable {
+  current = FOREGROUND;
+  listeners = new Set<() => void>();
+  subscriptions = 0;
+
+  get() {
+    return this.current;
+  }
+
+  subscribe(listener: () => void) {
+    this.subscriptions += 1;
+    this.listeners.add(listener);
+
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+
+  set(next: LifecycleState) {
+    this.current = next;
+
+    for (const listener of this.listeners) {
+      listener();
+    }
+  }
+}
+
+test("a source whose state is an instance of a class is read like any other one, and subscribed once", () => {
+  const state = new Readable();
+  const source: LifecycleSource = { state };
+  const view = render(<Label source={source} />);
+
+  expect(view.container.textContent).toBe("foreground/available");
+
+  act(() => state.set(BACKGROUND));
+  view.rerender(<Label source={source} />);
+
+  expect(view.container.textContent).toBe("background/unavailable");
+  expect(state.subscriptions).toBe(1);
+
+  view.unmount();
+
+  expect(state.listeners.size).toBe(0);
 });

@@ -1,16 +1,15 @@
 import fc from "fast-check";
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/testing/createMockAdapter";
 import type { InteractionState } from "src/types/InteractionState";
 import type { LifecyclePhase } from "src/types/LifecyclePhase";
 import type { LifecycleState } from "src/types/LifecycleState";
 import { Pulse } from "src/utils/Pulse";
+import { expect, test, vi } from "vitest";
 
 type Step = LifecycleState & { time: number | null };
 
 // Weighted toward known phases, which is where edges, pairs and duplicates happen.
-const VALID: Array<[LifecyclePhase, InteractionState]> = [
+const VALID: [LifecyclePhase, InteractionState][] = [
   ["foreground", "available"],
   ["foreground", "available"],
   ["foreground", "unavailable"],
@@ -23,7 +22,7 @@ const VALID: Array<[LifecyclePhase, InteractionState]> = [
   ["unknown", "unknown"],
 ];
 
-const INVALID: Array<[LifecyclePhase, InteractionState]> = [
+const INVALID: [LifecyclePhase, InteractionState][] = [
   ["background", "available"],
   ["background", "unknown"],
 ];
@@ -58,18 +57,18 @@ const runOracle = (steps: Step[]) => {
   let departure: number | null = null;
 
   for (const step of steps) {
-    const valid = !(
+    const isValid = !(
       step.phase === "background" && step.interaction !== "unavailable"
     );
 
-    const next = valid
+    const next = isValid
       ? `${step.phase}/${step.interaction}`
       : "unknown/unknown";
 
-    const rolledBack =
+    const wasRolledBack =
       step.time !== null && lastTime !== null && step.time < lastTime;
 
-    const usableTime = step.time !== null && !rolledBack ? step.time : null;
+    const usableTime = step.time !== null && !wasRolledBack ? step.time : null;
 
     if (usableTime === null) {
       departure = null;
@@ -178,13 +177,13 @@ test("a second passive subscriber never changes how often the adapter is observe
     fc.property(
       fc.array(stepArbitrary, { maxLength: 12 }),
       fc.boolean(),
-      (steps, extra) => {
+      (steps, hasExtra) => {
         const mock = createMockAdapter();
         const pulse = new Pulse({ adapter: mock.adapter, onError: () => {} });
 
         pulse.state.subscribe(() => {});
 
-        if (extra) {
+        if (hasExtra) {
           pulse.state.subscribe(() => {});
           pulse.on("foreground", () => {});
         }

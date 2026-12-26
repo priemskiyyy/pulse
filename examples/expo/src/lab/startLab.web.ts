@@ -1,5 +1,4 @@
 import { browser } from "@priemskiyyy/pulse/browser";
-
 import { REQUEST_LATENCY, STALE_AFTER } from "example-shared/lab/constants/lab";
 import { createLifecycleLab } from "example-shared/lab/createLifecycleLab";
 import { wait } from "example-shared/utils/wait";

@@ -1,9 +1,8 @@
 import { hydrate } from "solid-js/web";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { STATUS_MARKUP } from "src/context/serverMarkup.fixture";
 import { createStatus } from "src/context/status.fixture";
 import { StatusView } from "src/context/View.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();

@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import * as browser from "src/browser";
 import * as api from "src/index";
 import * as reactNative from "src/react-native";
 import * as testing from "src/testing";
+import { expect, test } from "vitest";
 
 test("every entry exports exactly its public runtime names", () => {
   expect(Object.keys(api).sort()).toEqual([

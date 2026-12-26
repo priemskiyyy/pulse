@@ -12,8 +12,13 @@ coverage/
 .artifacts/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+docs/.vitepress/.temp/
 test-results/
 playwright-report/
+
+# What the laws write when one of them fails
+.oracle-gaps/
+.tear-failures/
 
 # pnpm store created by the packed-consumer check
 .pnpm-store/

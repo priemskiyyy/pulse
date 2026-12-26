@@ -60,10 +60,10 @@ export const reduceObservation = (
   { state, timestamp }: Observation,
 ) => {
   // The clock is checked before duplicates: a duplicate can reveal a discontinuity.
-  const rolledBack = isRolledBack(timestamp, timeline.lastSample);
+  const wasRolledBack = isRolledBack(timestamp, timeline.lastSample);
   // A failed or backward sample can time nothing.
-  const usableTimestamp = rolledBack ? null : timestamp;
-  const lastSample = timestamp === null ? timeline.lastSample : timestamp;
+  const usableTimestamp = wasRolledBack ? null : timestamp;
+  const lastSample = timestamp ?? timeline.lastSample;
   const departure = usableTimestamp === null ? null : timeline.departure;
 
   if (state === timeline.state) {
@@ -71,7 +71,7 @@ export const reduceObservation = (
       timeline: { ...timeline, lastSample, departure },
       commit: null,
       event: null,
-      rolledBack,
+      wasRolledBack,
     };
   }
 
@@ -97,7 +97,7 @@ export const reduceObservation = (
       },
       commit,
       event,
-      rolledBack,
+      wasRolledBack,
     };
   }
 
@@ -115,7 +115,7 @@ export const reduceObservation = (
       timeline: { state, sequence, lastSample, departure: null },
       commit,
       event,
-      rolledBack,
+      wasRolledBack,
     };
   }
 
@@ -124,6 +124,6 @@ export const reduceObservation = (
     timeline: { state, sequence, lastSample, departure: null },
     commit,
     event: null,
-    rolledBack,
+    wasRolledBack,
   };
 };

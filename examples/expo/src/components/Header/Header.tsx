@@ -1,9 +1,8 @@
 import type { LifecycleSource } from "@priemskiyyy/pulse";
 import { useLifecycle } from "@priemskiyyy/pulse-react";
+import { PHASE_TONES } from "example-shared/ui/constants/tones";
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
-import { PHASE_TONES } from "example-shared/ui/constants/tones";
 import { Badge } from "src/components/Badge/Badge";
 
 type HeaderProps = { pulse: LifecycleSource };

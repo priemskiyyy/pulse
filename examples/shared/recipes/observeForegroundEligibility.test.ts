@@ -2,7 +2,6 @@ import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
 import { Pulse } from "@priemskiyyy/pulse";
 import { createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { expect, test, vi } from "vitest";
-
 import { observeForegroundEligibility } from "example-shared/recipes/observeForegroundEligibility";
 
 const FOREGROUND: LifecycleState = {

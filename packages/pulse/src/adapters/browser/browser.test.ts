@@ -1,5 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { browser } from "src/adapters/browser/browser";
 import { createPage } from "src/adapters/browser/browser.fixture";
 import { testLifecycleAdapter } from "src/testing/testLifecycleAdapter";
@@ -8,6 +6,7 @@ import type { LifecycleState } from "src/types/LifecycleState";
 import { UNKNOWN_LIFECYCLE_STATE } from "src/utils/constants/states";
 import { Pulse } from "src/utils/Pulse";
 import { recordDelivery } from "src/utils/Pulse.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -205,12 +204,12 @@ test("B-020 hiding the application with CSS is not a page phase change", () => {
 
 test("B-042 a sample taken while the host dispatched a newer event cannot overwrite it", () => {
   const page = createPage();
-  let reentered = false;
+  let hasReentered = false;
 
   Object.defineProperty(page.document, "hasFocus", {
     value: () => {
-      if (!reentered) {
-        reentered = true;
+      if (!hasReentered) {
+        hasReentered = true;
         page.hide();
       }
 
@@ -277,8 +276,9 @@ test("B-045 B-046 only Pulse's own capture listeners come and go, and no handler
   expect(scheduled.every((spy) => spy.mock.calls.length === 0)).toBe(true);
 });
 
-test("a closed observation stays silent even if the host keeps its listener", () => {
+test("a closed observation stays silent, and reads nothing, even if the host keeps its listener", () => {
   const page = createPage();
+  const readVisibility = vi.spyOn(page.document, "visibilityState", "get");
   const next = vi.fn<(state: LifecycleState) => void>();
   const observer: LifecycleObserver = { next, error: () => {} };
 
@@ -288,12 +288,56 @@ test("a closed observation stays silent even if the host keeps its listener", ()
   const cleanup = browser({ target: page.window }).observe(observer);
 
   next.mockClear();
+  readVisibility.mockClear();
   cleanup();
   cleanup();
-  page.hide();
+  page.fire(page.document, "visibilitychange");
   page.pageHide(true);
 
   expect(next).not.toHaveBeenCalled();
+  expect(readVisibility).not.toHaveBeenCalled();
+});
+
+test("an observation that is closed while the page is read says nothing about that reading", () => {
+  const page = createPage();
+  const next = vi.fn<(state: LifecycleState) => void>();
+
+  const cleanup = browser({ target: page.window }).observe({
+    next,
+    error: () => {},
+  });
+
+  next.mockClear();
+  vi.spyOn(page.document, "hasFocus").mockImplementation(() => {
+    cleanup();
+
+    return false;
+  });
+  page.fire(page.window, "blur");
+
+  expect(next).not.toHaveBeenCalled();
+});
+
+test("an observation that is closed by its own snapshot does not report the getter that failed for it", () => {
+  const page = createPage();
+  const error = vi.fn<(error: unknown) => void>();
+
+  const cleanup = browser({ target: page.window }).observe({
+    next: ({ interaction }) => {
+      if (interaction === "unknown") {
+        cleanup();
+      }
+    },
+    error,
+  });
+
+  vi.spyOn(page.document, "hasFocus").mockImplementation(() => {
+    throw new Error("hasFocus threw");
+  });
+  page.fire(page.window, "blur");
+
+  expect(page.registrations).toEqual([]);
+  expect(error).not.toHaveBeenCalled();
 });
 
 test("the browser adapter passes the conformance suite on a real document", async () => {
@@ -388,6 +432,24 @@ test("B-043 a listener registration that throws removes the ones already install
   expect(page.registrations).toEqual([]);
 });
 
+test("an observation that could not be set up stays silent even if the host keeps a listener of it", () => {
+  const page = createPage();
+  const next = vi.fn<(state: LifecycleState) => void>();
+
+  vi.spyOn(page.document, "removeEventListener").mockImplementation(() => {});
+
+  const adapter = browser({
+    target: createFailingTarget(page, { add: "pagehide" }),
+  });
+
+  expect(() => adapter.observe({ next, error: () => {} })).toThrow(
+    "adding pagehide threw",
+  );
+  page.hide();
+
+  expect(next).not.toHaveBeenCalled();
+});
+
 test("B-044 a removal that throws does not stop the others", () => {
   const page = createPage();
 
@@ -406,10 +468,10 @@ test("B-011 a getter error is dropped once a listener published newer evidence",
   const page = createPage();
   const failure = new Error("hasFocus threw");
   const onError = vi.fn();
-  let failing = false;
+  let isFailing = false;
 
   vi.spyOn(page.document, "hasFocus").mockImplementation(() => {
-    if (failing) {
+    if (isFailing) {
       throw failure;
     }
 
@@ -425,14 +487,14 @@ test("B-011 a getter error is dropped once a listener published newer evidence",
 
   pulse.start();
   pulse.state.subscribe(() => {
-    if (!failing) {
+    if (!isFailing) {
       return;
     }
 
-    failing = false;
+    isFailing = false;
     page.fire(page.window, "focus");
   });
-  failing = true;
+  isFailing = true;
   page.fire(page.window, "blur");
 
   expect(log).toEqual([

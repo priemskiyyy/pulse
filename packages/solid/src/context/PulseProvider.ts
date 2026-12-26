@@ -1,7 +1,6 @@
 import type { Pulse } from "@priemskiyyy/pulse";
 import { createComponent, createMemo } from "solid-js";
 import type { ParentProps } from "solid-js";
-
 import { PulseContext } from "src/context/PulseContext";
 
 /**

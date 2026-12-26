@@ -1,11 +1,10 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { browser } from "src/adapters/browser/browser";
 import { createPage } from "src/adapters/browser/browser.fixture";
 import { createTestClock } from "src/testing/createTestClock";
 import type { ForegroundEvent } from "src/types/ForegroundEvent";
 import { Pulse } from "src/utils/Pulse";
 import { recordDelivery } from "src/utils/Pulse.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -216,4 +215,74 @@ test("B-040 prerender activation enters foreground from a background baseline, w
     "foreground #2",
   ]);
   expect(entries[0]?.observedAway).toBeNull();
+});
+
+// A new frame starts with an empty document. Its window, and the listeners on it, stay when it loads the real one. The order is the one of Chromium 159.
+const createLoadingFrame = () => {
+  const blank = createPage({ focused: false });
+  const loaded = createPage({ focused: false });
+  const frame = Object.assign(new EventTarget(), { document: blank.document });
+
+  for (const { document } of [blank, loaded]) {
+    Object.defineProperty(document, "defaultView", {
+      configurable: true,
+      get: () => (frame.document === document ? frame : null),
+    });
+  }
+
+  return {
+    blank,
+    loaded,
+    frame,
+    // The empty document leaves like any other, and hides. `pageshow` belongs to the new one.
+    load: () => {
+      frame.dispatchEvent(new Event("pagehide"));
+      blank.hide();
+      frame.document = loaded.document;
+      frame.dispatchEvent(new Event("pageshow"));
+    },
+  };
+};
+
+test("a frame that is observed before it has loaded is followed into its real document", () => {
+  const { blank, loaded, frame, load } = createLoadingFrame();
+  const pulse = new Pulse({ adapter: browser({ target: frame }) });
+  const log = recordDelivery(pulse);
+
+  pulse.start();
+  load();
+
+  expect(log).toEqual([
+    "state foreground/unavailable",
+    "state background/unavailable",
+    "background #2",
+    "state foreground/unavailable",
+    "foreground #3",
+  ]);
+  expect(blank.registrations).toEqual([]);
+
+  loaded.hide();
+
+  expect(log.slice(5)).toEqual([
+    "state background/unavailable",
+    "background #4",
+  ]);
+
+  pulse.dispose();
+
+  expect(loaded.registrations).toEqual([]);
+});
+
+test("a page that has left is not read before it is back, since its document can belong to another origin by then", () => {
+  const { frame, blank } = createLoadingFrame();
+  const readDocument = vi.fn(() => blank.document);
+  const pulse = new Pulse({ adapter: browser({ target: frame }) });
+
+  pulse.start();
+  frame.dispatchEvent(new Event("pagehide"));
+  Object.defineProperty(frame, "document", { get: readDocument });
+  frame.dispatchEvent(new Event("blur"));
+
+  expect(readDocument).not.toHaveBeenCalled();
+  expect(pulse.state.get().phase).toBe("background");
 });

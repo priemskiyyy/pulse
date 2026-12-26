@@ -1,7 +1,6 @@
 import { ClockCounterClockwise, Eye } from "@phosphor-icons/react";
-import type React from "react";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { HeroStep } from "src/components/Hero/HeroStep";
 import { scrollToElement } from "src/utils/scrollToElement";
 

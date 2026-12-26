@@ -2,7 +2,6 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "types": ["node", "react"],
-    "baseUrl": ".",
     // The check follows the native platform files; each web file is also checked on its own.
     "moduleSuffixes": [".native", ""],
     "paths": {

@@ -4,7 +4,6 @@ import { createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { cleanup, render } from "@testing-library/svelte";
 import { flushSync } from "svelte";
 import { afterEach, expect, test } from "vitest";
-
 import type { ReadableValue } from "../types/ReadableValue.js";
 import { useLifecycle } from "./useLifecycle.svelte.js";
 import { usePulse } from "./usePulse.js";
@@ -120,7 +119,7 @@ test("R-019 a passed source wins over the provider's Pulse", () => {
 });
 
 test("R-020 without a provider, usePulse and a sourceless useLifecycle throw INVALID_CONFIGURATION", () => {
-  const invalid = expect.objectContaining({
+  const invalid: unknown = expect.objectContaining({
     name: "PulseError",
     code: "INVALID_CONFIGURATION",
   });
@@ -146,4 +145,32 @@ test("R-021 the provider starts nothing and disposes nothing", () => {
 
   expect(pulse.state.get().phase).toBe("foreground");
   expect(mock.stats().activeObservations).toBe(1);
+});
+
+test("a source that wakes up with its first listener is read after that", () => {
+  const { pulse } = createPulse();
+  let lifecycle: ReadableValue<LifecycleState> | undefined;
+
+  const source: LifecycleSource = {
+    state: {
+      get: pulse.state.get,
+      subscribe: (listener) => {
+        pulse.start();
+
+        return pulse.state.subscribe(listener);
+      },
+    },
+  };
+
+  const { unmount } = render(View, {
+    read: () => {
+      lifecycle = useLifecycle(source);
+    },
+  });
+
+  flushSync();
+
+  expect(lifecycle?.current.phase).toBe("foreground");
+
+  unmount();
 });

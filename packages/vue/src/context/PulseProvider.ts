@@ -1,7 +1,6 @@
 import type { Pulse } from "@priemskiyyy/pulse";
-import { computed, defineComponent, provide } from "vue";
-
 import { PULSE_CONTEXT } from "src/context/PulseContext";
+import { computed, defineComponent, provide } from "vue";
 
 /**
  * The Pulse to publish to the components below.

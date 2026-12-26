@@ -46,11 +46,14 @@ export const useLifecycle = (
   $effect(() => {
     const current = observed;
 
-    snapshot = current.state.get();
-
-    return current.state.subscribe(() => {
+    // Subscribed first, so nothing that changes in between is lost.
+    const stop = current.state.subscribe(() => {
       snapshot = current.state.get();
     });
+
+    snapshot = current.state.get();
+
+    return stop;
   });
 
   return {

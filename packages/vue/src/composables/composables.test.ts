@@ -2,13 +2,12 @@
 import { Pulse, UNKNOWN_LIFECYCLE_STATE } from "@priemskiyyy/pulse";
 import type { LifecycleSource, LifecycleState } from "@priemskiyyy/pulse";
 import { createMockAdapter } from "@priemskiyyy/pulse/testing";
-import { expect, test } from "vitest";
-import { createApp, defineComponent, h, shallowRef } from "vue";
-import type { Ref } from "vue";
-
 import { useLifecycle } from "src/composables/useLifecycle";
 import { usePulse } from "src/composables/usePulse";
 import { PulseProvider } from "src/context/PulseProvider";
+import { expect, test } from "vitest";
+import { createApp, defineComponent, h, shallowRef, watch } from "vue";
+import type { Ref } from "vue";
 
 const createPulse = () => {
   const mock = createMockAdapter({
@@ -44,7 +43,7 @@ const mount = <TValue>(read: () => TValue, pulse?: Ref<Pulse>) => {
 
   app.mount(document.createElement("div"));
 
-  return { value, unmount: app.unmount };
+  return { value, unmount: () => app.unmount() };
 };
 
 test("R-001 R-003 useLifecycle reads unknown in setup, then follows the source, and unmounting only unsubscribes", () => {
@@ -136,7 +135,7 @@ test("R-019 a passed source wins over the provider's Pulse", () => {
 });
 
 test("R-020 without a provider, usePulse and a sourceless useLifecycle throw INVALID_CONFIGURATION", () => {
-  const invalid = expect.objectContaining({
+  const invalid: unknown = expect.objectContaining({
     name: "PulseError",
     code: "INVALID_CONFIGURATION",
   });
@@ -157,4 +156,53 @@ test("R-021 the provider starts nothing and disposes nothing", () => {
 
   expect(pulse.state.get().phase).toBe("foreground");
   expect(mock.stats().activeObservations).toBe(1);
+});
+
+test("a change that comes while the first live snapshot is told is not lost", () => {
+  const { mock, pulse } = createPulse();
+
+  pulse.start();
+
+  const { value, unmount } = mount(() => {
+    const state = useLifecycle(pulse);
+
+    // A synchronous watcher of the application, which moves the host as soon as it hears the first live state.
+    watch(
+      state,
+      ({ phase }) => {
+        if (phase === "foreground") {
+          mock.emit({ phase: "background", interaction: "unavailable" });
+        }
+      },
+      { flush: "sync" },
+    );
+
+    return state;
+  });
+
+  expect(pulse.state.get().phase).toBe("background");
+  expect(value?.value.phase).toBe("background");
+
+  unmount();
+});
+
+test("a source that wakes up with its first listener is read after that", () => {
+  const { pulse } = createPulse();
+
+  const source: LifecycleSource = {
+    state: {
+      get: pulse.state.get,
+      subscribe: (listener) => {
+        pulse.start();
+
+        return pulse.state.subscribe(listener);
+      },
+    },
+  };
+
+  const { value, unmount } = mount(() => useLifecycle(source));
+
+  expect(value?.value.phase).toBe("foreground");
+
+  unmount();
 });

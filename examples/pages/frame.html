@@ -1,0 +1,33 @@
+<!doctype html>
+<title>frame</title>
+<script type="module">
+  import { Pulse } from "/pulse/index.js";
+  import { browser } from "/pulse/browser.js";
+
+  const frame = document.createElement("iframe");
+
+  frame.src = "/slow.html";
+  document.body.append(frame);
+
+  // Still the empty document that every frame starts with.
+  const pulse = new Pulse({
+    adapter: browser({ target: frame.contentWindow }),
+  });
+
+  pulse.start();
+
+  let isLoaded = false;
+
+  const show = () => {
+    if (isLoaded) {
+      document.title = `loaded: ${pulse.state.get().phase}`;
+    }
+  };
+
+  // The frame gets its pageshow after this.
+  frame.addEventListener("load", () => {
+    isLoaded = true;
+    show();
+  });
+  pulse.state.subscribe(show);
+</script>

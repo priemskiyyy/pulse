@@ -2,10 +2,9 @@ import { Pulse as PulseIcon } from "@phosphor-icons/react";
 import type { LifecycleSource } from "@priemskiyyy/pulse";
 import { useLifecycle } from "@priemskiyyy/pulse-react";
 import type React from "react";
-
-import { Fact } from "src/components/Fact/Fact";
 import { InteractionBadge } from "src/components/Badge/InteractionBadge";
 import { PhaseBadge } from "src/components/Badge/PhaseBadge";
+import { Fact } from "src/components/Fact/Fact";
 import { Panel } from "src/components/Panel/Panel";
 
 type StatePanelProps = { pulse: LifecycleSource };

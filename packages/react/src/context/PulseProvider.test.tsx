@@ -4,11 +4,10 @@ import { createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { act, cleanup, render, renderHook } from "@testing-library/react";
 import { StrictMode } from "react";
 import type { PropsWithChildren } from "react";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { PulseProvider } from "src/context/PulseProvider";
 import { useLifecycle } from "src/hooks/useLifecycle";
 import { usePulse } from "src/hooks/usePulse";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   cleanup();
@@ -75,7 +74,7 @@ test("R-019 usePulse returns the provider's Pulse", () => {
 test("R-020 without a provider, usePulse and a sourceless useLifecycle throw INVALID_CONFIGURATION", () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
 
-  const invalid = expect.objectContaining({
+  const invalid: unknown = expect.objectContaining({
     name: "PulseError",
     code: "INVALID_CONFIGURATION",
   });

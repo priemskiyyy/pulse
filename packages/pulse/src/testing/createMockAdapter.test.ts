@@ -1,8 +1,8 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/testing/createMockAdapter";
+import type { MockLifecycleAdapter } from "src/testing/types/MockLifecycleAdapter";
 import type { LifecycleObserver } from "src/types/LifecycleObserver";
 import type { LifecycleState } from "src/types/LifecycleState";
+import { expect, test, vi } from "vitest";
 
 const FOREGROUND: LifecycleState = {
   phase: "foreground",
@@ -43,6 +43,7 @@ test("observations have independent cleanups and counts, and cleanup is idempote
 
   mock.adapter.observe(second.observer);
   stopFirst();
+  expect(mock.stats().observationsClosed).toBe(1);
   stopFirst();
   mock.emit(BACKGROUND);
 
@@ -86,7 +87,7 @@ test("a reentrant resolveInitial during an emit cannot publish a stale baseline"
 test("a reentrant emit leaves every observation on the newest state", () => {
   const mock = createMockAdapter({ initial: FOREGROUND });
   const second = createObserver();
-  let reentered = false;
+  let hasReentered = false;
 
   mock.adapter.observe({
     next: (state) => {
@@ -94,11 +95,11 @@ test("a reentrant emit leaves every observation on the newest state", () => {
         return;
       }
 
-      if (reentered) {
+      if (hasReentered) {
         return;
       }
 
-      reentered = true;
+      hasReentered = true;
       mock.emit(FOREGROUND);
     },
     error: () => {},
@@ -141,3 +142,25 @@ test("a closed observation hears nothing, except through the unsafe controls", (
   expect(next).toHaveBeenLastCalledWith(BACKGROUND);
   expect(error.mock.calls).toEqual([[failure]]);
 });
+
+test.each<[string, (mock: MockLifecycleAdapter) => void]>([
+  ["emit()", ({ emit }) => emit(BACKGROUND)],
+  ["error()", ({ error }) => error(new Error("source failed"))],
+  ["resolveInitial()", ({ resolveInitial }) => resolveInitial()],
+])(
+  "an observation that another one closes during %s hears nothing",
+  (_name, happen) => {
+    const mock = createMockAdapter({ deferInitial: true });
+    const second = createObserver();
+
+    let close = () => {};
+
+    mock.adapter.observe({ next: () => close(), error: () => close() });
+    close = mock.adapter.observe(second.observer);
+    happen(mock);
+
+    expect(mock.stats().observationsClosed).toBe(1);
+    expect(second.next).not.toHaveBeenCalled();
+    expect(second.error).not.toHaveBeenCalled();
+  },
+);

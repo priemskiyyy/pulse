@@ -1,5 +1,4 @@
 import { match } from "ts-pattern";
-
 import { formatAway } from "example-shared/formatting/formatAway";
 import { formatRefreshStatus } from "example-shared/formatting/formatRefreshStatus";
 import { formatState } from "example-shared/formatting/formatState";

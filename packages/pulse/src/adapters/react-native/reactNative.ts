@@ -1,5 +1,5 @@
-import type { AppStateClassification } from "src/adapters/react-native/types/internal/AppStateClassification";
 import type { AppStateStatus } from "src/adapters/react-native/types/AppStateStatus";
+import type { AppStateClassification } from "src/adapters/react-native/types/internal/AppStateClassification";
 import type { ReactNativeOptions } from "src/adapters/react-native/types/ReactNativeOptions";
 import {
   ANDROID_CLASSIFICATIONS,
@@ -50,12 +50,12 @@ export const reactNative = ({
     const classifications =
       platform === "ios" ? IOS_CLASSIFICATIONS : ANDROID_CLASSIFICATIONS;
 
-    let closed = false;
-    let changedBeforeBaseline = false;
+    let isClosed = false;
+    let hasChangedBeforeBaseline = false;
     let classification: AppStateClassification = "UNINITIALIZED";
     // Android focus evidence, valid only since the last background or unknown app state.
     let focus: InteractionState = "unknown";
-    const removals: Array<() => void> = [];
+    const removals: (() => void)[] = [];
 
     const publish = () => {
       if (classification !== "ACTIVE") {
@@ -111,16 +111,16 @@ export const reactNative = ({
     };
 
     const handleChange = (status?: AppStateStatus) => {
-      if (closed) {
+      if (isClosed) {
         return;
       }
 
-      changedBeforeBaseline = true;
+      hasChangedBeforeBaseline = true;
       accept(status);
     };
 
     const handleFocus = () => {
-      if (closed) {
+      if (isClosed) {
         return;
       }
 
@@ -129,7 +129,7 @@ export const reactNative = ({
     };
 
     const handleBlur = () => {
-      if (closed) {
+      if (isClosed) {
         return;
       }
 
@@ -157,20 +157,20 @@ export const reactNative = ({
       // The change listener is in place first, so a change during the read wins over it.
       const baseline = appState.currentState;
 
-      if (!changedBeforeBaseline) {
+      if (!hasChangedBeforeBaseline) {
         accept(baseline);
       }
     } catch (error) {
-      closed = true;
+      isClosed = true;
       rollBack(removals, error);
     }
 
     return () => {
-      if (closed) {
+      if (isClosed) {
         return;
       }
 
-      closed = true;
+      isClosed = true;
       removeAll(removals);
     };
   },

@@ -1,5 +1,4 @@
 import type { Pulse } from "@priemskiyyy/pulse";
-
 import { PulseProvider } from "src/context/PulseProvider";
 import { useLifecycle } from "src/primitives/useLifecycle";
 

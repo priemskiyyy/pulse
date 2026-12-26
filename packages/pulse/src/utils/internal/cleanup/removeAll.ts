@@ -8,7 +8,7 @@ const throwFailures = (failures: unknown[], message: string) => {
 };
 
 /** Runs every removal, newest first, even when one throws, then rethrows what failed. */
-export const removeAll = (removals: Array<() => void>) => {
+export const removeAll = (removals: (() => void)[]) => {
   const failures: unknown[] = [];
 
   for (const remove of [...removals].reverse()) {
@@ -27,10 +27,7 @@ export const removeAll = (removals: Array<() => void>) => {
 };
 
 /** Undoes a setup that threw, then rethrows its error; a failed rollback is kept beside it. */
-export const rollBack = (
-  removals: Array<() => void>,
-  error: unknown,
-): never => {
+export const rollBack = (removals: (() => void)[], error: unknown): never => {
   try {
     removeAll(removals);
   } catch (rollbackError) {

@@ -87,6 +87,8 @@ const tests = [
   "**/*.test.{ts,tsx}",
   "**/*.contracts.{ts,tsx}",
   "**/*.fixture.{ts,tsx}",
+  "**/*.tear.ts",
+  "packages/pulse/src/laws/**",
 ];
 
 // Each entry point reaches only its own platform: the core and the testing
@@ -151,9 +153,9 @@ const svelte = {
 };
 
 const testRunners = {
-  names: ["vitest"],
-  groups: ["vitest/*", "@testing-library/*"],
-  message: "Runtime code never imports a test runner.",
+  names: ["vitest", "fast-check", "@tanstack/oracles", "@anomaly/tear"],
+  groups: ["vitest/*", "@testing-library/*", "@anomaly/tear/*", "src/laws/**"],
+  message: "Runtime code never imports a test, or what runs one.",
 };
 
 // A lifecycle observation schedules nothing: no heartbeat, polling or debounce.
@@ -187,6 +189,8 @@ export default tseslint.config(
       "**/node_modules/**",
       "**/.svelte-kit/**",
       ".artifacts/**",
+      // VitePress writes it during a build, and pnpm check lints at the same time.
+      "docs/.vitepress/.temp/**",
       "tasks/**",
     ],
   },

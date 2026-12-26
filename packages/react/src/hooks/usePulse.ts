@@ -1,7 +1,6 @@
 import { PulseError } from "@priemskiyyy/pulse";
 import type { Pulse } from "@priemskiyyy/pulse";
 import { useContext } from "react";
-
 import { PulseContext } from "src/context/PulseContext";
 
 /**

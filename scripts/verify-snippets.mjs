@@ -88,7 +88,7 @@ const readFences = (page) => {
   const lines = readFileSync(page, "utf8").split("\n");
 
   return lines.flatMap((line, index) => {
-    const fence = /^```(tsx?)(?:\s+(.*))?$/.exec(line);
+    const fence = /^```(tsx?)(?:\s+(\S.*)?)?$/.exec(line);
 
     if (fence === null) {
       return [];
@@ -125,7 +125,7 @@ const readFences = (page) => {
   });
 };
 
-const slug = (file) => file.replaceAll(/[^a-zA-Z0-9]+/g, "_");
+const slug = (file) => file.replaceAll(/[^a-z0-9]+/gi, "_");
 
 // The written file opens with one line naming the fence, so a diagnostic on
 // its line n (from 0) sits on line `fence.line + n` of the page.

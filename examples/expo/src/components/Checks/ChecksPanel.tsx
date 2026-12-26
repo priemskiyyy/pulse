@@ -1,6 +1,5 @@
 import type React from "react";
 import { StyleSheet, Text } from "react-native";
-
 import { Panel } from "src/components/Panel/Panel";
 
 const CHECKS = [

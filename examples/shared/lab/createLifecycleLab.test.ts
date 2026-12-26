@@ -1,6 +1,10 @@
 import type { LifecycleState } from "@priemskiyyy/pulse";
-import { createMockAdapter, createTestClock } from "@priemskiyyy/pulse/testing";
-import { expect, test } from "vitest";
+import {
+  attack,
+  createMockAdapter,
+  createTestClock,
+} from "@priemskiyyy/pulse/testing";
+import { expect, test, vi } from "vitest";
 import { formatTimelineEntry } from "example-shared/formatting/formatTimelineEntry";
 import { createLifecycleLab } from "example-shared/lab/createLifecycleLab";
 
@@ -14,6 +18,8 @@ const BACKGROUND: LifecycleState = {
   interaction: "unavailable",
 };
 
+const STALE_AFTER = 100;
+
 const setup = ({ recording = false } = {}) => {
   const clock = createTestClock(1_000);
   const mock = createMockAdapter({ initial: FOREGROUND });
@@ -25,7 +31,7 @@ const setup = ({ recording = false } = {}) => {
 
   const lab = createLifecycleLab({
     adapter: mock.adapter,
-    staleAfter: 100,
+    staleAfter: STALE_AFTER,
     recording,
     now: clock.now,
     request: () =>
@@ -77,6 +83,53 @@ test("a foreground transition during a refresh joins it", () => {
   mock.emit(FOREGROUND);
 
   expect(requests).toHaveLength(1);
+});
+
+/** Older than `STALE_AFTER`, or from a future that the clock has gone back behind. */
+const isOld = (age: number) => age < 0 || age >= STALE_AFTER;
+
+test("whoever comes back to old data gets new data, whatever happens in between", async () => {
+  // The lab makes a Pulse of its own, and that one tells the console each time the clock is set back.
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+
+  await attack({
+    steps: 3,
+    wait: STALE_AFTER,
+    create: ({ adapter, clock, answer }) => {
+      let loadedAt = clock.now();
+      let isOwed = false;
+
+      const lab = createLifecycleLab({
+        adapter,
+        staleAfter: STALE_AFTER,
+        recording: false,
+        now: clock.now,
+        request: async () => {
+          isOwed = false;
+          await answer();
+          loadedAt = clock.now();
+        },
+      });
+
+      lab.pulse.on("foreground", () => {
+        isOwed =
+          lab.refresh.get().status.state !== "refreshing" &&
+          isOld(clock.now() - loadedAt);
+      });
+      lab.start();
+
+      return { lab, isOwed: () => isOwed };
+    },
+    check: ({ app: { lab, isOwed } }) => {
+      const { status } = lab.refresh.get();
+
+      lab.dispose();
+      expect(isOwed(), "came back to old data").toBe(false);
+      expect(status.state).not.toBe("refreshing");
+    },
+  });
+
+  log.mockRestore();
 });
 
 test("a failed refresh is shown and keeps the old data", async () => {

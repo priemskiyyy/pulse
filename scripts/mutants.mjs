@@ -448,6 +448,18 @@ export const mutants = [
     describes: "an attack that leaves its Pulses open",
   },
   {
+    file: `${source}/testing/attack/tellStory.ts`,
+    find: "    isOver = true;\n",
+    replace: "",
+    describes: "a check that waits for ever for a request of its own",
+  },
+  {
+    file: `${source}/testing/attack/tellStory.ts`,
+    find: "=== false) {",
+    replace: "=== null) {",
+    describes: "a check that answers false and passes",
+  },
+  {
     file: `${source}/testing/attack/listSteps.ts`,
     find: "play: ({ waiting }) => waiting.pop()?.arrive(),",
     replace: "play: ({ waiting }) => waiting.shift()?.arrive(),",

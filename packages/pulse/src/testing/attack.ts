@@ -18,8 +18,8 @@ const BEGINNINGS: AttackBeginning[] = [
  * Lets your app live through every short story that a lifecycle can tell: it
  * starts in the background, the host loses track, the clock is set back, an
  * answer comes late, comes in the wrong order or fails. The shortest stories
- * come first, and it fails with the first one in which `check` throws or a
- * listener does.
+ * come first, and it fails with the first one in which `check` throws or
+ * answers false, or in which a listener throws.
  *
  * It does not find what needs a longer story, a timer that nobody lets go on,
  * or a rule that `check` does not say.

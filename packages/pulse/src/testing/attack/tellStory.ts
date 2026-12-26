@@ -39,6 +39,8 @@ export const tellStory = async <App>(
   const thrown: unknown[] = [];
   const failures: unknown[] = [];
 
+  let isOver = false;
+
   let tellAsked = () => {};
 
   const asked = new Promise<void>((resolve) => {
@@ -68,6 +70,13 @@ export const tellStory = async <App>(
     clock: world.clock,
     answer: () =>
       new Promise((resolve, reject) => {
+        // Nobody is there any more to let the check wait.
+        if (isOver) {
+          resolve();
+
+          return;
+        }
+
         world.waiting.push({
           arrive: resolve,
           fail: () => {
@@ -152,6 +161,7 @@ export const tellStory = async <App>(
     const next = listSteps(world, { last: steps.at(-1), wait });
 
     await answerAll();
+    isOver = true;
 
     const created = await creation;
 
@@ -166,7 +176,9 @@ export const tellStory = async <App>(
       );
     }
 
-    await check({ app: created.app, ...tools });
+    if ((await check({ app: created.app, ...tools })) === false) {
+      throw new Error("`check` answered false.");
+    }
 
     return next;
   } catch (error) {

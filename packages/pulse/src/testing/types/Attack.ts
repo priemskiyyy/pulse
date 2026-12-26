@@ -15,7 +15,7 @@ import type { AttackTools } from "src/testing/types/AttackTools";
  */
 export type Attack<App> = {
   create: (tools: AttackTools) => App | Promise<App>;
-  /** Throws when something is wrong. By then every request has its answer. */
+  /** Throws, or answers false, when something is wrong. By then every request has its answer. */
   check: (tools: AttackTools & { app: App }) => unknown;
   /** How much may happen in one story, 4 by default. One more takes about eight times as long. */
   steps?: number;

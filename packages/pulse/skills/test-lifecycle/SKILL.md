@@ -189,7 +189,7 @@ test("the inbox is never loaded twice at once", async () => {
 });
 ```
 
-- `create` builds the app anew for each story, from `{ pulse, adapter, clock, answer }`. `check` runs at the end of each story and throws when something is wrong. Say there what always has to be true, not what one story does.
+- `create` builds the app anew for each story, from `{ pulse, adapter, clock, answer }`. `check` runs at the end of each story and throws, or answers false, when something is wrong. Say there what always has to be true, not what one story does.
 - A fake request waits for `answer()`. The attack decides when it ends, in which order and whether it fails. At the end every request has its answer.
 - It fails with the shortest story that breaks the app, in numbered lines. Make that story an ordinary test when you fix it.
 - `steps` is 4 by default, about 20,000 stories in a second. Take 2 for code that renders. Pass `settle: () => act(async () => {})` for React, and set `wait` to the threshold of the app.

@@ -92,7 +92,7 @@ await attack({
 | Option   | Meaning                                                                                                                     |
 | -------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `create` | Builds the app from `{ pulse, adapter, clock, answer }`, and may take its time                                              |
-| `check`  | Throws when something is wrong. It gets the same tools and `app`                                                            |
+| `check`  | Throws, or answers false, when something is wrong. It gets the same tools and `app`                                         |
 | `steps`  | How much may happen in one story, 4 by default. One more takes about eight times as long; 2 is enough for a screen          |
 | `wait`   | How many milliseconds go by when time does, 60,000 by default. Take the threshold of your app                               |
 | `settle` | Lets the app finish what it has begun. Without it, promises go on and timers do not. For React, `() => act(async () => {})` |

@@ -413,6 +413,36 @@ test("a request that fails says which story made it fail", async () => {
   expect(reasons.size).toBe(2);
 });
 
+test("a check that answers false has found something, and any other answer has not", async () => {
+  const answers = await Promise.all(
+    [false, Promise.resolve(false), true, 0, "", null, undefined].map(
+      (answer) => runAttack({ steps: 0, create: ignore, check: () => answer }),
+    ),
+  );
+
+  const found = [
+    "`check` answered false.",
+    "1. Pulse starts, and the host says foreground, available",
+    "2. your app is created",
+  ];
+
+  expect(answers).toEqual([
+    found,
+    found,
+    ...Array.from({ length: 5 }, () => "5 stories"),
+  ]);
+});
+
+test("a request that the check makes is answered at once", async () => {
+  const { stories } = await attack({
+    steps: 1,
+    create: ({ answer }) => ({ refresh: () => answer().then(() => "new") }),
+    check: async ({ app: { refresh } }) => (await refresh()) === "new",
+  });
+
+  expect(stories).toBe(45);
+});
+
 test("the cause of the failure is what the check threw", async () => {
   const failure = new Error("wrong");
 

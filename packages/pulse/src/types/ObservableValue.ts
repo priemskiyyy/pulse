@@ -1,6 +1,7 @@
 /**
- * A readable value with change notifications. `subscribe` never calls back at
- * once, and answers its unsubscriber.
+ * A readable value with change notifications. `get` answers the same object
+ * until the value changes, or React would render without end. `subscribe`
+ * never calls back at once, and answers its unsubscriber.
  *
  * @example
  * ```ts

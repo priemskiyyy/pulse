@@ -45,7 +45,7 @@ Events never replay. A service that attaches late reads `state.get()` instead; s
 
 ## Delivery order
 
-For each commit, the snapshot changes first, then every state listener runs, then every transition listener, then errors are reported, then the `commit` diagnostic. A listener registered during a commit starts with the next one. An observation made from inside a callback waits until the current commit's callbacks finish: every callback of a commit reads that commit. Listener errors are caught one by one and reported after the others ran.
+For each commit, the snapshot changes first, then every state listener runs, then every transition listener, each kind in the order in which they were added, then errors are reported, then the `commit` diagnostic. A listener registered during a commit starts with the next one. An observation made from inside a callback waits until the current commit's callbacks finish: every callback of a commit reads that commit. Listener errors are caught one by one and reported after the others ran.
 
 ## Observed away time
 

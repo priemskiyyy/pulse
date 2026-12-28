@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/pulse - Unreleased
+## @priemskiyyy/pulse 0.1.2 - 2026-12-29
 
 - `dispose()` from inside an adapter's `available()` is final: nothing is observed and nothing is told afterwards. It used to start the Pulse again.
 - `start()` from inside `available()` is a repeat, like any other. It used to observe the source twice, and `dispose()` let go only one of the two.
@@ -13,20 +13,20 @@
 - New in `@priemskiyyy/pulse/testing`: `attack({ create, check })` tells your app every short story of a lifecycle, with late, swapped and failed answers, and fails with the shortest one that breaks it.
 - `createMockAdapter`: `emit`, `error` and `resolveInitial` from inside a callback come after what is still being told, so every observation hears the same order. An `emit` used to come first, and the other observations never heard the state before it.
 
-## @priemskiyyy/pulse-react - Unreleased
+## @priemskiyyy/pulse-react 0.1.2 - 2026-12-29
 
 - `useLifecycle(source)` calls `get` and `subscribe` on the readable, so an instance of a class can be a source. It used to lose its `this` and throw.
 
-## @priemskiyyy/pulse-solid - Unreleased
+## @priemskiyyy/pulse-solid 0.1.2 - 2026-12-29
 
 - `useLifecycle` follows the source as soon as the component is mounted, so its `onMount` reads the live state. It used to read unknown there.
 - `useLifecycle` subscribes before it reads, so a change in between is not lost.
 
-## @priemskiyyy/pulse-vue - Unreleased
+## @priemskiyyy/pulse-vue 0.1.2 - 2026-12-29
 
 - `useLifecycle` subscribes before it reads, so a change in between is not lost.
 
-## @priemskiyyy/pulse-svelte - Unreleased
+## @priemskiyyy/pulse-svelte 0.1.2 - 2026-12-29
 
 - `useLifecycle` subscribes before it reads, so a change in between is not lost.
 

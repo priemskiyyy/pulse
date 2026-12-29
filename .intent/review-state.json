@@ -3,66 +3,62 @@
   "baseline": "4855b4fe83dc76779292270d37324363d55cd9eb",
   "items": {
     "skill:packages/pulse/skills/browser-adapter/SKILL.md": {
-      "fingerprint": "892e138a53d1ec0eaeaee5d1b5b31f8a966e1a55a37f7d037a828f0d951c26fa",
+      "fingerprint": "4341355246ee557a5498542b9917879d4799a8e4394da8f61e988eaf9b7e778a",
       "snapshot": {
         "docs/browser.md": "18a000c13f9e49dde617dcef62791454cc05cb71194c8072be10fe8a004b2819",
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
-        "packages/pulse/skills/browser-adapter/SKILL.md": "bdc8bcaee0a33cd80fd1c51538bbd2f292ea46d8dd80514611186a44ba2b03d2",
+        "packages/pulse/skills/browser-adapter/SKILL.md": "3997ebc16546976101b6096e2f71df8d6e21883b3452b293bc7a13cd2811429a",
         "packages/pulse/src/adapters/browser/browser.ts": "1949676857edcd2c7d8651c726de512328e74dd2a9a90680835f46809ea7a053",
         "packages/pulse/src/adapters/browser/types/BrowserOptions.ts": "9ea2a308ade7357a1da5391c49ad0a6384519d7b72af606119f4e528b647b421",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
-      "outcome": "updated",
-      "reason": "Says that a frame can be observed before it has loaded, and that interaction can be old while an iframe holds the focus",
-      "evidence": [
-        "Changed: docs/browser.md, packages/pulse/skills/browser-adapter/SKILL.md, packages/pulse/src/adapters/browser/browser.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
-      ]
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
+      "outcome": "no-change",
+      "reason": "Only its library_version changed, for the release of 0.1.2.",
+      "evidence": ["git show 88f7758."]
     },
     "skill:packages/pulse/skills/lifecycle-integrations/SKILL.md": {
-      "fingerprint": "42e483b4d7d88464ce778aa7b55d29661d57afab6941f9fb00121cd2b025c8d6",
+      "fingerprint": "8b817d9925aa90158509ebf97f43c83a15f2a853ac9f2c80295aed4335ae750e",
       "snapshot": {
         "docs/recipes.md": "0d61951364ca6534d8c2f0603986e5035f9749964bdaedd6e2c58bb56ab0f27b",
         "docs/states-and-transitions.md": "5d00f943cfd630c6e0c5f938813604b63d90aedae3dd7ca5ecd44fbfc615d4ee",
         "examples/shared/recipes/installPulseQueryFocus.ts": "08ae3897ff4bf565dca0d7bb7281a013e72f0da510d333d59e01bdfaab446de0",
         "examples/shared/recipes/observeForegroundEligibility.ts": "71d907a5cfd22d782ab71e216bf151c5dbf02d644a164c05e5f435b631e5324b",
-        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "4cf1900d0eeff3dfd076dc798a8b18af60e694c12cce74ea7be1791a201516e5",
+        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "6722cff930fa7c4eca6af648531b2eee96b2c0efabc1d9663410b81d14a7cd8c",
         "packages/pulse/src/types/ForegroundEvent.ts": "a84445a39499cbbbbe6b3f3a0f532a732fced4c3d05edfef7321f64872be7e8a",
         "packages/pulse/src/types/LifecycleSource.ts": "0e177233e9cc8ea050423a018842434ac17b7b5566d151145291f57aa445cf5b",
         "packages/pulse/src/types/ObservableValue.ts": "94f4e2c18508fb3692ba80d8dfd1d86a5680f5f6144576d5b91c8592a372f6ed"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
-      "outcome": "updated",
-      "reason": "Completion asks for an attack on each service that keeps in step with the lifecycle",
-      "evidence": [
-        "Changed: docs/states-and-transitions.md, packages/pulse/skills/lifecycle-integrations/SKILL.md, packages/pulse/src/types/ObservableValue.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
-      ]
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
+      "outcome": "no-change",
+      "reason": "Only its library_version changed, for the release of 0.1.2.",
+      "evidence": ["git show 88f7758."]
     },
     "skill:packages/pulse/skills/migrate-to-pulse/SKILL.md": {
-      "fingerprint": "ed4e89c3c230e336c0b3dad5b6df7cdf91c8477d9b0c2a437cf710ba211985b0",
+      "fingerprint": "776fbe3eb6d74f9aec4fc0a369365a6232f19644d55027c381b17ed284c43e94",
       "snapshot": {
-        "README.md": "147c155412e14a7a89ae7c72844a94114c7ca3c1df9318b2930e298c874f9b27",
+        "README.md": "6fae2eb9a2d951c9d643561308ccd3432b0542880c3d40b2b569c70905df003f",
         "docs/browser.md": "18a000c13f9e49dde617dcef62791454cc05cb71194c8072be10fe8a004b2819",
-        "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
+        "docs/react-native.md": "d6ec553cc41873a960795230d4d2c4a73c6fb28ab2bc766dcd3910c210da61a4",
         "docs/states-and-transitions.md": "5d00f943cfd630c6e0c5f938813604b63d90aedae3dd7ca5ecd44fbfc615d4ee",
-        "packages/pulse/skills/migrate-to-pulse/SKILL.md": "e275968233fe6a667f6b034a528acd1e7d39b0eede56a20d7f1f3a15caa7bfa1",
+        "packages/pulse/skills/migrate-to-pulse/SKILL.md": "5d3bf854d97ae266441869ce82955de4a0f4518412c982096f66455aba59b9f2",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c",
         "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "212b39342f5c1ba311f5bafbaa80b0b0ab9fc3734b0311cbc3af2000967a3f2d",
         "packages/pulse/src/utils/Pulse.ts": "941cd557185f2e26812414220ced0b7b1383407263959b05bc1a6e85331ec6a1"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
       "outcome": "no-change",
-      "reason": "Read against the diff: only the order inside a listener group is new in the states page, and this skill says nothing about order",
+      "reason": "It does not describe the order of blur and background or what ran on a phone, and the mapping is the same.",
       "evidence": [
-        "Changed: docs/states-and-transitions.md at 620b48c9728d599a6d8377b32c56c81e90773e39"
+        "git diff of README.md and docs/react-native.md; the skill changed only its library_version in 88f7758."
       ]
     },
     "skill:packages/pulse/skills/pulse-runtime/SKILL.md": {
-      "fingerprint": "eec27d0c46dccbc4b532a135f2e328f60d42074e097d13d273dc1c6ab9095f0d",
+      "fingerprint": "fab3b3df9c84c41f80709877477047397af06731cf3efb7289d2a2a49bdf2eef",
       "snapshot": {
         "docs/getting-started.md": "570340621576bd771d80332b7bad1c715396dd00db69352d728c4c74e73d1f4b",
         "docs/states-and-transitions.md": "5d00f943cfd630c6e0c5f938813604b63d90aedae3dd7ca5ecd44fbfc615d4ee",
-        "packages/pulse/skills/pulse-runtime/SKILL.md": "672d3e81df8f1fe4eadf4d46947fdbc83c18e9e84d9e77723377f8ab16b6e6f5",
+        "packages/pulse/skills/pulse-runtime/SKILL.md": "0e7001f8e43a4366d636c28df07b9f6dc9a29f19147bbd85583ecb6d1a77bbb5",
         "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "d0594be52f2eb60b17503f20d184098e43215f82180c9924850c13a33b586fb2",
         "packages/pulse/src/types/ForegroundEvent.ts": "a84445a39499cbbbbe6b3f3a0f532a732fced4c3d05edfef7321f64872be7e8a",
         "packages/pulse/src/types/ObservableValue.ts": "94f4e2c18508fb3692ba80d8dfd1d86a5680f5f6144576d5b91c8592a372f6ed",
@@ -71,36 +67,34 @@
         "packages/pulse/src/utils/Pulse.ts": "941cd557185f2e26812414220ced0b7b1383407263959b05bc1a6e85331ec6a1",
         "packages/pulse/src/utils/PulseError.ts": "5170499a1f6f28f243f059c04547cf7fa630e4684b338bccfedaed06ae0a0139"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
-      "outcome": "updated",
-      "reason": "The reference on delivery order says that listeners of one kind run in the order in which they were added",
-      "evidence": [
-        "Changed: docs/states-and-transitions.md, packages/pulse/skills/pulse-runtime/references/delivery-order.md, packages/pulse/src/types/ObservableValue.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
-      ]
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
+      "outcome": "no-change",
+      "reason": "Only its library_version changed, for the release of 0.1.2.",
+      "evidence": ["git show 88f7758."]
     },
     "skill:packages/pulse/skills/react-native-adapter/SKILL.md": {
-      "fingerprint": "57d69d2e61757a1f1bee868d242b8bbbf3c84bb958fd440705a4c3e3fc5a9345",
+      "fingerprint": "ec81169076b05405836216efe9b273ecbcafd75a88e83ccde681d29f56dbe3de",
       "snapshot": {
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
-        "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
-        "packages/pulse/skills/react-native-adapter/SKILL.md": "ba8f89b2c9007b6eb7e5a6c06a9e5e58d43a9eabfd5dec07048930b95f1494a6",
+        "docs/react-native.md": "d6ec553cc41873a960795230d4d2c4a73c6fb28ab2bc766dcd3910c210da61a4",
+        "packages/pulse/skills/react-native-adapter/SKILL.md": "1aa6190915a869845853140f83104166965f9f633610fc075bdb4eb051e36436",
         "packages/pulse/src/adapters/react-native/reactNative.ts": "90511a2d131764138a727b2bb270c07839103ab359b1ef4b1e223542648d66c2",
         "packages/pulse/src/adapters/react-native/types/AppStateLike.ts": "f4b6441ea09e5f1f5c19698a629e3f163dbfd4f69a141e8da2bdb3d161e9fa64",
         "packages/pulse/src/adapters/react-native/utils/constants/classifications.ts": "212b39342f5c1ba311f5bafbaa80b0b0ab9fc3734b0311cbc3af2000967a3f2d",
         "packages/pulse/src/adapters/react-native/utils/constants/states.ts": "e318d67cc4257049ec23736764b76d6c358bf2d6500ae9c1bd8b92edf20f3dcc"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
-      "outcome": "no-change",
-      "reason": "Read against the changed adapter: the change is style only, and the mapping table is the same",
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
+      "outcome": "updated",
+      "reason": "It says that one interruption can be two pairs, and that a blur after background makes interaction unavailable after the return.",
       "evidence": [
-        "Changed: packages/pulse/src/adapters/react-native/reactNative.ts, packages/pulse/src/adapters/react-native/utils/constants/classifications.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
+        "Timelines of an iPhone 12 Pro and a Galaxy A14 on 2026-12-29, docs/verification.md, reactNative.test.ts."
       ]
     },
     "skill:packages/pulse/skills/test-lifecycle/SKILL.md": {
-      "fingerprint": "acf8e33532b094c843b5771329c09552b9f0f7c19f671230317e9f8a60db9998",
+      "fingerprint": "e8696a2e1a857db29d7b5e6822c685ae1ef04a9dbe8c7a43d37bace21342c771",
       "snapshot": {
         "docs/testing.md": "9e4dd1411f67e07e2eb4bd0680998d489d88c2b3d6c81c14db3dd7b86a845b68",
-        "packages/pulse/skills/test-lifecycle/SKILL.md": "89670cb48c6bfe6000844b346286e0bd42997e8221bc4b84815fffe363022387",
+        "packages/pulse/skills/test-lifecycle/SKILL.md": "dceba66b170e76d52b5271ecc88d7e43c07678dc505cd3c39e5a6dab5ec3009d",
         "packages/pulse/skills/test-lifecycle/references/mock-adapter.md": "f4af5ccca40e6c49e886dee1f00945d279980028a3eb8d9386802177474f8356",
         "packages/pulse/src/testing/attack.ts": "db665b3b4e9df08c5dd2c9afabd30bb26c50939605300cfab643c61fdf5743a2",
         "packages/pulse/src/testing/createMockAdapter.ts": "aea90bc1f022d0c244b011ff01018d0b6ad640b65b237ef113eb223ec1fa6b06",
@@ -110,107 +104,95 @@
         "packages/pulse/src/testing/types/MockLifecycleAdapter.ts": "23582bc58653beb3eeeb1d44315c6bf2c67f9069306cb528ea056063191d6f27",
         "packages/pulse/src/testing/types/TestClock.ts": "1537c371a86bfbeddae247982628aeb149f67a902c633e53f0f840af4692e51b"
       },
-      "head": "476ae87f734b19251f16f31d48ed1ba29e6b8ea6",
-      "outcome": "updated",
-      "reason": "Says that a check may answer false as well as throw",
-      "evidence": [
-        "Changed: docs/testing.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/pulse/src/testing/attack.ts, packages/pulse/src/testing/types/Attack.ts at 476ae87f734b19251f16f31d48ed1ba29e6b8ea6"
-      ]
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
+      "outcome": "no-change",
+      "reason": "Only its library_version changed, for the release of 0.1.2.",
+      "evidence": ["git show 88f7758."]
     },
     "skill:packages/pulse/skills/write-adapter/SKILL.md": {
-      "fingerprint": "093a0725f059c23ae379f2c116b13b6b5c4d4e9aabfd46da1396e8e08f30fe04",
+      "fingerprint": "eeb7ba0f4c52111330619de4be7c80359f3a081482d51b4632dd345d04a5b6e8",
       "snapshot": {
         "docs/custom-adapters.md": "14df504df8235d27fc0ad1357bd8bb322286e9200f6cfa79c7b246323073e4e3",
-        "packages/pulse/skills/write-adapter/SKILL.md": "736525d3f3557c9770b2623abf1c8adf5b3adad80704eeae0157464a32894032",
+        "packages/pulse/skills/write-adapter/SKILL.md": "24644b66231237ded327a1135e78b0365bb05200932c073c2859a2e33bb73415",
         "packages/pulse/src/testing/testLifecycleAdapter.ts": "c3503013a8d4c274f8380c4ab93f2ab6540b8faf4428d58dbd6fb0e16867fe01",
         "packages/pulse/src/testing/types/AdapterConformanceHarness.ts": "edf6236faa23ff46678579db6d66159348a413347f3e6d5fa6669402e14f56ca",
         "packages/pulse/src/types/LifecycleAdapter.ts": "01111128285e47dfa25c846383de087347bf447b67cef8a13447203721fa3b34",
         "packages/pulse/src/types/LifecycleObserver.ts": "3569d3abc6bc9c99fafc1a4a936a831a5971cb14a8cdbcefc9dac66161656f38",
         "packages/pulse/src/utils/internal/intake/readObservation.ts": "f1e4042144f72d9a3e64077afac7904265b56c214df4444915dc02062293eb09"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
-      "outcome": "updated",
-      "reason": "The list of the eight checks says that the adapter also starts in the background, is sent away twice and starts again after its cleanup",
-      "evidence": [
-        "Changed: docs/custom-adapters.md, packages/pulse/skills/write-adapter/SKILL.md, packages/pulse/src/testing/testLifecycleAdapter.ts at 620b48c9728d599a6d8377b32c56c81e90773e39"
-      ]
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
+      "outcome": "no-change",
+      "reason": "Only its library_version changed, for the release of 0.1.2.",
+      "evidence": ["git show 88f7758."]
     },
     "skill:packages/react/skills/react-lifecycle/SKILL.md": {
-      "fingerprint": "c810111e05ccb45dfa0ee7a732a6146ce55c8f2632b40d26670f41239c2ebb40",
+      "fingerprint": "649f777bc4a3f5eb25f2d14188cc1e9aa92acff7be198314e1a3a0b38262b1d3",
       "snapshot": {
         "docs/react.md": "e19a47a1af49eb3a10532abedfc35666e8c20114a1f3cf7c4e7b4783717538a1",
-        "packages/react/skills/react-lifecycle/SKILL.md": "2b55d9d41889a41409a23a48cecb9184b048bfaf29ca6f70f25ced898f26e07d",
+        "packages/react/skills/react-lifecycle/SKILL.md": "b06e4fba343909745cd8e420ba49c2d78d9d9d304f5172f07a454bece12c0572",
         "packages/react/src/context/PulseProvider.tsx": "2be83d36b045e7f3d4ab06fa544dcf42d656fc41ff78633451cdf81d0388c5f9",
         "packages/react/src/hooks/useLifecycle.ts": "f8928cee3b8233c432cf80ef2a10047f798f85cb6eb1180eecfb69b15a505149",
         "packages/react/src/hooks/usePulse.ts": "98b88e9067b034e07dbbee2e52e534e977d98dde9dad3737c383c16f3dcf8d74"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
       "outcome": "no-change",
-      "reason": "Read against the changed hook: it calls the source with its own this now, which no example has to do differently",
-      "evidence": [
-        "Changed: packages/react/src/hooks/useLifecycle.ts, packages/react/src/hooks/usePulse.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
-      ]
+      "reason": "Only its library_version changed, for the release of 0.1.2.",
+      "evidence": ["git show 88f7758."]
     },
     "skill:packages/solid/skills/solid-lifecycle/SKILL.md": {
-      "fingerprint": "2595c858c15f12cf7ba4b8f8b78c95c1aa2a4875321e618524e6a134d2f2ee5d",
+      "fingerprint": "d6e42c17d6a19be31db3d87939e49caf164494454184bbf383c01f19b62fea8c",
       "snapshot": {
         "docs/solid.md": "4214e06ded01eb4acfc85cacf35d0913fc7dace42d0609499caecb84f808a497",
-        "packages/solid/skills/solid-lifecycle/SKILL.md": "c38e19f25d649db3ccd9fc418893ac3fc2da52349635f30635f685e0eb021423",
+        "packages/solid/skills/solid-lifecycle/SKILL.md": "97abb2438308f6992b92db8b0a108a631f988556803356686f6817faf0e7c6e2",
         "packages/solid/src/context/PulseProvider.ts": "eae76704c991cbff376b54e93ac79321e4a2a57b41e2e9eb99bdc48a93f96dbc",
         "packages/solid/src/primitives/useLifecycle.ts": "99390cb152d9ad469e8e4740916592070aee546d0ac84184383c95cfe3fa74c4",
         "packages/solid/src/primitives/usePulse.ts": "2c66b131dce0c5b625793e1ef103e7cd567c6ae4379f6432b6ed0083d997dea0"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
       "outcome": "no-change",
-      "reason": "Read against the changed primitive: it still reads unknown until mounted, and onMount reads the live state now, which contradicts nothing in the skill",
-      "evidence": [
-        "Changed: packages/solid/src/context/PulseProvider.ts, packages/solid/src/primitives/useLifecycle.ts, packages/solid/src/primitives/usePulse.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
-      ]
+      "reason": "Only its library_version changed, for the release of 0.1.2.",
+      "evidence": ["git show 88f7758."]
     },
     "skill:packages/svelte/skills/svelte-lifecycle/SKILL.md": {
-      "fingerprint": "e99c1b7aed51a76dc34b0126c6d4dca2c25f09a223bcd4e1931669416f28bc1d",
+      "fingerprint": "3993f00afbf25e5adbde608f090c64e21e3be1ef3c04f2dc0a87af4f7847d49c",
       "snapshot": {
         "docs/svelte.md": "adf225553ba6cd58ddade0dcfb694e2270d281cf466f4e5724cb93f610756153",
-        "packages/svelte/skills/svelte-lifecycle/SKILL.md": "49135cafd1a1fc33464cfccc005b84c2833dcea673f147478458037878af7fac",
+        "packages/svelte/skills/svelte-lifecycle/SKILL.md": "f005fba1ceddb9602373af6df6d71921dd97658dac7f0b63c6b50973ec07c64b",
         "packages/svelte/src/context/PulseProvider.svelte": "b9c95e79540cd102c61117671a9ef6110fd83fa2ac281f5cdb575bd5600cd664",
         "packages/svelte/src/utilities/useLifecycle.svelte.ts": "602ae0a4f39b2eff2b387b0c0ec41aae65465210c6b38431cbfcd24415a6a357",
         "packages/svelte/src/utilities/usePulse.ts": "cfa2b75ea2a5b2a996dfd71ad1850b386a905363a52c9b42e3b7f33927b9343e"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
       "outcome": "no-change",
-      "reason": "Read against the changed utility: it subscribes before it reads, which changes no example",
-      "evidence": [
-        "Changed: packages/svelte/src/utilities/useLifecycle.svelte.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
-      ]
+      "reason": "Only its library_version changed, for the release of 0.1.2.",
+      "evidence": ["git show 88f7758."]
     },
     "skill:packages/vue/skills/vue-lifecycle/SKILL.md": {
-      "fingerprint": "362b438a686711c1347793980e51774000a4f2802934a34bcabdc9b052e2d35d",
+      "fingerprint": "d6f7bbde56f86a5f1f74c6227f145895349ad1244a2f05c4f59e137f74449e08",
       "snapshot": {
         "docs/vue.md": "3d1cc2480268c779da22b2b07f22fd9fee5e912c913c4e9b3f49d5f0701c5a98",
-        "packages/vue/skills/vue-lifecycle/SKILL.md": "e14d5d7b48e3b2ce5cbf0eca5cae1cb70c555fe786e1804b9d25197081b0d4e1",
+        "packages/vue/skills/vue-lifecycle/SKILL.md": "8c0eb6f87de2a9e5d344422eb811e228e11e6ec519c387a5a261137d9ca65fe7",
         "packages/vue/src/composables/useLifecycle.ts": "ca142ca213062f92f8598f82d79dd015052e990bb3afd317fe1fe919ee2cf0b9",
         "packages/vue/src/composables/usePulse.ts": "34592756833ff3653f8d1a19c2cdf13efac8fe24d8458d54fc76f512508ecac0",
         "packages/vue/src/context/PulseProvider.ts": "ba98dc1d545ef2e456b66044b59a269c3ae7670606b06b8de571064da0838571"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
       "outcome": "no-change",
-      "reason": "Read against the changed composable: it subscribes before it reads, which changes no example",
-      "evidence": [
-        "Changed: packages/vue/src/composables/useLifecycle.ts, packages/vue/src/composables/usePulse.ts, packages/vue/src/context/PulseProvider.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
-      ]
+      "reason": "Only its library_version changed, for the release of 0.1.2.",
+      "evidence": ["git show 88f7758."]
     },
     "planning:_artifacts": {
-      "fingerprint": "6f2236d17ef3f6f092c066e3047b495d5b33ff1fde2bfb259e82a4748e09d519",
+      "fingerprint": "f7914b828efba119ba22b4c61319ef5900e06a3606c7cde2da42da445c33a434",
       "snapshot": {
-        "README.md": "147c155412e14a7a89ae7c72844a94114c7ca3c1df9318b2930e298c874f9b27",
+        "README.md": "6fae2eb9a2d951c9d643561308ccd3432b0542880c3d40b2b569c70905df003f",
         "_artifacts/domain_map.yaml": "5bd02dc3b6fe06a3bafcdb76029ae22309e45378faa959d971cb253b6be7124b",
-        "_artifacts/skill_spec.md": "6f012d3191ad2d1e834d73d81f27033f52b0cb9682def6cc2c7ba42103c0f7f2",
+        "_artifacts/skill_spec.md": "4e845200298e3ecd5dc44cbb688fc567ef7c6a18d11da6774cbd2c7285e1d674",
         "_artifacts/skill_tree.yaml": "6bc9331488d0613aa0991f86f79b740a73447188fc8317299d694a2a55396c7f",
         "docs/browser.md": "18a000c13f9e49dde617dcef62791454cc05cb71194c8072be10fe8a004b2819",
         "docs/custom-adapters.md": "14df504df8235d27fc0ad1357bd8bb322286e9200f6cfa79c7b246323073e4e3",
         "docs/decisions.md": "264a7373281d790f1ce6ae39d858896877e44e8285a7a807a88f6495b8560f77",
         "docs/getting-started.md": "570340621576bd771d80332b7bad1c715396dd00db69352d728c4c74e73d1f4b",
-        "docs/react-native.md": "9ca7a5a19898db35ceed02d03c479b2ea4cf0862f5b5e751f4f278091b38db32",
+        "docs/react-native.md": "d6ec553cc41873a960795230d4d2c4a73c6fb28ab2bc766dcd3910c210da61a4",
         "docs/react.md": "e19a47a1af49eb3a10532abedfc35666e8c20114a1f3cf7c4e7b4783717538a1",
         "docs/recipes.md": "0d61951364ca6534d8c2f0603986e5035f9749964bdaedd6e2c58bb56ab0f27b",
         "docs/solid.md": "4214e06ded01eb4acfc85cacf35d0913fc7dace42d0609499caecb84f808a497",
@@ -220,15 +202,15 @@
         "docs/vue.md": "3d1cc2480268c779da22b2b07f22fd9fee5e912c913c4e9b3f49d5f0701c5a98",
         "examples/shared/recipes/installPulseQueryFocus.ts": "08ae3897ff4bf565dca0d7bb7281a013e72f0da510d333d59e01bdfaab446de0",
         "examples/shared/recipes/observeForegroundEligibility.ts": "71d907a5cfd22d782ab71e216bf151c5dbf02d644a164c05e5f435b631e5324b",
-        "packages/pulse/skills/browser-adapter/SKILL.md": "bdc8bcaee0a33cd80fd1c51538bbd2f292ea46d8dd80514611186a44ba2b03d2",
-        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "4cf1900d0eeff3dfd076dc798a8b18af60e694c12cce74ea7be1791a201516e5",
-        "packages/pulse/skills/migrate-to-pulse/SKILL.md": "e275968233fe6a667f6b034a528acd1e7d39b0eede56a20d7f1f3a15caa7bfa1",
-        "packages/pulse/skills/pulse-runtime/SKILL.md": "672d3e81df8f1fe4eadf4d46947fdbc83c18e9e84d9e77723377f8ab16b6e6f5",
+        "packages/pulse/skills/browser-adapter/SKILL.md": "3997ebc16546976101b6096e2f71df8d6e21883b3452b293bc7a13cd2811429a",
+        "packages/pulse/skills/lifecycle-integrations/SKILL.md": "6722cff930fa7c4eca6af648531b2eee96b2c0efabc1d9663410b81d14a7cd8c",
+        "packages/pulse/skills/migrate-to-pulse/SKILL.md": "5d3bf854d97ae266441869ce82955de4a0f4518412c982096f66455aba59b9f2",
+        "packages/pulse/skills/pulse-runtime/SKILL.md": "0e7001f8e43a4366d636c28df07b9f6dc9a29f19147bbd85583ecb6d1a77bbb5",
         "packages/pulse/skills/pulse-runtime/references/delivery-order.md": "d0594be52f2eb60b17503f20d184098e43215f82180c9924850c13a33b586fb2",
-        "packages/pulse/skills/react-native-adapter/SKILL.md": "ba8f89b2c9007b6eb7e5a6c06a9e5e58d43a9eabfd5dec07048930b95f1494a6",
-        "packages/pulse/skills/test-lifecycle/SKILL.md": "89670cb48c6bfe6000844b346286e0bd42997e8221bc4b84815fffe363022387",
+        "packages/pulse/skills/react-native-adapter/SKILL.md": "1aa6190915a869845853140f83104166965f9f633610fc075bdb4eb051e36436",
+        "packages/pulse/skills/test-lifecycle/SKILL.md": "dceba66b170e76d52b5271ecc88d7e43c07678dc505cd3c39e5a6dab5ec3009d",
         "packages/pulse/skills/test-lifecycle/references/mock-adapter.md": "f4af5ccca40e6c49e886dee1f00945d279980028a3eb8d9386802177474f8356",
-        "packages/pulse/skills/write-adapter/SKILL.md": "736525d3f3557c9770b2623abf1c8adf5b3adad80704eeae0157464a32894032",
+        "packages/pulse/skills/write-adapter/SKILL.md": "24644b66231237ded327a1135e78b0365bb05200932c073c2859a2e33bb73415",
         "packages/pulse/src/adapters/browser/browser.ts": "1949676857edcd2c7d8651c726de512328e74dd2a9a90680835f46809ea7a053",
         "packages/pulse/src/adapters/browser/types/BrowserOptions.ts": "9ea2a308ade7357a1da5391c49ad0a6384519d7b72af606119f4e528b647b421",
         "packages/pulse/src/adapters/browser/utils/sampleDocument.ts": "6f41a4c6152a8ddb425642ba140afd444cc7f7afbba277a309650bed1973e97c",
@@ -255,29 +237,27 @@
         "packages/pulse/src/utils/Pulse.ts": "941cd557185f2e26812414220ced0b7b1383407263959b05bc1a6e85331ec6a1",
         "packages/pulse/src/utils/PulseError.ts": "5170499a1f6f28f243f059c04547cf7fa630e4684b338bccfedaed06ae0a0139",
         "packages/pulse/src/utils/internal/intake/readObservation.ts": "f1e4042144f72d9a3e64077afac7904265b56c214df4444915dc02062293eb09",
-        "packages/react/skills/react-lifecycle/SKILL.md": "2b55d9d41889a41409a23a48cecb9184b048bfaf29ca6f70f25ced898f26e07d",
+        "packages/react/skills/react-lifecycle/SKILL.md": "b06e4fba343909745cd8e420ba49c2d78d9d9d304f5172f07a454bece12c0572",
         "packages/react/src/context/PulseProvider.tsx": "2be83d36b045e7f3d4ab06fa544dcf42d656fc41ff78633451cdf81d0388c5f9",
         "packages/react/src/hooks/useLifecycle.ts": "f8928cee3b8233c432cf80ef2a10047f798f85cb6eb1180eecfb69b15a505149",
         "packages/react/src/hooks/usePulse.ts": "98b88e9067b034e07dbbee2e52e534e977d98dde9dad3737c383c16f3dcf8d74",
-        "packages/solid/skills/solid-lifecycle/SKILL.md": "c38e19f25d649db3ccd9fc418893ac3fc2da52349635f30635f685e0eb021423",
+        "packages/solid/skills/solid-lifecycle/SKILL.md": "97abb2438308f6992b92db8b0a108a631f988556803356686f6817faf0e7c6e2",
         "packages/solid/src/context/PulseProvider.ts": "eae76704c991cbff376b54e93ac79321e4a2a57b41e2e9eb99bdc48a93f96dbc",
         "packages/solid/src/primitives/useLifecycle.ts": "99390cb152d9ad469e8e4740916592070aee546d0ac84184383c95cfe3fa74c4",
         "packages/solid/src/primitives/usePulse.ts": "2c66b131dce0c5b625793e1ef103e7cd567c6ae4379f6432b6ed0083d997dea0",
-        "packages/svelte/skills/svelte-lifecycle/SKILL.md": "49135cafd1a1fc33464cfccc005b84c2833dcea673f147478458037878af7fac",
+        "packages/svelte/skills/svelte-lifecycle/SKILL.md": "f005fba1ceddb9602373af6df6d71921dd97658dac7f0b63c6b50973ec07c64b",
         "packages/svelte/src/context/PulseProvider.svelte": "b9c95e79540cd102c61117671a9ef6110fd83fa2ac281f5cdb575bd5600cd664",
         "packages/svelte/src/utilities/useLifecycle.svelte.ts": "602ae0a4f39b2eff2b387b0c0ec41aae65465210c6b38431cbfcd24415a6a357",
         "packages/svelte/src/utilities/usePulse.ts": "cfa2b75ea2a5b2a996dfd71ad1850b386a905363a52c9b42e3b7f33927b9343e",
-        "packages/vue/skills/vue-lifecycle/SKILL.md": "e14d5d7b48e3b2ce5cbf0eca5cae1cb70c555fe786e1804b9d25197081b0d4e1",
+        "packages/vue/skills/vue-lifecycle/SKILL.md": "8c0eb6f87de2a9e5d344422eb811e228e11e6ec519c387a5a261137d9ca65fe7",
         "packages/vue/src/composables/useLifecycle.ts": "ca142ca213062f92f8598f82d79dd015052e990bb3afd317fe1fe919ee2cf0b9",
         "packages/vue/src/composables/usePulse.ts": "34592756833ff3653f8d1a19c2cdf13efac8fe24d8458d54fc76f512508ecac0",
         "packages/vue/src/context/PulseProvider.ts": "ba98dc1d545ef2e456b66044b59a269c3ae7670606b06b8de571064da0838571"
       },
-      "head": "476ae87f734b19251f16f31d48ed1ba29e6b8ea6",
-      "outcome": "no-change",
-      "reason": "The skill tree and the spec name these files and purposes already",
-      "evidence": [
-        "Changed: docs/testing.md, packages/pulse/skills/test-lifecycle/SKILL.md, packages/pulse/src/testing/attack.ts, packages/pulse/src/testing/types/Attack.ts at 476ae87f734b19251f16f31d48ed1ba29e6b8ea6"
-      ]
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
+      "outcome": "updated",
+      "reason": "The open question about physical devices names what is left: the lock screen, a credential picker and an iPad.",
+      "evidence": ["docs/verification.md."]
     },
     "source:packages/react/README.md": {
       "fingerprint": "2b21a40657d1751fa53e24914fc8b674bb7e87822dab28d73d83aa52d52efb67",
@@ -424,16 +404,14 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "b0b4f225360580494722c862cd7923e37d1f86ae419b6ae2d50d6721a434e0aa",
+      "fingerprint": "06a5b65aaf05e2656005a15c44e46f0d38c9d50f22d70a94dc8b02356fab0f71",
       "snapshot": {
-        "CHANGELOG.md": "dbfc7edf721b8eac46b872008f68bd370b9c3f8f9c79510c7a4e7200eab2e65c"
+        "CHANGELOG.md": "8e1b9ae7a1310cfba9423b9b9596fd0347cc96ee850f83268d837635bf4c77ee"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
       "outcome": "no-change",
-      "reason": "What the skills now teach, in short; no skill repeats the changelog",
-      "evidence": [
-        "Changed: CHANGELOG.md at 620b48c9728d599a6d8377b32c56c81e90773e39"
-      ]
+      "reason": "Only the headings of 0.1.2 changed.",
+      "evidence": ["git show 88f7758."]
     },
     "source:docs/.vitepress/config.ts": {
       "fingerprint": "92cfb5d610f4430ed4c2c1a65d5dd9d0158fbe76a96d23ec558b5bc3c0f3575e",
@@ -796,16 +774,14 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "719eb5a2d680c13181d34756791c09a1bc813e675dc49de6f365be0c2f0de64d",
+      "fingerprint": "78c37bb27e4fdefe3226443437825ce289544fc3a3ac8ec201af6b8984a5ae1f",
       "snapshot": {
-        "docs/verification.md": "1dccef200fc5dfbb18c6222117142d06ad74da3b54e658c380356a87425fbc63"
+        "docs/verification.md": "73081ff3e414c548e56ccba1a9d472c28ac86fa2c816c8016b6662e5af5db54b"
       },
-      "head": "dcb78d33dad62179224920312f4432a53cee10cc",
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
       "outcome": "no-change",
-      "reason": "What ran in which browser; no skill names a browser as verified or not",
-      "evidence": [
-        "Changed: docs/verification.md at dcb78d33dad62179224920312f4432a53cee10cc"
-      ]
+      "reason": "It says what ran on two phones, and the skill of the React Native adapter has what an app has to know of it.",
+      "evidence": ["git diff against 88f7758."]
     },
     "source:evals/app/AGENTS.md": {
       "fingerprint": "f69d29973489ad4ed47cfb8a317574b029840bd25b6d9fd94aab8caa21b0ae5e",
@@ -1612,16 +1588,14 @@
       ]
     },
     "source:packages/pulse/README.md": {
-      "fingerprint": "5bcf17b753f82ee14332750c4560cc95506a02cdaecc546937969025bf5a7242",
+      "fingerprint": "f96e17c171c4b7705b9856a6c2f4320fea7c6a548ad41940889d0fa76f1aca17",
       "snapshot": {
-        "packages/pulse/README.md": "3ba459850a98267e04889f28d6efc2442ace6ee06986382b8fc5c66bec3b4747"
+        "packages/pulse/README.md": "7df839b0e032802bcdfd4646ef5f8cbdfc4826ecf91fce6625d25cdd23ab19f3"
       },
-      "head": "620b48c9728d599a6d8377b32c56c81e90773e39",
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
       "outcome": "no-change",
-      "reason": "Names attack among the exports, which test-lifecycle teaches",
-      "evidence": [
-        "Changed: packages/pulse/README.md at 620b48c9728d599a6d8377b32c56c81e90773e39"
-      ]
+      "reason": "It says what ran on two phones, and the skill of the React Native adapter has what an app has to know of it.",
+      "evidence": ["git diff against 88f7758."]
     },
     "source:packages/pulse/src/adapters/browser/browser.fixture.ts": {
       "fingerprint": "0fc892c162ef8c6a3679677d092fd1aa055e1a6779eb3a3e84b6e4031b8009c9",
@@ -1672,16 +1646,14 @@
       ]
     },
     "source:packages/pulse/src/adapters/react-native/reactNative.test.ts": {
-      "fingerprint": "c4ff23b0a4563053f55e743c752b25ea5af4724442d7744ec87919dfd575541f",
+      "fingerprint": "d39a8405d7568c04a3abf2d89011aebe863db285b5ebe0d391b516928c288523",
       "snapshot": {
-        "packages/pulse/src/adapters/react-native/reactNative.test.ts": "bf88aae0c7c9f26c379799dbb0e166e67ad30c80307fa1731687e8d4f600d8d3"
+        "packages/pulse/src/adapters/react-native/reactNative.test.ts": "f3625997bbc6876c16330c598b86b86bf6d3f4f03db47425ddf34decd9489fdb"
       },
-      "head": "77ee2ed1fe93138196eee7041b10d4d30d3e22d2",
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
       "outcome": "no-change",
-      "reason": "No skill speaks about this file: a test, a law or a fixture",
-      "evidence": [
-        "Changed: packages/pulse/src/adapters/react-native/reactNative.test.ts at 77ee2ed1fe93138196eee7041b10d4d30d3e22d2"
-      ]
+      "reason": "It says what ran on two phones, and the skill of the React Native adapter has what an app has to know of it.",
+      "evidence": ["git diff against 88f7758."]
     },
     "source:packages/pulse/src/index.test.ts": {
       "fingerprint": "e87c9d6346c8ed9574a0de0acc169e139858064d87905297432ec75098e61ed3",
@@ -2690,6 +2662,26 @@
       "evidence": [
         "Changed: scripts/attack.mjs at 1121cf263eb1c6a408c69c8ed6a9748ff869e197"
       ]
+    },
+    "source:RELEASING.md": {
+      "fingerprint": "55dbd601226a49e058a92519c06d55847919de45d628522f3e361e56b6197bad",
+      "snapshot": {
+        "RELEASING.md": "d8b392c2a37b0e02be792e7880d690f4d1ccc7412f133ad4a152bb18f8fea281"
+      },
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
+      "outcome": "no-change",
+      "reason": "It says what ran on two phones, and the skill of the React Native adapter has what an app has to know of it.",
+      "evidence": ["git diff against 88f7758."]
+    },
+    "source:docs/index.md": {
+      "fingerprint": "f630663eee730e29e3ba0ebe418cae4e7cd78b1db18d542d419fbf28bf02ca1b",
+      "snapshot": {
+        "docs/index.md": "35c4556218269882e980edde15aceb78cd60a944f5f87f3b3bed706ce5777671"
+      },
+      "head": "8582de009db96e013e10beb369f7c389b6e9daec",
+      "outcome": "no-change",
+      "reason": "It says what ran on two phones, and the skill of the React Native adapter has what an app has to know of it.",
+      "evidence": ["git diff against 88f7758."]
     }
   }
 }

@@ -28,11 +28,13 @@ Pulse never imports React Native: the application passes `AppState` and `Platfor
 
 The statuses are typed exhaustively, so a status React Native adds fails to compile until it has a mapping. `extension` means the code runs inside an app extension, which has no app lifecycle to observe.
 
-An iOS interruption, `active`, `inactive`, `active`, changes interaction only. `inactive` then `background` is one background event, at background. `background`, `inactive`, `active` enters foreground at `inactive`.
+An iOS interruption, `active`, `inactive`, `active`, changes interaction only. One interruption can be more than one such pair: Notification Center was two on an iPhone with iOS 18.3. `inactive` then `background` is one background event, at background. `background`, `inactive`, `active` enters foreground at `inactive`.
 
 ## Why interaction is unknown on Android
 
 Android reports `focus` and `blur` separately from its app state and offers no current-focus reading. The adapter keeps focus evidence only since the last distinct move into background or unknown: focus before a departure never counts for the next `active`, a repeated `background` keeps focus that arrived for the next `active`, and the notification drawer changes interaction without changing phase. Until fresh evidence arrives, `active` is foreground with interaction unknown.
+
+A `blur` after the departure counts as well. A Galaxy A14 with Android 15 says `background` before `blur` on the way to the home screen, and `blur` before `background` on the way to the app switcher. After the first, interaction is unavailable until `focus`; after the second it is unknown until then. Both are true: a window that has lost its focus has none until Android says `focus`, and what was said before the departure is not used. The phase and the events are the same in both.
 
 ## Startup
 

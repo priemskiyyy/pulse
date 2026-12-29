@@ -90,6 +90,7 @@ export const followInterruptions = (setDimmed: (dimmed: boolean) => void) => {
 ```
 
 - An iOS interruption (`active`, `inactive`, `active`) changes interaction only. `on("foreground")` and `on("background")` stay quiet, and `state.subscribe` hears two commits.
+- One interruption can be more than one such pair: Notification Center was two on an iPhone with iOS 18.3. Follow the state, and do not count the commits.
 - `inactive` followed by `background` is one background event, committed at `background`.
 - Leaving background through `inactive` to `active` enters foreground at `inactive`.
 
@@ -122,7 +123,7 @@ export const isEligibleForPlayback = ({
 ```
 
 - Android reports `focus` and `blur` apart from its app state and offers no current-focus reading. Until fresh evidence arrives, `active` is `foreground` with `interaction: "unknown"`.
-- Focus evidence only counts since the last move into background or unknown.
+- Focus evidence only counts since the last move into background or unknown. A `blur` can come after `background`, as on the way to the home screen of a Samsung phone with Android 15. Interaction is then unavailable after the return, not unknown, until `focus`.
 - The notification drawer changes interaction without changing phase.
 - Gate background-sensitive work on the phase. Require `interaction === "available"` only for a stricter policy that accepts holding work on Android while focus is unknown.
 

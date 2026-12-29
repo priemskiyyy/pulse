@@ -16,7 +16,9 @@ Framework bindings are their own packages: add `@priemskiyyy/pulse-react`,
 `@priemskiyyy/pulse-solid`, `@priemskiyyy/pulse-vue` or
 `@priemskiyyy/pulse-svelte` beside it.
 
-Physical devices and Safari remain unverified. Read the
+The React Native adapter ran once on an iPhone (iOS 18.3) and on a Samsung
+phone (Android 15). Safari, the lock screen of a phone and an iPad remain
+unverified. Read the
 [verification matrix](https://priemskiyyy.github.io/pulse/verification) before
 choosing the platforms your application relies on.
 

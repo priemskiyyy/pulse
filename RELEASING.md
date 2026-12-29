@@ -16,7 +16,7 @@ Do not reuse a published version. Prepare a new patch version and changelog entr
 
 ## What the release checks do not cover
 
-The adapters are tested against jsdom pages and a fake `AppState`, never a real browser's back/forward cache, a device or a simulator. See the [verification matrix](docs/verification.md). Before a stable release, exercise the browser adapter in the browsers the release claims and the React Native adapter on an iOS and an Android device, and say in the release notes what you ran.
+No automated test runs on a device or a simulator: the React Native adapter is tested against a fake `AppState`, and ran by script on two phones once. See the [verification matrix](docs/verification.md). Before a stable release, exercise the browser adapter in the browsers the release claims and the React Native adapter on an iOS and an Android device, and say in the release notes what you ran.
 
 ## npm trusted publishers
 

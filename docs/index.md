@@ -10,8 +10,9 @@ observation, immutable snapshots, and deduplicated foreground/background events.
 [Get started](getting-started.md) · [Try the lifecycle lab](https://priemskiyyy.github.io/pulse/demo/) · [View on GitHub](https://github.com/priemskiyyy/pulse)
 
 ::: info Verification
-The runtime and packaged consumer are tested automatically; physical-device and
-several browser lifecycle checks remain pending. See
+The runtime and packaged consumer are tested automatically, and the React Native
+adapter ran once on an iPhone and on an Android phone. Safari, the lock screen
+of a phone and an iPad remain pending. See
 [verification](verification.md).
 :::
 

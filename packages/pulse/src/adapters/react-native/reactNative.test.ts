@@ -236,6 +236,28 @@ test("N-014 N-015 old Android focus or blur never crosses a new departure", () =
   }
 });
 
+// What a Galaxy A14 with Android 15 says on the way to the home screen and back.
+test("an Android blur that arrives after background keeps interaction unavailable until the next focus", () => {
+  const host = createAppState("active");
+  const { log } = startOn(host, "android");
+
+  host.focus();
+  host.change("background");
+  host.blur();
+  host.change("active");
+  host.focus();
+
+  expect(log).toEqual([
+    "state foreground/unknown",
+    "state foreground/available",
+    "state background/unavailable",
+    "background #3",
+    "state foreground/unavailable",
+    "foreground #4",
+    "state foreground/available",
+  ]);
+});
+
 test("N-016 a duplicate Android active keeps the current focus evidence", () => {
   const host = createAppState("active");
   const { pulse } = startOn(host, "android");
